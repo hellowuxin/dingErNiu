@@ -19,7 +19,6 @@ README.md / NOTICE.md / LICENSE / .gitignore
 原文/        本地章节文本（不入库）
 figures/     本地静态图与生成脚本（不入库）
 scripts/     本地抓取脚本（不入库，见下）
-drafts/      备选版本与草稿（不入库）
 ```
 
 ## 网页怎么用
