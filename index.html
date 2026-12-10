@@ -141,8 +141,40 @@
   footer{margin-top:28px;font-size:12px;color:#a3988a;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}
   footer a{color:#8a7b64}
 
+  /* 窄屏：图谱横向滚动，表格换卡片 */
+  .swipe-hint{display:none;font-size:12px;color:#a3988a;padding:2px 14px 8px}
+  .matrix-cards{display:none;gap:10px}
+  .mcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .mcard h4{margin:0 0 2px;font-size:13.5px;font-weight:600}
+  .mcard .t{font-size:12px;color:var(--muted);margin-bottom:9px}
+  .mcard .dots{display:flex;gap:7px;margin-bottom:9px}
+  .mcard .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+    font-size:11px;background:#f4efe6;color:#bdb1a0;border:1px solid #ece4d6}
+  .mcard .dot.on{background:#fdf1ec;border-color:#eccfbe;color:#a4503a}
+  .mcard .dot.cur{box-shadow:0 0 0 2px #f3d9cf}
+  .mcard .n{font-size:12.2px;color:#6f6558;border-top:1px dashed var(--line);padding-top:8px}
+
+  @media (max-width:760px){
+    .wrap{padding:22px 14px 40px}
+    h1{font-size:24px}
+    h1 small{font-size:13px}
+    .ch{padding:7px 11px 7px 8px;font-size:12.5px;gap:7px}
+    .ch .w{display:none}
+    .play{margin-left:0;padding:7px 13px;font-size:12.5px}
+    .stage{grid-template-columns:minmax(0,1fr)}
+    .board,.panel{min-width:0}
+    .graph-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;max-width:100%}
+    .graph-scroll svg{min-width:840px}
+    .swipe-hint{display:block}
+    .legend{gap:5px 14px;font-size:11.5px}
+    table{display:none}
+    .matrix-cards{display:grid}
+    .card{padding:15px 15px 12px}
+  }
+
   @media (max-width:1080px){
-    .stage{grid-template-columns:1fr}
+    .stage{grid-template-columns:minmax(0,1fr)}
+    .board,.panel{min-width:0}
     .panel{position:static;flex-direction:row;flex-wrap:wrap}
     .panel .card{flex:1 1 300px}
     h1{font-size:27px}
@@ -163,7 +195,7 @@
     <div class="src">
       <b>数据</b>　第一至五章正文（共 17,130 字）<br>
       <b>读法</b>　①—⑤ 逐章推进，节点与关系按章显隐<br>
-      <b>提示</b>　悬停人物可高亮其全部连线
+      <b>提示</b>　悬停／点按人物可高亮其全部连线
     </div>
   </header>
 
@@ -171,7 +203,10 @@
 
   <div class="stage">
     <div class="board">
-      <svg id="graph" viewBox="0 0 1220 740" role="img" aria-label="人物关系图"></svg>
+      <div class="graph-scroll">
+        <svg id="graph" viewBox="0 0 1220 740" role="img" aria-label="人物关系图"></svg>
+      </div>
+      <div class="swipe-hint">← 左右滑动查看完整图谱，点人物可高亮其关系 →</div>
       <div class="legend">
         <span><i style="background:#b0372b"></i>主线 / 事件</span>
         <span><i style="background:#3f6a9e"></i>血缘</span>
@@ -213,6 +248,7 @@
       </thead>
       <tbody id="matrixBody"></tbody>
     </table>
+    <div class="matrix-cards" id="matrixCards"></div>
   </section>
 
   <footer>
@@ -482,8 +518,9 @@
     gNodes.appendChild(g);
     nodeEls[n.id] = {g, rect, tName, tSub};
 
-    g.addEventListener("mouseenter", () => focusNode(n.id));
-    g.addEventListener("mouseleave", clearFocus);
+    g.addEventListener("pointerenter", ev => { if(ev.pointerType === "mouse") focusNode(n.id); });
+    g.addEventListener("pointerleave", ev => { if(ev.pointerType === "mouse") clearFocus(); });
+    g.addEventListener("click", ev => { ev.stopPropagation(); toggleFocus(n.id); });
   });
 
   /* ---------------------------------------------------------------- 渲染 */
@@ -550,8 +587,9 @@
       const s = document.createElement("span");
       s.className = "chip new";
       s.textContent = nameOf(n, ch);
-      s.addEventListener("mouseenter", () => focusNode(id));
-      s.addEventListener("mouseleave", clearFocus);
+      s.addEventListener("pointerenter", () => focusNode(id));
+      s.addEventListener("pointerleave", () => { if(focusedId === null) clearFocus(); });
+      s.addEventListener("click", ev => { ev.stopPropagation(); toggleFocus(id); });
       chips.appendChild(s);
     });
 
@@ -577,6 +615,9 @@
     document.querySelectorAll("thead th.c").forEach(th => {
       th.classList.toggle("cur", +th.dataset.ch === ch);
     });
+    document.querySelectorAll(".mcard .dot").forEach(d => {
+      d.classList.toggle("cur", +d.dataset.ch === ch);
+    });
   }
 
   /* 交互：聚焦某个节点 */
@@ -591,6 +632,15 @@
       nodeEls[n.id].g.classList.toggle("fade", !related);
     });
   }
+  let focusedId = null;
+  function toggleFocus(id){
+    if(focusedId === id){ clearFocus(); focusedId = null; }
+    else { focusNode(id); focusedId = id; }
+  }
+  document.addEventListener("click", ev => {
+    if(!ev.target.closest(".node") && !ev.target.closest(".chip")){ clearFocus(); focusedId = null; }
+  });
+
   function clearFocus(){
     edgeEls.forEach(({p, g}) => { p.classList.remove("dim"); g.classList.remove("dim"); });
     NODES.forEach(n => nodeEls[n.id].g.classList.remove("fade"));
@@ -654,6 +704,28 @@
   });
 
   /* 初始章节：?ch=3 */
+  /* 窄屏用的卡片式矩阵 */
+  const cardsBox = document.getElementById("matrixCards");
+  const CIRC = "①②③④⑤";
+  MATRIX.forEach(row => {
+    const d = document.createElement("div");
+    d.className = "mcard";
+    d.innerHTML = `<h4>${row.rel}</h4><div class="t">${row.type}</div>` +
+      `<div class="dots">` + [1,2,3,4,5].map(ch =>
+        `<span class="dot${row.on.includes(ch) ? " on" : ""}" data-ch="${ch}">${CIRC[ch-1]}</span>`
+      ).join("") + `</div><div class="n">${row.note}</div>`;
+    cardsBox.appendChild(d);
+  });
+
+  /* 窄屏：初始把横向滚动的图谱对准主角 */
+  const gsBox = document.querySelector('.graph-scroll');
+  function centerGraph(){
+    if(!window.matchMedia('(max-width:760px)').matches) return;
+    const w = document.getElementById('graph').getBoundingClientRect().width;
+    gsBox.scrollLeft = 580 * (w / 1220) - gsBox.clientWidth / 2;
+  }
+  setTimeout(centerGraph, 80);
+
   const qs = new URLSearchParams(location.search);
   const start = Math.min(5, Math.max(1, parseInt(qs.get("ch") || "1", 10) || 1));
   render(start, false);
