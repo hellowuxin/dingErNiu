@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>《剑烛大荒》一至五章 · 人物关系演变</title>
+<title>《剑烛大荒》一至十章 · 人物关系演变</title>
 <style>
   :root{
     --paper:#f6f1e8; --card:#fffdf9; --ink:#2b2721; --muted:#857b70;
@@ -58,7 +58,7 @@
   .play:hover{color:var(--ink);border-color:var(--ink)}
 
   /* 主体 */
-  .stage{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
+  .stage{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px;align-items:start}
 
   .board{
     background:var(--card);border:1px solid var(--line);border-radius:20px;
@@ -164,7 +164,7 @@
     .stage{grid-template-columns:minmax(0,1fr)}
     .board,.panel{min-width:0}
     .graph-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;max-width:100%}
-    .graph-scroll svg{min-width:840px}
+    .graph-scroll svg{min-width:920px}
     .swipe-hint{display:block}
     .legend{gap:5px 14px;font-size:11.5px}
     table{display:none}
@@ -189,12 +189,12 @@
     <div>
       <div class="kicker">起点中文网 · 爱潜水的乌贼</div>
       <h1>《剑烛大荒》人物关系演变
-        <small>第一卷「当时年少春衫薄」· 第一章—第五章</small>
+        <small>第一卷「当时年少春衫薄」· 第一章—第十章</small>
       </h1>
     </div>
     <div class="src">
-      <b>数据</b>　第一至五章正文（共 17,130 字）<br>
-      <b>读法</b>　①—⑤ 逐章推进，节点与关系按章显隐<br>
+      <b>数据</b>　第一至十章正文（共 33,214 字）<br>
+      <b>读法</b>　①—⑩ 逐章推进，节点与关系按章显隐<br>
       <b>提示</b>　悬停／点按人物可高亮其全部连线
     </div>
   </header>
@@ -204,7 +204,7 @@
   <div class="stage">
     <div class="board">
       <div class="graph-scroll">
-        <svg id="graph" viewBox="0 0 1220 740" role="img" aria-label="人物关系图"></svg>
+        <svg id="graph" viewBox="0 0 1460 900" role="img" aria-label="人物关系图"></svg>
       </div>
       <div class="swipe-hint">← 左右滑动查看完整图谱，点人物可高亮其关系 →</div>
       <div class="legend">
@@ -213,6 +213,7 @@
         <span><i style="background:#7fa08c"></i>街坊 / 帮手</span>
         <span><i class="dash"></i>存疑 / 势力</span>
         <span><i class="dashg"></i>前世 / 仅被提及</span>
+        <span><i style="background:none;border-top:2px dashed #b0372b;height:0"></i>敌对</span>
         <span style="color:#a3988a">← → 切换章节</span>
       </div>
     </div>
@@ -242,7 +243,7 @@
         <tr>
           <th style="width:250px">关系</th>
           <th style="width:150px">性质</th>
-          <th class="c">①</th><th class="c">②</th><th class="c">③</th><th class="c">④</th><th class="c">⑤</th>
+          <th class="c">①</th><th class="c">②</th><th class="c">③</th><th class="c">④</th><th class="c">⑤</th><th class="c">⑥</th><th class="c">⑦</th><th class="c">⑧</th><th class="c">⑨</th><th class="c">⑩</th>
           <th>变化备注</th>
         </tr>
       </thead>
@@ -306,48 +307,108 @@
        "丁轻烟自称“城余巷一霸”，警告许长安不许偷二哥。",
        "经济线：爹的私房、娘的碎银、小妹的压箱底铜钱，全落到丁松言身上。",
        "听说书：江湖传闻（金少冲剑试天下、苏云章破其七杀剑法）——下一条线的引子。"
+     ]},
+    {no:"六", title:"大赵", words:3129,
+     desc:"市集说书摸江湖：绝色谱、苏流丹、宵明宗；见到刑天之族的无首民，动了结交之心。",
+     newNodes:["xiao"],
+     changes:[
+       "听书人讲《江湖绝色谱》、苏流丹与风亦宁旧事。",
+       "向旧书贩打听宵明宗，对方讳莫如深。",
+       "见刑天之族无首民骁骑尉（侨乾州来、奉旨整顿定江府兵营）。",
+       "丁松言心动：想结交此人，顺带找学武的门路。"
+     ]},
+    {no:"七", title:"惊蛇", words:3232,
+     desc:"酒糟鼻男子认出“已死”的他，惊恐逃走；白裙少女掷银听书。",
+     newNodes:["zui","bai"],
+     changes:[
+       "酒糟鼻男子见鬼般认出丁松言并逃走——前身之死有了活口。",
+       "白裙少女掷银听书，出手阔绰，主动来寻。",
+       "少年丫鬟青裙相随；少女一行住天阳会馆。",
+       "丁松言定策：不求财、不求人，只留人情。"
+     ]},
+    {no:"八", title:"说书", words:3177,
+     desc:"现编《白蛇传》吊住少女，在法海出场处断章；少女留话天阳会馆“找小青”。",
+     newNodes:[],
+     changes:[
+       "借白裙与青裙开讲《白蛇传》，以《渡情》起调。",
+       "故意在法海出场处断章，不收赏钱——把钩子留在人情里。",
+       "少女留话：住天阳会馆，可找“小青”。",
+       "独行僻巷，再遇酒糟鼻男子。"
+     ]},
+    {no:"九", title:"一诈再诈", words:3370,
+     desc:"连番试探，诈出幕后是小船帮幡主陈羽亮；前身卖过犯忌的《秘传山海经》。",
+     newNodes:["chen"],
+     changes:[
+       "诈出幕后是陈幡主，且曾出银遣他远走。",
+       "前身售出《秘传山海经》，此书犯忌。",
+       "假意答应离城，末了反口一问。",
+       "“你说，陈幡主此时会在哪？”——话头指向章末。"
+     ]},
+    {no:"十", title:"人不可貌相", words:3176,
+     desc:"余先生追敌，丁大牛一拳打死酒糟鼻男子；陈羽亮双目被“捕风七法”所伤。",
+     newNodes:[],
+     changes:[
+       "丁松言借闲聊提醒余先生：敌在附近。",
+       "丁大牛自白：瞒着母亲暗中跟随，且“很喜欢杀人”。",
+       "余先生以捕风七法重创陈羽亮双目。",
+       "失明的陈羽亮喊出“捕风七法”——余先生的底子被叫破。"
      ]}
   ];
 
   const NODES = [
-    {id:"hero", cx:580, cy:385, w:152, h:88, kind:"hero", appear:1,
-     names:{0:"丁松言"}, subs:{0:"丁家次子 · 穿越者"}},
-    {id:"qy", cx:428, cy:236, w:148, h:80, kind:"blood", appear:1,
-     names:{0:"丁轻烟"}, subs:{0:"丁家幼女 · 十四五岁"}},
-    {id:"fu", cx:226, cy:148, w:148, h:82, kind:"blood", appear:1,
+    /* 中心 */
+    {id:"hero", cx:720, cy:450, w:164, h:92, kind:"hero", appear:1,
+     names:{0:"丁松言"}, subs:{0:"穿越者 · 记忆空白"}},
+    /* 丁家 */
+    {id:"fu",   cx:250, cy:140, w:150, h:82, kind:"blood", appear:1,
      names:{0:"爹（父亲）", 3:"丁胜意"}, subs:{0:"仅被提及", 3:"县衙书办 · 亲爹"}},
-    {id:"mu", cx:226, cy:292, w:148, h:82, kind:"blood", appear:1,
-     names:{0:"娘（母亲）", 3:"刘玉藻"}, subs:{0:"仅被提及", 3:"篦头人 · 抄经贴补"}},
-    {id:"da", cx:274, cy:444, w:148, h:82, kind:"blood", appear:1,
-     names:{0:"大哥（长兄）", 3:"丁大牛"}, subs:{0:"仅被提及", 3:"九尺 · 天生神力"}},
-    {id:"nuan", cx:832, cy:150, w:170, h:86, kind:"blood", appear:1,
-     names:{0:"姨母家 · 秦姐姐", 4:"秦暖笙"}, subs:{0:"投奔寄居 · 存疑", 4:"表姐 · 甄府二爷妾室"}},
-    {id:"zhen", cx:1048, cy:104, w:134, h:68, kind:"power", appear:4,
-     names:{0:"甄府"}, subs:{0:"供有高手与神医"}},
-    {id:"shao", cx:1048, cy:240, w:134, h:72, kind:"soc", appear:4,
-     names:{0:"邵神医"}, subs:{0:"药王派 · 分文不取"}},
-    {id:"yu", cx:1048, cy:362, w:134, h:72, kind:"soc", appear:4,
-     names:{0:"余先生"}, subs:{0:"甄府供奉 · 暗中随行"}},
-    {id:"qu", cx:396, cy:620, w:148, h:80, kind:"soc", appear:2,
-     names:{0:"曲中横"}, subs:{0:"曲三郎 · 奇股人 · 木鸢"}},
-    {id:"xu", cx:596, cy:654, w:148, h:80, kind:"soc", appear:5,
-     names:{0:"许长安"}, subs:{0:"城余巷偷儿 · 结伴"}},
-    {id:"yi", cx:818, cy:642, w:148, h:80, kind:"power", appear:2,
-     names:{0:"羿叔"}, subs:{0:"临江县尉 · 射日九箭"}},
-    {id:"ming", cx:1022, cy:558, w:152, h:76, kind:"power", appear:2,
-     names:{0:"宵明宗"}, subs:{0:"门派 · 共管巡防"}},
-    {id:"tou", cx:122, cy:540, w:138, h:72, kind:"past", appear:1,
+    {id:"mu",   cx:250, cy:290, w:150, h:82, kind:"blood", appear:1,
+     names:{0:"娘（母亲）", 3:"刘玉藻"}, subs:{0:"仅被提及", 3:"篦头人 · 抄经"}},
+    {id:"da",   cx:250, cy:440, w:150, h:82, kind:"blood", appear:1,
+     names:{0:"大哥（长兄）", 3:"丁大牛"}, subs:{0:"仅被提及", 3:"九尺 · 天生神力", 10:"喜欢杀人 · 暗护"}},
+    {id:"qy",   cx:520, cy:150, w:152, h:84, kind:"blood", appear:1,
+     names:{0:"丁轻烟"}, subs:{0:"妹妹 · 十四五岁"}},
+    /* 前世 */
+    {id:"tou",  cx:110, cy:650, w:140, h:76, kind:"past", appear:1,
      names:{0:"投资人"}, subs:{0:"晚宴同席 · 前世"}},
-    {id:"dao", cx:122, cy:662, w:142, h:72, kind:"past", appear:1,
-     names:{0:"隔壁桌小年轻"}, subs:{0:"“二愣子” · 持刀者"}}
+    {id:"dao",  cx:110, cy:800, w:150, h:76, kind:"past", appear:1,
+     names:{0:"隔壁桌小年轻"}, subs:{0:"“二愣子” · 持刀者"}},
+    /* 甄府 */
+    {id:"nuan", cx:1010, cy:150, w:172, h:88, kind:"blood", appear:1,
+     names:{0:"姨母家 · 秦姐姐", 4:"秦暖笙"}, subs:{0:"投奔寄居 · 存疑", 4:"表姐 · 甄府二爷妾室"}},
+    {id:"zhen", cx:1240, cy:95,  w:140, h:70, kind:"power", appear:4,
+     names:{0:"甄府"}, subs:{0:"供有高手与神医"}},
+    {id:"shao", cx:1240, cy:235, w:140, h:74, kind:"soc", appear:4,
+     names:{0:"邵神医"}, subs:{0:"药王派 · 分文不取"}},
+    {id:"yu",   cx:1240, cy:375, w:140, h:74, kind:"soc", appear:4,
+     names:{0:"余先生"}, subs:{0:"甄府供奉 · 暗中随行", 10:"捕风七法"}},
+    /* 市集 / 江湖 */
+    {id:"qu",   cx:450, cy:720, w:150, h:80, kind:"soc", appear:2,
+     names:{0:"曲中横"}, subs:{0:"曲三郎 · 奇股人 · 木鸢"}},
+    {id:"xu",   cx:600, cy:770, w:150, h:80, kind:"soc", appear:5,
+     names:{0:"许长安"}, subs:{0:"城余巷偷儿 · 结伴"}},
+    {id:"bai",  cx:1100, cy:780, w:168, h:86, kind:"rose", appear:7,
+     names:{0:"白裙少女"}, subs:{0:"天阳会馆 · 可找“小青”"}},
+    /* 对手 */
+    {id:"zui",  cx:800, cy:680, w:154, h:80, kind:"foe", appear:7,
+     names:{0:"酒糟鼻男子"}, subs:{0:"传话人 · 受陈羽亮驱使", 10:"被丁大牛打死"}},
+    {id:"chen", cx:1010, cy:545, w:160, h:82, kind:"foe", appear:9,
+     names:{0:"陈羽亮"}, subs:{0:"小船帮幡主 · 玄龟神功"}},
+    /* 势力 */
+    {id:"xiao", cx:1300, cy:510, w:164, h:80, kind:"power", appear:6,
+     names:{0:"无首民骁骑尉"}, subs:{0:"刑天之族 · 侨乾州来"}},
+    {id:"yi",   cx:1300, cy:650, w:150, h:80, kind:"power", appear:2,
+     names:{0:"羿叔"}, subs:{0:"临江县尉 · 射日九箭"}},
+    {id:"ming", cx:1300, cy:780, w:150, h:76, kind:"power", appear:2,
+     names:{0:"宵明宗"}, subs:{0:"门派 · 共管巡防"}}
   ];
 
   /* kind: blood 血缘 | main 主线 | past 前世 | event 事件 | serve 存疑/势力 | social 街坊帮手 */
   const EDGES = [
-    {a:"hero", b:"qy",   kind:"main",  from:1, label:{0:"兄妹"}},
+    {a:"hero", b:"qy",   kind:"main",  from:1, label:{0:"兄妹 · 破庙互认", 2:"兄妹同行", 5:"护兄一霸"}},
     {a:"hero", b:"fu",   kind:"blood", from:1, label:{0:"父子"}},
     {a:"hero", b:"mu",   kind:"blood", from:1, label:{0:"母子"}},
-    {a:"hero", b:"da",   kind:"blood", from:1, label:{0:"兄弟"}},
+    {a:"hero", b:"da",   kind:"blood", from:1, label:{0:"兄弟", 10:"兄弟 · 暗护"}},
     {a:"fu",   b:"mu",   kind:"blood", from:1, label:{0:"夫妻"}},
     {a:"mu",   b:"da",   kind:"blood", from:1, label:{0:"", 4:"被掳后所生"}},
     {a:"hero", b:"nuan", kind:"serve", from:1, label:{0:"寄居", 4:"表姐"}},
@@ -363,28 +424,42 @@
     {a:"tou",  b:"dao",  kind:"past", from:1, label:{0:"口角"}},
     {a:"dao",  b:"hero", kind:"event", from:1, label:{0:"捅伤"}},
     {a:"hero", b:"xu",   kind:"social", from:5, label:{0:"结伴"}},
-    {a:"qy",   b:"xu",   kind:"social", from:5, label:{0:"警告"}}
+    {a:"qy",   b:"xu",   kind:"social", from:5, label:{0:"警告"}},
+        {a:"hero", b:"xiao", kind:"social", from:6, label:{0:"一面之缘", 6:"想结交"}},
+    {a:"hero", b:"bai",  kind:"main",  from:7, label:{0:"听书 · 留人情", 8:"说书 · 断章"}},
+        {a:"zui",  b:"hero", kind:"event", from:7, label:{0:"认出 · 惊走"}},
+    {a:"chen", b:"zui",  kind:"power", from:9, label:{0:""}},
+    {a:"chen", b:"hero", kind:"event", from:9, label:{0:"疑似主使", 10:"当面为敌"}},
+    {a:"yu",   b:"chen", kind:"event", from:10, label:{0:"追敌 · 伤双目"}},
+    {a:"da",   b:"zui",  kind:"event", from:10, label:{0:"一拳打死"}}
   ];
 
   const MATRIX = [
-    {rel:"丁松言 ⇄ 丁轻烟", type:"兄妹", on:[1,2,3,4,5], note:"①破庙互认；⑤自称“城余巷一霸”，护着二哥"},
-    {rel:"丁松言 → 爹",     type:"父子", on:[1,2,3,4,5], note:"①②只称“爹”，③起实名丁胜意"},
-    {rel:"丁松言 → 娘",     type:"母子", on:[1,2,3,4,5], note:"③起实名刘玉藻；④揭出她被掳的旧事"},
-    {rel:"丁松言 → 大哥",   type:"兄弟", on:[1,2,3,4,5], note:"③起实名丁大牛，天生神力"},
-    {rel:"爹 ⇄ 娘",         type:"夫妻", on:[1,2,3,4,5], note:"③同框现身；④才知成婚的缘由"},
-    {rel:"丁松言 ⇄ 秦暖笙", type:"表姐／寄居", on:[1,2,3,4,5], note:"①“姨母家秦姐姐”→④实名并见面"},
-    {rel:"刘玉藻 → 丁大牛", type:"母子", on:[1,2,3,4,5], note:"④揭示“被掳后所生”，帷帽之由"},
+    {rel:"丁松言 ⇄ 丁轻烟", type:"兄妹", on:[1,2,3,4,5,6,7,8,9,10], note:"①破庙互认；⑤自称“城余巷一霸”，护着二哥"},
+    {rel:"丁松言 → 爹",     type:"父子", on:[1,2,3,4,5,6,7,8,9,10], note:"①②只称“爹”，③起实名丁胜意"},
+    {rel:"丁松言 → 娘",     type:"母子", on:[1,2,3,4,5,6,7,8,9,10], note:"③起实名刘玉藻；④揭出她被掳的旧事"},
+    {rel:"丁松言 → 大哥",   type:"兄弟", on:[1,2,3,4,5,6,7,8,9,10], note:"③起实名丁大牛，天生神力"},
+    {rel:"爹 ⇄ 娘",         type:"夫妻", on:[1,2,3,4,5,6,7,8,9,10], note:"③同框现身；④才知成婚的缘由"},
+    {rel:"丁松言 ⇄ 秦暖笙", type:"表姐／寄居", on:[1,2,3,4,5,6,7,8,9,10], note:"①“姨母家秦姐姐”→④实名并见面"},
+    {rel:"刘玉藻 → 丁大牛", type:"母子", on:[1,2,3,4,5,6,7,8,9,10], note:"④揭示“被掳后所生”，帷帽之由"},
     {rel:"丁松言 → 投资人", type:"前世伙伴", on:[1], note:"①回忆中"},
     {rel:"投资人 ⇄ 持刀者", type:"口角", on:[1], note:"①回忆中"},
     {rel:"持刀者 → 丁松言", type:"捅伤", on:[1], note:"①穿越诱因"},
-    {rel:"丁松言 ⇄ 曲中横", type:"寻人／街坊", on:[2,3,4,5], note:"②驾木鸢飞车来寻"},
-    {rel:"丁轻烟 ⇄ 曲中横", type:"街坊", on:[2,3,4,5], note:"②颇为讨好；⑤托买机关戏具回礼"},
-    {rel:"丁松言 ◦ 羿叔·宵明宗", type:"传闻／势力", on:[2,3,4,5], note:"②远观，未交往"},
-    {rel:"丁松言 ⇄ 邵神医", type:"诊治", on:[4,5], note:"④诊为“无伤无疾”的离魂症"},
-    {rel:"丁松言 ⇄ 余先生", type:"暗中保护", on:[4,5], note:"④甄府供奉，随行钓鱼"},
-    {rel:"秦暖笙 → 邵神医／余先生", type:"相请", on:[4,5], note:"④一前一后请来"},
-    {rel:"丁松言 ⇄ 许长安", type:"结伴同行", on:[5], note:"⑤同去当康庙"},
-    {rel:"丁轻烟 ⇄ 许长安", type:"街坊", on:[5], note:"⑤警告他别偷二哥"}
+    {rel:"丁松言 ⇄ 曲中横", type:"寻人／街坊", on:[2,3,4,5,6,7,8,9,10], note:"②驾木鸢飞车来寻"},
+    {rel:"丁轻烟 ⇄ 曲中横", type:"街坊", on:[2,3,4,5,6,7,8,9,10], note:"②颇为讨好；⑤托买机关戏具回礼"},
+    {rel:"丁松言 ◦ 羿叔·宵明宗", type:"传闻／势力", on:[2,3,4,5,6,7,8,9,10], note:"②远观，未交往"},
+    {rel:"丁松言 ⇄ 邵神医", type:"诊治", on:[4,5,6,7,8,9,10], note:"④诊为“无伤无疾”的离魂症"},
+    {rel:"丁松言 ⇄ 余先生", type:"暗中保护", on:[4,5,6,7,8,9,10], note:"④甄府供奉，随行钓鱼"},
+    {rel:"秦暖笙 → 邵神医／余先生", type:"相请", on:[4,5,6,7,8,9,10], note:"④一前一后请来"},
+    {rel:"丁松言 ⇄ 许长安", type:"结伴同行", on:[5,6,7,8,9,10], note:"⑤同去当康庙；此后仍是市集同伴"},
+    {rel:"丁轻烟 ⇄ 许长安", type:"街坊", on:[5,6,7,8,9,10], note:"⑤警告他别偷二哥"},
+    {rel:"丁松言 ⇄ 无首民骁骑尉", type:"一面之缘", on:[6], note:"⑥动了结交学武之心"},
+    {rel:"丁松言 ⇄ 白裙少女", type:"听书 · 留人情", on:[7,8,9,10], note:"⑦掷银来听；⑧断章留钩；留话“天阳会馆·小青”"},
+    {rel:"酒糟鼻男子 ⇄ 丁松言", type:"认出 · 惊走", on:[7,9,10], note:"⑦见鬼般认出；⑨被诈出内情；⑩被丁大牛打死"},
+    {rel:"陈羽亮 → 酒糟鼻男子", type:"驱使", on:[9,10], note:"⑨诈出他是传话人"},
+    {rel:"陈羽亮 ⇄ 丁松言", type:"主使 · 敌对", on:[9,10], note:"⑨疑似谋害前身；⑩当面为敌"},
+    {rel:"余先生 → 陈羽亮", type:"追敌", on:[10], note:"⑩捕风七法伤其双目"},
+    {rel:"丁大牛 → 酒糟鼻男子", type:"一拳打死", on:[10], note:"⑩第一次露出“喜欢杀人”"}
   ];
 
   const KIND_STYLE = {
@@ -392,7 +467,9 @@
     blood: {fill:"#ffffff", stroke:"#3f6a9e", sw:1.6, dash:"",         name:"#2b2721"},
     soc:   {fill:"#ffffff", stroke:"#7fa08c", sw:1.5, dash:"",         name:"#2b2721"},
     power: {fill:"#f4f1ea", stroke:"#b3aa9c", sw:1.4, dash:"7 5",      name:"#5b5347"},
-    past:  {fill:"#f8f9fc", stroke:"#a9b0c4", sw:1.4, dash:"7 5",      name:"#5b5347"}
+    past:  {fill:"#f8f9fc", stroke:"#a9b0c4", sw:1.4, dash:"7 5",      name:"#5b5347"},
+    rose:  {fill:"#fff7fa", stroke:"#c2708c", sw:1.9, dash:"",         name:"#a8456b"},
+    foe:   {fill:"#fff6f4", stroke:"#b0372b", sw:1.6, dash:"7 5",      name:"#8f2f26"}
   };
   const EDGE_STYLE = {
     main:  {stroke:"#b0372b", sw:2.6, dash:"",     arrow:true,  text:"#b0372b"},
@@ -509,11 +586,11 @@
       fill:s.fill, stroke:s.stroke, "stroke-width":s.sw,
       "stroke-dasharray":s.dash, class:"box"
     });
-    const tName = el("text", {x:n.cx, y:n.cy-4, "text-anchor":"middle",
-      "font-size": n.kind==="hero" ? "17" : "14.5", "font-weight":"600",
+    const tName = el("text", {x:n.cx, y:n.cy-5, "text-anchor":"middle",
+      "font-size": n.kind==="hero" ? "19" : "16", "font-weight":"600",
       fill:s.name, "letter-spacing":"0.02em"});
-    const tSub = el("text", {x:n.cx, y:n.cy+15, "text-anchor":"middle",
-      "font-size":"10.5", fill:"#857b70"});
+    const tSub = el("text", {x:n.cx, y:n.cy+17, "text-anchor":"middle",
+      "font-size":"11", fill:"#857b70"});
     g.appendChild(rect); g.appendChild(tName); g.appendChild(tSub);
     gNodes.appendChild(g);
     nodeEls[n.id] = {g, rect, tName, tSub};
@@ -592,6 +669,13 @@
       s.addEventListener("click", ev => { ev.stopPropagation(); toggleFocus(id); });
       chips.appendChild(s);
     });
+    if(!c.newNodes.length){
+      const s0 = document.createElement("span");
+      s0.className = "chip";
+      s0.style.color = "#b3a89a";
+      s0.textContent = "— 本章无新人物";
+      chips.appendChild(s0);
+    }
 
     const ul = document.getElementById("changes");
     ul.innerHTML = "";
@@ -667,14 +751,14 @@
     render(1);
     timer = setInterval(() => {
       const next = cur + 1;
-      if(next > 5){ stop(); return; }
+      if(next > 10){ stop(); return; }
       render(next);
     }, 2200);
   });
 
   /* 键盘 */
   document.addEventListener("keydown", ev => {
-    if(ev.key === "ArrowRight" && cur < 5){ stop(); render(cur+1); }
+    if(ev.key === "ArrowRight" && cur < 10){ stop(); render(cur+1); }
     if(ev.key === "ArrowLeft"  && cur > 1){ stop(); render(cur-1); }
   });
 
@@ -690,7 +774,7 @@
     tdType.style.color = "#857b70"; tdType.style.fontSize = "12.5px";
     tdType.textContent = row.type;
     tr.appendChild(tdType);
-    for(let ch = 1; ch <= 5; ch++){
+    for(let ch = 1; ch <= 10; ch++){
       const td = document.createElement("td");
       td.className = "c" + (row.on.includes(ch) ? " on" : "");
       td.dataset.ch = ch;
@@ -706,12 +790,12 @@
   /* 初始章节：?ch=3 */
   /* 窄屏用的卡片式矩阵 */
   const cardsBox = document.getElementById("matrixCards");
-  const CIRC = "①②③④⑤";
+  const CIRC = "①②③④⑤⑥⑦⑧⑨⑩";
   MATRIX.forEach(row => {
     const d = document.createElement("div");
     d.className = "mcard";
     d.innerHTML = `<h4>${row.rel}</h4><div class="t">${row.type}</div>` +
-      `<div class="dots">` + [1,2,3,4,5].map(ch =>
+      `<div class="dots">` + [1,2,3,4,5,6,7,8,9,10].map(ch =>
         `<span class="dot${row.on.includes(ch) ? " on" : ""}" data-ch="${ch}">${CIRC[ch-1]}</span>`
       ).join("") + `</div><div class="n">${row.note}</div>`;
     cardsBox.appendChild(d);
@@ -722,12 +806,12 @@
   function centerGraph(){
     if(!window.matchMedia('(max-width:760px)').matches) return;
     const w = document.getElementById('graph').getBoundingClientRect().width;
-    gsBox.scrollLeft = 580 * (w / 1220) - gsBox.clientWidth / 2;
+    gsBox.scrollLeft = 720 * (w / 1460) - gsBox.clientWidth / 2;
   }
   setTimeout(centerGraph, 80);
 
   const qs = new URLSearchParams(location.search);
-  const start = Math.min(5, Math.max(1, parseInt(qs.get("ch") || "1", 10) || 1));
+  const start = Math.min(10, Math.max(1, parseInt(qs.get("ch") || "1", 10) || 1));
   render(start, false);
   if(qs.get("play") === "1") playBtn.click();
 })();
