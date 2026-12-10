@@ -44,10 +44,11 @@
   .swipe{display:none;text-align:center;font-size:11.5px;color:#b3a89a;padding:4px 0 2px}
   .axis line{stroke:#efe7d9}
   .axis text{font-size:11px;fill:#b3a89a}
-  .gridline{stroke:#f2ebdd;stroke-width:1}
-  .ln{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;transition:opacity .2s}
+  .gridline{stroke:#f6efe2;stroke-width:1}
+  .area{opacity:.32}
+  .ln{fill:none;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round;opacity:.92;transition:opacity .2s}
   .pt{cursor:pointer;transition:opacity .2s,r .15s}
-  .pt:hover{r:7}
+  .pt:hover{r:6}
   .ser.dim,.pt.dim{opacity:.1}
   .ser{fill:none;transition:opacity .2s}
 
@@ -212,6 +213,44 @@
   }
 
   /* ---- 画图 ---- */
+  /* 单调三次样条（Fritsch–Carlson）：平滑但不过冲，不会出现回环 */
+  function smooth(pts){
+    const n = pts.length;
+    if(!n) return "";
+    if(n === 1) return "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
+    const dx = [], dy = [], sl = [];
+    for(let i = 0; i < n-1; i++){
+      dx[i] = pts[i+1][0] - pts[i][0];
+      dy[i] = pts[i+1][1] - pts[i][1];
+      sl[i] = dx[i] ? dy[i] / dx[i] : 0;
+    }
+    const m = new Array(n);
+    m[0] = sl[0];
+    m[n-1] = sl[n-2];
+    for(let i = 1; i < n-1; i++){
+      m[i] = (sl[i-1] * sl[i] <= 0) ? 0 : (sl[i-1] + sl[i]) / 2;
+    }
+    for(let i = 0; i < n-1; i++){
+      if(sl[i] === 0){ m[i] = 0; m[i+1] = 0; continue; }
+      const a = m[i] / sl[i], b = m[i+1] / sl[i];
+      const s = a*a + b*b;
+      if(s > 9){
+        const tau = 3 / Math.sqrt(s);
+        m[i] = tau * a * sl[i];
+        m[i+1] = tau * b * sl[i];
+      }
+    }
+    let d = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
+    for(let i = 0; i < n-1; i++){
+      const c1x = pts[i][0] + dx[i]/3, c1y = pts[i][1] + m[i]*dx[i]/3;
+      const c2x = pts[i+1][0] - dx[i]/3, c2y = pts[i+1][1] - m[i+1]*dx[i]/3;
+      d += "C" + c1x.toFixed(1) + " " + c1y.toFixed(1) + " " +
+           c2x.toFixed(1) + " " + c2y.toFixed(1) + " " +
+           pts[i+1][0].toFixed(1) + " " + pts[i+1][1].toFixed(1);
+    }
+    return d;
+  }
+
   function draw(maxCh){
     const parts = [];
     // 网格与坐标
@@ -224,11 +263,19 @@
     yl.forEach(([v, t]) => {
       parts.push('<text x="' + (L-12) + '" y="' + (y(v)+4).toFixed(1) + '" text-anchor="end">' + t + '</text>');
     });
-    for(let ch = 1; ch <= 60; ch += 5){
+    for(let ch = 1; ch <= 60; ch += 10){
       parts.push('<text x="' + x(ch).toFixed(1) + '" y="' + (H-14) + '" text-anchor="middle">' + ch + '</text>');
     }
     parts.push('<text x="' + (W-R) + '" y="' + (H-2) + '" text-anchor="end">章</text>');
     parts.push('</g>');
+
+    // 渐变定义
+    parts.push('<defs>' + ORDER.map(k => {
+      const c = WHOS[k][1];
+      return '<linearGradient id="g-' + k + '" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="' + c + '" stop-opacity=".13"/>' +
+        '<stop offset="100%" stop-color="' + c + '" stop-opacity="0"/></linearGradient>';
+    }).join("") + '</defs>');
 
     // 五条线
     ORDER.forEach(k => {
@@ -236,20 +283,27 @@
       const evs = EVENTS.filter(e => e.who === k && e.ch <= maxCh).sort((a,b) => a.ch - b.ch);
       if(!evs.length) return;
       const pts = evs.map(e => [x(e.ch), y(SCORE[e.kind] + OFF[k])]);
-      const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+      const d = smooth(pts);
+      const base = y(Y0);
+      if(pts.length > 1){
+        const area = d + "L" + pts[pts.length-1][0].toFixed(1) + " " + base.toFixed(1) +
+                     "L" + pts[0][0].toFixed(1) + " " + base.toFixed(1) + "Z";
+        parts.push('<path class="area" data-who="' + k + '" d="' + area + '" fill="url(#g-' + k + ')"/>');
+      }
       parts.push('<path class="ser" data-who="' + k + '" d="' + d + '" stroke="' + color + '"/>');
       evs.forEach(e => {
         const cx = +x(e.ch).toFixed(1), cy = +y(SCORE[e.kind] + OFF[k]).toFixed(1);
         const tip = '<title>' + WHOS[k][0] + " · 第" + e.ch + "章 · " + e.title + "：" + e.text + "</title>";
         const base = 'class="pt" data-who="' + k + '" data-i="' + EVENTS.indexOf(e) + '"';
         if(e.kind === "break"){
-          parts.push('<path ' + base + ' d="M' + cx + ' ' + (cy-6) + 'L' + (cx+6) + ' ' + cy +
-            'L' + cx + ' ' + (cy+6) + 'L' + (cx-6) + ' ' + cy + 'Z" fill="' + color + '">' + tip + '</path>');
+          parts.push('<path ' + base + ' d="M' + cx + ' ' + (cy-5.5) + 'L' + (cx+5.5) + ' ' + cy +
+            'L' + cx + ' ' + (cy+5.5) + 'L' + (cx-5.5) + ' ' + cy + 'Z" fill="' + color +
+            '" stroke="#fffdfa" stroke-width="1.2">' + tip + '</path>');
         } else {
           const hollow = (e.kind === "reveal" || e.kind === "loss" || e.kind === "help");
-          parts.push('<circle ' + base + ' cx="' + cx + '" cy="' + cy + '" r="5" fill="' +
-            (hollow ? "#fff" : color) + '" stroke="' + (e.kind === "loss" ? "#bdb2a3" : color) +
-            '" stroke-width="2">' + tip + '</circle>');
+          parts.push('<circle ' + base + ' cx="' + cx + '" cy="' + cy + '" r="4.4" fill="' +
+            (hollow ? "#fffdfa" : color) + '" stroke="' + (e.kind === "loss" ? "#bdb2a3" : color) +
+            '" stroke-width="1.8">' + tip + '</circle>');
         }
       });
     });
