@@ -18,19 +18,19 @@
 ## 二、文件结构
 
 ```
-index.html   主页：前 10 章精读，19 节点 / 27 关系，逐章推进
-juan1.html   全卷地图：60 章分六幕，每幕一张图；数据在 scripts/gen_juan1.py 里，改脚本后重跑生成
+index.html   首页：60 章 · 六幕地图（脚本产物，改 scripts/gen_juan1.py 后重跑）
+detail.html  第一幕细读：前 10 章，19 节点 / 27 关系，逐章推进
 meiren.html  次级页：四位女性的线（1–10 章）
 原文/        十章正文 + 索引（本地，不入库）
 scripts/     fetch_qidian.py 抓取脚本（本地，不入库）
 ```
 
-`index.html` 与 `meiren.html` 共用同一套渲染机制，只是数据不同，**改结构时两页要同步改**；
-`juan1.html` 是脚本产物，不要手改，改 `scripts/gen_juan1.py` 后重跑。
+`detail.html` 与 `meiren.html` 共用同一套渲染机制，只是数据不同，**改结构时两页要同步改**；
+`index.html` 是脚本产物，不要手改，改 `scripts/gen_juan1.py` 后重跑。
 
 ## 三、数据在哪
 
-`index.html` / `meiren.html` 各含四块 `const`，位置在 `<script>` 里；`juan1.html` 的数据在 `scripts/gen_juan1.py` 的 `PHASES` 中（每幕一份 nodes/edges）。
+`detail.html` / `meiren.html` 各含四块 `const`，位置在 `<script>` 里；`index.html` 的数据在 `scripts/gen_juan1.py` 的 `PHASES` 中（每幕一份 nodes/edges）。
 
 | 常量 | 作用 | 关键字段 |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ scripts/     fetch_qidian.py 抓取脚本（本地，不入库）
 | `EDGES` | 关系连线 | `a` `b`、`kind`、`from`（从此章可见）、`label`（同样按章覆盖） |
 | `MATRIX` | 底部矩阵 | `rel` / `type` / `on`（生效章节数组）/ `note` |
 
-画布尺寸写在 `<svg viewBox>` 里（主站 1460×900，次级页 1200×770），节点坐标必须落在画布内。
+画布尺寸写在 `<svg viewBox>` 里（细读页 1460×900，美人页 1200×770，六幕页 1400×900），节点坐标必须落在画布内。
 
 ## 四、加一章要改什么
 
@@ -51,7 +51,7 @@ scripts/     fetch_qidian.py 抓取脚本（本地，不入库）
 
 ## 五、提交前必做
 
-- 打开三个页面：主页逐章切换、美人页逐章切换、六幕页逐幕切换，**控制台无报错**；
+- 打开三个页面：首页逐幕切换、细读页逐章切换、美人页逐章切换，**控制台无报错**；
 - 图检查：连线不穿节点、标签不压节点、标签互不重叠（用 `getBBox` 采样判断）；
 - 390px 窄屏：无横向溢出、图谱可滑动、矩阵切换成卡片；
 - `git status` 确认没有 `原文/`、`scripts/`、`tmp/` 混进来。

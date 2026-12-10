@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>《剑烛大荒》一至十章 · 人物关系演变</title>
+<title>《剑烛大荒》第一卷 · 六幕地图</title>
 <style>
   :root{
     --paper:#f6f1e8; --card:#fffdf9; --ink:#2b2721; --muted:#857b70;
@@ -33,6 +33,9 @@
   h1 small{display:block;font-family:inherit;font-size:15px;font-weight:400;color:var(--muted);letter-spacing:.06em;margin-top:10px}
   .src{font-size:12.5px;color:var(--muted);text-align:right;line-height:1.9;border-left:2px solid var(--line);padding-left:14px}
   .src b{color:var(--ink);font-weight:600}
+  .back{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#857b70;
+    text-decoration:none;border:1px solid #e2d8c8;border-radius:999px;padding:5px 12px;margin-bottom:14px;transition:.2s}
+  .back:hover{color:#2b2721;border-color:#c9b79a}
   .cross{color:#a8456b;text-decoration:none;font-weight:600;border-bottom:1px dashed #e2c6d2}
   .cross:hover{color:#8f2f5c}
 
@@ -182,642 +185,170 @@
     h1{font-size:27px}
     .src{text-align:left;border-left:none;padding-left:0}
   }
+
+  .back{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#857b70;
+    text-decoration:none;border:1px solid #e2d8c8;border-radius:999px;padding:5px 12px;margin-bottom:14px}
+  .back:hover{color:#2b2721;border-color:#c9b79a}
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 20px}
+  .tab{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:14px;
+    padding:10px 16px;cursor:pointer;font:inherit;text-align:left;color:var(--muted);
+    display:flex;flex-direction:column;gap:2px;transition:.22s;min-width:150px}
+  .tab b{font-size:14px;color:var(--ink);letter-spacing:.04em}
+  .tab span{font-size:11.5px;letter-spacing:.1em}
+  .tab i{font-style:normal;font-size:12px;opacity:.75}
+  .tab:hover{transform:translateY(-1px);border-color:#d9cbb4}
+  .tab.on{background:var(--ink);border-color:var(--ink);color:#fdf8ef;box-shadow:0 6px 18px rgba(43,39,33,.18)}
+  .tab.on b,.tab.on i{color:#fdf8ef}
+  .stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+  .board{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:8px 10px 4px;
+    box-shadow:0 10px 30px rgba(90,72,42,.07)}
+  .board svg{width:100%;height:auto;display:block}
+  svg .e{stroke-width:1.4;stroke-linecap:round}
+  svg .e.blood{stroke:#3f6a9e}
+  svg .e.bond{stroke:#b0372b;stroke-width:2.2}
+  svg .e.deal{stroke:#7fa08c}
+  svg .e.war{stroke:#b0372b;stroke-dasharray:5 4}
+  svg .n rect{fill:#fff;stroke:#8ea9c9;stroke-width:1.6}
+  svg .n.hero rect{fill:#fff6f2;stroke:#b0372b;stroke-width:2.6}
+  svg .n.friend rect{stroke:#7fa08c}
+  svg .n.foe rect{fill:#fff6f4;stroke:#b0372b;stroke-dasharray:6 4}
+  svg .n.org rect{fill:#f4f1ea;stroke:#b3aa9c;stroke-dasharray:6 4}
+  svg .nm{text-anchor:middle;font-size:15.5px;font-weight:600;fill:#2b2721}
+  svg .n.hero .nm{fill:#b0372b;font-size:17px}
+  svg .n.foe .nm{fill:#8f2f26}
+  svg .sb{text-anchor:middle;font-size:10.5px;fill:#857b70}
+  svg .n.dim{opacity:.18}
+  svg .e.dim{opacity:.12}
+  .panel{position:sticky;top:18px;display:flex;flex-direction:column;gap:16px}
+  .card h2{margin:0 0 2px;font-size:20px;font-family:"Songti SC","STSong",serif}
+  .card .meta{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+  .desc{font-size:13.4px;color:#4a443c;margin:0 0 4px}
+  .card h3{margin:16px 0 8px;font-size:12.5px;font-weight:600;letter-spacing:.14em;color:var(--muted);
+    display:flex;align-items:center;gap:8px}
+  .card h3::after{content:"";flex:1;height:1px;background:var(--line)}
+  ul.rev{margin:0;padding-left:16px;font-size:13px;color:#4a443c}
+  ul.rev li{margin:5px 0}
+  ul.rev li::marker{color:#c9b79a}
+  ol.chs{margin:0;padding-left:0;list-style:none;font-size:12.6px;color:#4a443c}
+  ol.chs li{display:flex;gap:8px;padding:4px 0;border-bottom:1px dashed #f0e8db}
+  ol.chs li:last-child{border:none}
+  ol.chs b{color:#857b70;font-weight:600;min-width:26px}
+  ol.chs em{font-style:normal;color:#2b2721;font-weight:600;margin-right:4px}
+  @media (max-width:1080px){
+    .stage{grid-template-columns:1fr}
+    .panel{position:static}
+    .tab{min-width:0;padding:8px 12px}
+    .graph-scroll{overflow-x:auto}
+    .graph-scroll svg{min-width:720px}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-
   <header class="top">
     <div>
-      <div class="kicker">起点中文网 · 爱潜水的乌贼</div>
-      <h1>《剑烛大荒》人物关系演变
-        <small>第一卷「当时年少春衫薄」· 第一章—第十章</small>
+      <a class="back" href="detail.html">← 前十章细读</a>
+      <div class="kicker">《剑烛大荒》· 爱潜水的乌贼</div>
+      <h1>第一卷 · 六幕地图
+        <small>「当时年少春衫薄」· 第一至六十章 · 193,439 字</small>
       </h1>
     </div>
     <div class="src">
-      <b>数据</b>　第一至十章正文（共 33,214 字）<br>
-      <b>读法</b>　①—⑩ 逐章推进，节点与关系按章显隐<br>
-      <b>提示</b>　悬停／点按人物可高亮其全部连线<br>
-      <a class="cross" href="meiren.html">另见：四位美人的纠葛 →</a><br>
-      <a class="cross" href="juan1.html">第一卷全卷地图（六幕）→</a>
+      <b>读法</b>　一幕十章，看这一幕里的人际结构<br>
+      <b>提示</b>　悬停人物可高亮其连线<br>
+      <b>另见</b>　<a class="cross" href="meiren.html">四位美人的纠葛 →</a>
     </div>
   </header>
 
-  <div class="chapters" id="chapters"></div>
+  <div class="tabs"><button class="tab" data-p="0" type="button"><b>第一幕</b><span>1–10</span><i>破庙与城余巷</i></button>
+<button class="tab" data-p="1" type="button"><b>第二幕</b><span>11–20</span><i>秘传山海经</i></button>
+<button class="tab" data-p="2" type="button"><b>第三幕</b><span>21–30</span><i>地牢里的贵客</i></button>
+<button class="tab" data-p="3" type="button"><b>第四幕</b><span>31–40</span><i>蛾种与幽冥</i></button>
+<button class="tab" data-p="4" type="button"><b>第五幕</b><span>41–50</span><i>江波堂之乱</i></button>
+<button class="tab" data-p="5" type="button"><b>第六幕</b><span>51–60</span><i>正主</i></button></div>
 
   <div class="stage">
-    <div class="board">
-      <div class="graph-scroll">
-        <svg id="graph" viewBox="0 0 1460 900" role="img" aria-label="人物关系图"></svg>
-      </div>
-      <div class="swipe-hint">← 左右滑动查看完整图谱，点人物可高亮其关系 →</div>
+    <div class="board"><div class="graph-scroll"><svg id="graph" viewBox="0 0 1400 900"></svg></div>
       <div class="legend">
-        <span><i style="background:#b0372b"></i>主线 / 事件</span>
         <span><i style="background:#3f6a9e"></i>血缘</span>
-        <span><i style="background:#7fa08c"></i>街坊 / 帮手</span>
-        <span><i class="dash"></i>存疑 / 势力</span>
-        <span><i class="dashg"></i>前世 / 仅被提及</span>
+        <span><i style="background:#b0372b"></i>主线 · 情感</span>
+        <span><i style="background:#7fa08c"></i>交情 · 交易</span>
         <span><i style="background:none;border-top:2px dashed #b0372b;height:0"></i>敌对</span>
-        <span style="color:#a3988a">← → 切换章节</span>
+        <span><i class="dashg"></i>势力</span>
       </div>
     </div>
 
     <aside class="panel">
       <div class="card">
-        <h2 id="chapTitle">第一章 晓梦</h2>
-        <div class="meta" id="chapMeta"></div>
-        <p class="desc" id="chapDesc"></p>
-
-        <h3>本章新登场</h3>
-        <div class="chips" id="newNodes"></div>
-
-        <h3>关系变化</h3>
-        <ul class="changes" id="changes"></ul>
-
-        <div class="hint">灰色虚框＝仅被提及／势力；金虚线＝存疑或未坐实。称谓在实名出现后自动换成姓名。</div>
+        <h2 id="ptitle"></h2>
+        <div class="meta" id="pmeta"></div>
+        <p class="desc" id="pdesc"></p>
+        <h3>本幕揭示</h3>
+        <ul class="rev" id="prev"></ul>
+        <h3>十章目录</h3>
+        <ol class="chs" id="pch"></ol>
       </div>
     </aside>
   </div>
 
-  <section class="matrix">
-    <h2>关系演变矩阵</h2>
-    <div class="sub">● 该章关系成立或仍有效；选中章节的列会高亮。称谓→实名、关系性质的变化写在备注里。</div>
-    <table>
-      <thead>
-        <tr>
-          <th style="width:250px">关系</th>
-          <th style="width:150px">性质</th>
-          <th class="c">①</th><th class="c">②</th><th class="c">③</th><th class="c">④</th><th class="c">⑤</th><th class="c">⑥</th><th class="c">⑦</th><th class="c">⑧</th><th class="c">⑨</th><th class="c">⑩</th>
-          <th>变化备注</th>
-        </tr>
-      </thead>
-      <tbody id="matrixBody"></tbody>
-    </table>
-    <div class="matrix-cards" id="matrixCards"></div>
-  </section>
-
   <footer>
-    本页为静态单文件，无外部依赖，可直接双击打开或本地托管；不包含小说正文，仅在评论范围内保留极少量原文短语。<br>
-    图中"爹/娘/大哥/秦姐姐"等称谓按原文口吻保留，实名（丁胜意、刘玉藻、丁大牛、秦暖笙）出自第三、四章。
+    本页为静态单文件，不含小说正文；人物与关系依据第一至六十章正文归纳，身份反转按“揭晓章节”呈现。<br>
+    身份对照：丁轻烟＝季寒衣（第 51 章）· 刘玉藻＝齐潇湘 · 丁胜意＝邱辰 · 丁大牛＝李彘 · 白裙少女＝小青＝苏青璃。
   </footer>
 </div>
-
 <script>
 (function(){
   "use strict";
-
-  /* ---------------------------------------------------------------- 数据 */
-  const CH = [
-    {no:"一", title:"晓梦", words:3040,
-     desc:"破庙醒来，借尸还魂。丁轻烟以“二哥”相认，报出“丁松言”这个名字与一家长辈。",
-     newNodes:["hero","qy","fu","mu","da","nuan","tou","dao"],
-     changes:[
-       "丁松言穿越，记忆空白，只余前世。",
-       "与丁轻烟“兄妹互认”：她先自称“姐姐”试探，再改口“二哥”。",
-       "前世线：劝架时被隔壁桌小年轻持刀捅伤。",
-       "家人全部只闻其名：爹、娘、大哥，以及“投奔姨母家的秦姐姐”。"
-     ]},
-    {no:"二", title:"木鸢", words:3853,
-     desc:"奇股人曲三郎驾木鸢飞车来寻，兄妹婉谢不坐；回城路上看清这个世界的底子。",
-     newNodes:["qu","yi","ming"],
-     changes:[
-       "曲中横（曲三郎）驾木鸢飞车来寻，对丁轻烟颇为讨好。",
-       "兄妹都“不敢坐”——木车马木御者不可靠的传闻。",
-       "世界底细：奇股人机关、望楼、羿叔“射日九箭”、宵明宗与官府共管治安。"
-     ]},
-    {no:"三", title:"丁家", words:3257,
-     desc:"回城余巷家中，爹娘与大哥正式现身；前身是“讲史”说书人，死因成谜。",
-     newNodes:["fu","mu","da"],
-     changes:[
-       "三人现身并“实名”：爹丁胜意（县衙书办）、娘刘玉藻、大哥丁大牛（天生神力）。",
-       "前身身份：讲史说书人。当日离庙后行踪成谜、身上银钱尽失。",
-       "丁松言第一次生出“有人想害我”的判断。",
-       "刘玉藻决定带儿子去甄府找暖笙表姐——“秦姐姐”有了下落。"
-     ]},
-    {no:"四", title:"隔帘夜话", words:3631,
-     desc:"甄府中，秦暖笙请来神医与供奉；夜里隔屏风，揭出大哥的身世。",
-     newNodes:["nuan","zhen","shao","yu"],
-     changes:[
-       "“秦姐姐”＝秦暖笙：甄府二爷的妾室，受宠、体面，把此事上纲上线到甄府。",
-       "邵神医：诊为“无伤无疾”的离魂症，分文不取，只想弄明白。",
-       "余先生：甄府供奉，让丁松言照常出摊，自己暗中随行“钓鱼”。",
-       "家世揭示：丁大牛是母亲被掳后所生——全家戴帷帽的缘由。"
-     ]},
-    {no:"五", title:"城余巷一霸", words:3349,
-     desc:"清早一家人各自塞钱；与偷儿许长安同去当康庙，听书摊讲江湖事。",
-     newNodes:["xu"],
-     changes:[
-       "许长安（偷儿）与丁松言结伴同行，暗恋丁轻烟。",
-       "丁轻烟自称“城余巷一霸”，警告许长安不许偷二哥。",
-       "经济线：爹的私房、娘的碎银、小妹的压箱底铜钱，全落到丁松言身上。",
-       "听说书：江湖传闻（金少冲剑试天下、苏云章破其七杀剑法）——下一条线的引子。"
-     ]},
-    {no:"六", title:"大赵", words:3129,
-     desc:"市集说书摸江湖：绝色谱、苏流丹、宵明宗；见到刑天之族的无首民，动了结交之心。",
-     newNodes:["xiao"],
-     changes:[
-       "听书人讲《江湖绝色谱》、苏流丹与风亦宁旧事。",
-       "向旧书贩打听宵明宗，对方讳莫如深。",
-       "见刑天之族无首民骁骑尉（侨乾州来、奉旨整顿定江府兵营）。",
-       "丁松言心动：想结交此人，顺带找学武的门路。"
-     ]},
-    {no:"七", title:"惊蛇", words:3232,
-     desc:"酒糟鼻男子认出“已死”的他，惊恐逃走；白裙少女掷银听书。",
-     newNodes:["zui","bai"],
-     changes:[
-       "酒糟鼻男子见鬼般认出丁松言并逃走——前身之死有了活口。",
-       "白裙少女掷银听书，出手阔绰，主动来寻。",
-       "少年丫鬟青裙相随；少女一行住天阳会馆。",
-       "丁松言定策：不求财、不求人，只留人情。"
-     ]},
-    {no:"八", title:"说书", words:3177,
-     desc:"现编《白蛇传》吊住少女，在法海出场处断章；少女留话天阳会馆“找小青”。",
-     newNodes:[],
-     changes:[
-       "借白裙与青裙开讲《白蛇传》，以《渡情》起调。",
-       "故意在法海出场处断章，不收赏钱——把钩子留在人情里。",
-       "少女留话：住天阳会馆，可找“小青”。",
-       "独行僻巷，再遇酒糟鼻男子。"
-     ]},
-    {no:"九", title:"一诈再诈", words:3370,
-     desc:"连番试探，诈出幕后是小船帮幡主陈羽亮；前身卖过犯忌的《秘传山海经》。",
-     newNodes:["chen"],
-     changes:[
-       "诈出幕后是陈幡主，且曾出银遣他远走。",
-       "前身售出《秘传山海经》，此书犯忌。",
-       "假意答应离城，末了反口一问。",
-       "“你说，陈幡主此时会在哪？”——话头指向章末。"
-     ]},
-    {no:"十", title:"人不可貌相", words:3176,
-     desc:"余先生追敌，丁大牛一拳打死酒糟鼻男子；陈羽亮双目被“捕风七法”所伤。",
-     newNodes:[],
-     changes:[
-       "丁松言借闲聊提醒余先生：敌在附近。",
-       "丁大牛自白：瞒着母亲暗中跟随，且“很喜欢杀人”。",
-       "余先生以捕风七法重创陈羽亮双目。",
-       "失明的陈羽亮喊出“捕风七法”——余先生的底子被叫破。"
-     ]}
-  ];
-
-  const NODES = [
-    /* 中心 */
-    {id:"hero", cx:720, cy:450, w:164, h:92, kind:"hero", appear:1,
-     names:{0:"丁松言"}, subs:{0:"穿越者 · 记忆空白"}},
-    /* 丁家 */
-    {id:"fu",   cx:250, cy:140, w:150, h:82, kind:"blood", appear:1,
-     names:{0:"爹（父亲）", 3:"丁胜意"}, subs:{0:"仅被提及", 3:"县衙书办 · 亲爹"}},
-    {id:"mu",   cx:250, cy:290, w:150, h:82, kind:"blood", appear:1,
-     names:{0:"娘（母亲）", 3:"刘玉藻"}, subs:{0:"仅被提及", 3:"篦头人 · 抄经"}},
-    {id:"da",   cx:250, cy:440, w:150, h:82, kind:"blood", appear:1,
-     names:{0:"大哥（长兄）", 3:"丁大牛"}, subs:{0:"仅被提及", 3:"九尺 · 天生神力", 10:"喜欢杀人 · 暗护"}},
-    {id:"qy",   cx:520, cy:150, w:152, h:84, kind:"blood", appear:1,
-     names:{0:"丁轻烟"}, subs:{0:"妹妹 · 十四五岁"}},
-    /* 前世 */
-    {id:"tou",  cx:110, cy:650, w:140, h:76, kind:"past", appear:1,
-     names:{0:"投资人"}, subs:{0:"晚宴同席 · 前世"}},
-    {id:"dao",  cx:110, cy:800, w:150, h:76, kind:"past", appear:1,
-     names:{0:"隔壁桌小年轻"}, subs:{0:"“二愣子” · 持刀者"}},
-    /* 甄府 */
-    {id:"nuan", cx:1010, cy:150, w:172, h:88, kind:"blood", appear:1,
-     names:{0:"姨母家 · 秦姐姐", 4:"秦暖笙"}, subs:{0:"投奔寄居 · 存疑", 4:"表姐 · 甄府二爷妾室"}},
-    {id:"zhen", cx:1240, cy:95,  w:140, h:70, kind:"power", appear:4,
-     names:{0:"甄府"}, subs:{0:"供有高手与神医"}},
-    {id:"shao", cx:1240, cy:235, w:140, h:74, kind:"soc", appear:4,
-     names:{0:"邵神医"}, subs:{0:"药王派 · 分文不取"}},
-    {id:"yu",   cx:1240, cy:375, w:140, h:74, kind:"soc", appear:4,
-     names:{0:"余先生"}, subs:{0:"甄府供奉 · 暗中随行", 10:"捕风七法"}},
-    /* 市集 / 江湖 */
-    {id:"qu",   cx:450, cy:720, w:150, h:80, kind:"soc", appear:2,
-     names:{0:"曲中横"}, subs:{0:"曲三郎 · 奇股人 · 木鸢"}},
-    {id:"xu",   cx:600, cy:770, w:150, h:80, kind:"soc", appear:5,
-     names:{0:"许长安"}, subs:{0:"城余巷偷儿 · 结伴"}},
-    {id:"bai",  cx:1100, cy:780, w:168, h:86, kind:"rose", appear:7,
-     names:{0:"白裙少女"}, subs:{0:"天阳会馆 · 可找“小青”"}},
-    /* 对手 */
-    {id:"zui",  cx:800, cy:680, w:154, h:80, kind:"foe", appear:7,
-     names:{0:"酒糟鼻男子"}, subs:{0:"传话人 · 受陈羽亮驱使", 10:"被丁大牛打死"}},
-    {id:"chen", cx:1010, cy:545, w:160, h:82, kind:"foe", appear:9,
-     names:{0:"陈羽亮"}, subs:{0:"小船帮幡主 · 玄龟神功"}},
-    /* 势力 */
-    {id:"xiao", cx:1300, cy:510, w:164, h:80, kind:"power", appear:6,
-     names:{0:"无首民骁骑尉"}, subs:{0:"刑天之族 · 侨乾州来"}},
-    {id:"yi",   cx:1300, cy:650, w:150, h:80, kind:"power", appear:2,
-     names:{0:"羿叔"}, subs:{0:"临江县尉 · 射日九箭"}},
-    {id:"ming", cx:1300, cy:780, w:150, h:76, kind:"power", appear:2,
-     names:{0:"宵明宗"}, subs:{0:"门派 · 共管巡防"}}
-  ];
-
-  /* kind: blood 血缘 | main 主线 | past 前世 | event 事件 | serve 存疑/势力 | social 街坊帮手 */
-  const EDGES = [
-    {a:"hero", b:"qy",   kind:"main",  from:1, label:{0:"兄妹 · 破庙互认", 2:"兄妹同行", 5:"护兄一霸"}},
-    {a:"hero", b:"fu",   kind:"blood", from:1, label:{0:"父子"}},
-    {a:"hero", b:"mu",   kind:"blood", from:1, label:{0:"母子"}},
-    {a:"hero", b:"da",   kind:"blood", from:1, label:{0:"兄弟", 10:"兄弟 · 暗护"}},
-    {a:"fu",   b:"mu",   kind:"blood", from:1, label:{0:"夫妻"}},
-    {a:"mu",   b:"da",   kind:"blood", from:1, label:{0:"", 4:"被掳后所生"}},
-    {a:"hero", b:"nuan", kind:"serve", from:1, label:{0:"寄居", 4:"表姐"}},
-    {a:"hero", b:"qu",   kind:"social", from:2, label:{0:"寻人"}},
-    {a:"qy",   b:"qu",   kind:"social", from:2, label:{0:"街坊"}},
-    {a:"yi",   b:"ming", kind:"power", from:2, label:{0:"同守望楼"}},
-    {a:"hero", b:"shao", kind:"social", from:4, label:{0:"诊治"}},
-    {a:"hero", b:"yu",   kind:"social", from:4, label:{0:"暗中保护"}},
-    {a:"nuan", b:"zhen", kind:"serve", from:4, label:{0:"妾室"}},
-    {a:"nuan", b:"shao", kind:"social", from:4, label:{0:""}},
-    {a:"nuan", b:"yu",   kind:"social", from:4, label:{0:""}},
-    {a:"hero", b:"tou",  kind:"past", from:1, label:{0:"伙伴"}},
-    {a:"tou",  b:"dao",  kind:"past", from:1, label:{0:"口角"}},
-    {a:"dao",  b:"hero", kind:"event", from:1, label:{0:"捅伤"}},
-    {a:"hero", b:"xu",   kind:"social", from:5, label:{0:"结伴"}},
-    {a:"qy",   b:"xu",   kind:"social", from:5, label:{0:"警告"}},
-        {a:"hero", b:"xiao", kind:"social", from:6, label:{0:"一面之缘", 6:"想结交"}},
-    {a:"hero", b:"bai",  kind:"main",  from:7, label:{0:"听书 · 留人情", 8:"说书 · 断章"}},
-        {a:"zui",  b:"hero", kind:"event", from:7, label:{0:"认出 · 惊走"}},
-    {a:"chen", b:"zui",  kind:"power", from:9, label:{0:""}},
-    {a:"chen", b:"hero", kind:"event", from:9, label:{0:"疑似主使", 10:"当面为敌"}},
-    {a:"yu",   b:"chen", kind:"event", from:10, label:{0:"追敌 · 伤双目"}},
-    {a:"da",   b:"zui",  kind:"event", from:10, label:{0:"一拳打死"}}
-  ];
-
-  const MATRIX = [
-    {rel:"丁松言 ⇄ 丁轻烟", type:"兄妹", on:[1,2,3,4,5,6,7,8,9,10], note:"①破庙互认；⑤自称“城余巷一霸”，护着二哥"},
-    {rel:"丁松言 → 爹",     type:"父子", on:[1,2,3,4,5,6,7,8,9,10], note:"①②只称“爹”，③起实名丁胜意"},
-    {rel:"丁松言 → 娘",     type:"母子", on:[1,2,3,4,5,6,7,8,9,10], note:"③起实名刘玉藻；④揭出她被掳的旧事"},
-    {rel:"丁松言 → 大哥",   type:"兄弟", on:[1,2,3,4,5,6,7,8,9,10], note:"③起实名丁大牛，天生神力"},
-    {rel:"爹 ⇄ 娘",         type:"夫妻", on:[1,2,3,4,5,6,7,8,9,10], note:"③同框现身；④才知成婚的缘由"},
-    {rel:"丁松言 ⇄ 秦暖笙", type:"表姐／寄居", on:[1,2,3,4,5,6,7,8,9,10], note:"①“姨母家秦姐姐”→④实名并见面"},
-    {rel:"刘玉藻 → 丁大牛", type:"母子", on:[1,2,3,4,5,6,7,8,9,10], note:"④揭示“被掳后所生”，帷帽之由"},
-    {rel:"丁松言 → 投资人", type:"前世伙伴", on:[1], note:"①回忆中"},
-    {rel:"投资人 ⇄ 持刀者", type:"口角", on:[1], note:"①回忆中"},
-    {rel:"持刀者 → 丁松言", type:"捅伤", on:[1], note:"①穿越诱因"},
-    {rel:"丁松言 ⇄ 曲中横", type:"寻人／街坊", on:[2,3,4,5,6,7,8,9,10], note:"②驾木鸢飞车来寻"},
-    {rel:"丁轻烟 ⇄ 曲中横", type:"街坊", on:[2,3,4,5,6,7,8,9,10], note:"②颇为讨好；⑤托买机关戏具回礼"},
-    {rel:"丁松言 ◦ 羿叔·宵明宗", type:"传闻／势力", on:[2,3,4,5,6,7,8,9,10], note:"②远观，未交往"},
-    {rel:"丁松言 ⇄ 邵神医", type:"诊治", on:[4,5,6,7,8,9,10], note:"④诊为“无伤无疾”的离魂症"},
-    {rel:"丁松言 ⇄ 余先生", type:"暗中保护", on:[4,5,6,7,8,9,10], note:"④甄府供奉，随行钓鱼"},
-    {rel:"秦暖笙 → 邵神医／余先生", type:"相请", on:[4,5,6,7,8,9,10], note:"④一前一后请来"},
-    {rel:"丁松言 ⇄ 许长安", type:"结伴同行", on:[5,6,7,8,9,10], note:"⑤同去当康庙；此后仍是市集同伴"},
-    {rel:"丁轻烟 ⇄ 许长安", type:"街坊", on:[5,6,7,8,9,10], note:"⑤警告他别偷二哥"},
-    {rel:"丁松言 ⇄ 无首民骁骑尉", type:"一面之缘", on:[6], note:"⑥动了结交学武之心"},
-    {rel:"丁松言 ⇄ 白裙少女", type:"听书 · 留人情", on:[7,8,9,10], note:"⑦掷银来听；⑧断章留钩；留话“天阳会馆·小青”"},
-    {rel:"酒糟鼻男子 ⇄ 丁松言", type:"认出 · 惊走", on:[7,9,10], note:"⑦见鬼般认出；⑨被诈出内情；⑩被丁大牛打死"},
-    {rel:"陈羽亮 → 酒糟鼻男子", type:"驱使", on:[9,10], note:"⑨诈出他是传话人"},
-    {rel:"陈羽亮 ⇄ 丁松言", type:"主使 · 敌对", on:[9,10], note:"⑨疑似谋害前身；⑩当面为敌"},
-    {rel:"余先生 → 陈羽亮", type:"追敌", on:[10], note:"⑩捕风七法伤其双目"},
-    {rel:"丁大牛 → 酒糟鼻男子", type:"一拳打死", on:[10], note:"⑩第一次露出“喜欢杀人”"}
-  ];
-
-  const KIND_STYLE = {
-    hero:  {fill:"#fff7f3", stroke:"#b0372b", sw:2.3, dash:"",         name:"#b0372b"},
-    blood: {fill:"#ffffff", stroke:"#3f6a9e", sw:1.6, dash:"",         name:"#2b2721"},
-    soc:   {fill:"#ffffff", stroke:"#7fa08c", sw:1.5, dash:"",         name:"#2b2721"},
-    power: {fill:"#f4f1ea", stroke:"#b3aa9c", sw:1.4, dash:"7 5",      name:"#5b5347"},
-    past:  {fill:"#f8f9fc", stroke:"#a9b0c4", sw:1.4, dash:"7 5",      name:"#5b5347"},
-    rose:  {fill:"#fff7fa", stroke:"#c2708c", sw:1.9, dash:"",         name:"#a8456b"},
-    foe:   {fill:"#fff6f4", stroke:"#b0372b", sw:1.6, dash:"7 5",      name:"#8f2f26"}
-  };
-  const EDGE_STYLE = {
-    main:  {stroke:"#b0372b", sw:2.6, dash:"",     arrow:true,  text:"#b0372b"},
-    blood: {stroke:"#3f6a9e", sw:1.5, dash:"",     arrow:false, text:"#3f6a9e"},
-    social:{stroke:"#7fa08c", sw:1.4, dash:"",     arrow:false, text:"#4a7a5c"},
-    past:  {stroke:"#a9b0c4", sw:1.4, dash:"",     arrow:false, text:"#7c8298"},
-    event: {stroke:"#b0372b", sw:2.0, dash:"",     arrow:true,  text:"#b0372b"},
-    serve: {stroke:"#a8833b", sw:1.4, dash:"6 5",  arrow:false, text:"#a8833b"},
-    power: {stroke:"#b3aa9c", sw:1.2, dash:"5 5",  arrow:false, text:"#8d8478"}
-  };
-
-  const byId = Object.fromEntries(NODES.map(n=>[n.id,n]));
-  const SVGNS = "http://www.w3.org/2000/svg";
+  const PHASES = [{"label": "第一幕", "range": "1–10", "title": "破庙与城余巷", "summary": "穿越、认亲、进甄府、逛市集。丁松言在城余巷有了一个家，也在市集上与陈羽亮结下死仇。", "reveals": ["丁松言借尸还魂，记忆全无", "白裙少女第一次出现", "陈羽亮派人杀他"], "chapters": [{"no": 1, "title": "晓梦", "line": "破庙醒来，被丁轻烟认作“二哥”，报出“丁松言”之名"}, {"no": 2, "title": "木鸢", "line": "曲三郎驾木鸢来寻，兄妹婉谢不坐"}, {"no": 3, "title": "丁家", "line": "爹娘大哥现身，前身是说书人，死因成谜"}, {"no": 4, "title": "隔帘夜话", "line": "甄府求医，夜里揭出大哥身世与帷帽之由"}, {"no": 5, "title": "城余巷一霸", "line": "一家人塞钱，与许长安同去当康庙"}, {"no": 6, "title": "大赵", "line": "市集听书，见无首民骁骑尉，动了学武之心"}, {"no": 7, "title": "惊蛇", "line": "酒糟鼻男子认出“已死”的他；白裙少女登场"}, {"no": 8, "title": "说书", "line": "现编《白蛇传》吊住少女，留话“天阳会馆·小青”"}, {"no": 9, "title": "一诈再诈", "line": "诈出幕后是小船帮陈羽亮"}, {"no": 10, "title": "人不可貌相", "line": "丁大牛一拳打死酒糟鼻，余先生伤陈羽亮双目"}]}, {"label": "第二幕", "range": "11–20", "title": "秘传山海经", "summary": "甄府追回失书，家里却冒出一本抄本；白裙少女现出蛇尾，自承“小青”。", "reveals": ["白裙少女＝小青（白蛇）", "《秘传山海经》不止一本", "甄府与官府同时在查案"], "chapters": [{"no": 11, "title": "兜兜转转", "line": "余先生杀陈羽亮取书，家中竟藏有抄本"}, {"no": 12, "title": "价值连城", "line": "确认抄本即《秘传山海经》，萌生以书换拜师"}, {"no": 13, "title": "历史", "line": "从话本看出历史错位，动笔写《白蛇传》"}, {"no": 14, "title": "下回分解", "line": "到甄府道谢，向秦暖笙打听学武门路"}, {"no": 15, "title": "催更", "line": "秦暖笙细说武道境界；夜里少女现出蛇尾"}, {"no": 16, "title": "戏弄", "line": "小青坦承白蛇身份，丁松言决意结交"}, {"no": 17, "title": "魂相", "line": "邵神医验出魂相；许长安报师父失踪"}, {"no": 18, "title": "阴尸草", "line": "乱葬岗发现张睿腐尸，改向甄府报信"}, {"no": 19, "title": "九命神偷", "line": "甄府推断盗书者是贾玉树，余先生招揽他"}, {"no": 20, "title": "夏夜", "line": "小青夜访催更并指点江湖门派"}]}, {"label": "第三幕", "range": "21–30", "title": "地牢里的贵客", "summary": "蒙眼入地牢说书，结识自称严长青的“贵客”；甄府的敌意浮出水面。", "reveals": ["严长青自称被甄千帆背义囚禁", "他去报官的念头会被抹去", "甄府可能视他为弃子"], "chapters": [{"no": 21, "title": "“贵客”", "line": "蒙眼入地牢说书，被点破秘事"}, {"no": 22, "title": "机缘", "line": "北里坊扶起任右阳，结交真灵宗真传"}, {"no": 23, "title": "提醒", "line": "任右阳点破两拨跟踪者"}, {"no": 24, "title": "确认真假", "line": "小青确认任右阳身份；各家《秘传》皆残"}, {"no": 25, "title": "谜团重重", "line": "疑甄府设局，任右阳答应护送"}, {"no": 26, "title": "识海", "line": "“贵客”自称严长青，自陈被甄千帆背义"}, {"no": 27, "title": "忘记", "line": "严长青许以秘法；他去报官的念头被抹去"}, {"no": 28, "title": "哪都有问题的交易", "line": "捕快李雾证实两具尸身死状相同"}, {"no": 29, "title": "尝试", "line": "小青易容跟踪，甄千帆亲自到场"}, {"no": 30, "title": "下雨了", "line": "一掌摧木人震慑刘宇轩，雨中传话小船帮"}]}, {"label": "第四幕", "range": "31–40", "title": "蛾种与幽冥", "summary": "严长青传“骗”字秘法；蛾种、乱葬岗、破庙前身残魂，把线头拧到一起。", "reveals": ["前身残魂只会说“别杀我”", "蛾种出自蛾神宗", "家中飞蛾与蛾种同源"], "chapters": [{"no": 31, "title": "查无此人", "line": "打探严长青来历无果，借《白蛇传》套问"}, {"no": 32, "title": "识时务者为俊杰", "line": "应下严长青之约换得秘法；杨世铎艳羡"}, {"no": 33, "title": "骗", "line": "严长青传“骗”字秘法；骗得许长安家底"}, {"no": 34, "title": "灯如昼", "line": "向小青请教术数，送糖葫芦赔罪"}, {"no": 35, "title": "幽冥", "line": "稳住阴眼探幽冥；又有人跟踪"}, {"no": 36, "title": "破妄", "line": "破妄见跟踪者耳中朱红飞蛾"}, {"no": 37, "title": "蛾种", "line": "严长青认出蛾种出自蛾神宗"}, {"no": 38, "title": "以身入局", "line": "向官府示警、当康庙上香，夜探乱葬岗"}, {"no": 39, "title": "前身", "line": "破庙头七见前身残魂，只剩“别杀我”"}, {"no": 40, "title": "各自", "line": "小青拼出严长青；二叔禁其夜访"}]}, {"label": "第五幕", "range": "41–50", "title": "江波堂之乱", "summary": "甄府群雄齐聚，小船帮与覆舟派夜袭；丁松言一件件看清：爹、娘、大哥都不是自家人。", "reveals": ["丁胜意＝蛾神宗邱辰", "刘玉藻＝齐潇湘", "丁大牛＝巨匪李彘", "小青＝苏青璃"], "chapters": [{"no": 41, "title": "神清气爽的丁大牛", "line": "窥见丁大牛蛇尾异状；严长青命他买匕首"}, {"no": 42, "title": "原样", "line": "破妄之下丁胜意现蛾父之相"}, {"no": 43, "title": "夜深人不静", "line": "小青遇袭被二叔所救；郑朱曦夜访"}, {"no": 44, "title": "烛照", "line": "郑朱曦借剑意护他三日"}, {"no": 45, "title": "一语成谶", "line": "丁轻烟噩梦索誓，次日他又忘了家中真相"}, {"no": 46, "title": "来历", "line": "任右阳点破小青即苏青璃；甄府贵客齐聚"}, {"no": 47, "title": "五赢", "line": "甄府以櫰果换承诺，严长青断言今夜必袭"}, {"no": 48, "title": "见则有兵", "line": "官府查明丁家三人身份；江波堂戾气引内讧"}, {"no": 49, "title": "乱起", "line": "江波堂混战，甄全望偷袭其父"}, {"no": 50, "title": "正主", "line": "严长青命他动手；丁轻烟成年现身唤他师父"}]}, {"label": "第六幕", "range": "51–60", "title": "正主", "summary": "假兄妹翻成敌手：季寒衣杀师、取走遗骸；丁松言拜陶问书为师，服下浑沌。", "reveals": ["丁轻烟＝季寒衣", "严长青被丁松言所杀", "任右阳死而为神", "丁松言吞浑沌，六足四翼"], "chapters": [{"no": 51, "title": "师慈徒孝", "line": "严长青点破“丁轻烟”即季寒衣，妖女欲弑师"}, {"no": 52, "title": "无用神功", "line": "陶问书剑斗季寒衣；任右阳死而为神"}, {"no": 53, "title": "攻心", "line": "借开腹取物反刺严长青，开口攻其心境"}, {"no": 54, "title": "最后一问", "line": "攻心奏效，匕首送入严长青眼窝"}, {"no": 55, "title": "妖女", "line": "季寒衣取走遗骸，坦言曾杀死他，却放他活命"}, {"no": 56, "title": "万夫不当之勇", "line": "李彘死守城门被羿秦苍射杀；陶问书收他为徒"}, {"no": 57, "title": "狐朋狗友", "line": "向师父交代假兄妹之事，决意走阴问昆仑"}, {"no": 58, "title": "好事多磨", "line": "严长青残魂吐露昆仑线索即被阴雷劈散"}, {"no": 59, "title": "曲犹未终", "line": "江波堂诛戴蜃，甄千帆自尽；归家已人去屋空"}, {"no": 60, "title": "食之", "line": "季寒衣吞遗骸；丁松言服下浑沌，六足四翼"}]}];
+  const FIGS = ["<line x1=\"742\" y1=\"408\" x2=\"849\" y2=\"301\" class=\"e bond\" data-a=\"hero\" data-b=\"qy\"/>\n<line x1=\"700\" y1=\"408\" x2=\"700\" y2=\"222\" class=\"e blood\" data-a=\"hero\" data-b=\"mu\"/>\n<line x1=\"742\" y1=\"492\" x2=\"849\" y2=\"599\" class=\"e blood\" data-a=\"hero\" data-b=\"fu\"/>\n<line x1=\"771\" y1=\"450\" x2=\"899\" y2=\"450\" class=\"e blood\" data-a=\"hero\" data-b=\"da\"/>\n<line x1=\"874\" y1=\"599\" x2=\"717\" y2=\"222\" class=\"e blood\" data-a=\"fu\" data-b=\"mu\"/>\n<line x1=\"742\" y1=\"222\" x2=\"928\" y2=\"408\" class=\"e blood\" data-a=\"mu\" data-b=\"da\"/>\n<line x1=\"771\" y1=\"409\" x2=\"980\" y2=\"288\" class=\"e bond\" data-a=\"hero\" data-b=\"nuan\"/>\n<line x1=\"700\" y1=\"492\" x2=\"700\" y2=\"678\" class=\"e deal\" data-a=\"hero\" data-b=\"qu\"/>\n<line x1=\"874\" y1=\"301\" x2=\"717\" y2=\"678\" class=\"e deal\" data-a=\"qy\" data-b=\"qu\"/>\n<line x1=\"658\" y1=\"492\" x2=\"551\" y2=\"599\" class=\"e deal\" data-a=\"hero\" data-b=\"xu\"/>\n<line x1=\"849\" y1=\"301\" x2=\"551\" y2=\"599\" class=\"e bond\" data-a=\"qy\" data-b=\"xu\"/>\n<line x1=\"629\" y1=\"450\" x2=\"501\" y2=\"450\" class=\"e bond\" data-a=\"hero\" data-b=\"bai\"/>\n<line x1=\"629\" y1=\"409\" x2=\"420\" y2=\"288\" class=\"e deal\" data-a=\"hero\" data-b=\"yu\"/>\n<line x1=\"700\" y1=\"492\" x2=\"700\" y2=\"797\" class=\"e deal\" data-a=\"hero\" data-b=\"shao\"/>\n<line x1=\"658\" y1=\"408\" x2=\"551\" y2=\"301\" class=\"e war\" data-a=\"hero\" data-b=\"chen\"/>\n<g class=\"n hero\" data-id=\"hero\"><rect x=\"634\" y=\"413\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"700\" y=\"446\">丁松言</text><text class=\"sb\" x=\"700\" y=\"466\">穿越者 · 记忆空白</text></g>\n<g class=\"n blood\" data-id=\"qy\"><rect x=\"825\" y=\"222\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"891\" y=\"255\">丁轻烟</text><text class=\"sb\" x=\"891\" y=\"275\">妹妹 · 十四五岁</text></g>\n<g class=\"n blood\" data-id=\"mu\"><rect x=\"634\" y=\"143\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"700\" y=\"176\">刘玉藻</text><text class=\"sb\" x=\"700\" y=\"196\">母亲 · 昔日美名</text></g>\n<g class=\"n blood\" data-id=\"fu\"><rect x=\"825\" y=\"604\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"891\" y=\"637\">丁胜意</text><text class=\"sb\" x=\"891\" y=\"657\">父亲 · 县衙书办</text></g>\n<g class=\"n blood\" data-id=\"da\"><rect x=\"904\" y=\"413\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"970\" y=\"446\">丁大牛</text><text class=\"sb\" x=\"970\" y=\"466\">大哥 · 天生神力</text></g>\n<g class=\"n friend\" data-id=\"nuan\"><rect x=\"985\" y=\"211\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"1051\" y=\"244\">秦暖笙</text><text class=\"sb\" x=\"1051\" y=\"264\">表姐 · 甄府妾室</text></g>\n<g class=\"n friend\" data-id=\"qu\"><rect x=\"634\" y=\"683\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"700\" y=\"716\">曲中横</text><text class=\"sb\" x=\"700\" y=\"736\">曲三郎 · 讨好轻烟</text></g>\n<g class=\"n friend\" data-id=\"xu\"><rect x=\"443\" y=\"604\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"509\" y=\"637\">许长安</text><text class=\"sb\" x=\"509\" y=\"657\">偷儿 · 暗恋轻烟</text></g>\n<g class=\"n friend\" data-id=\"bai\"><rect x=\"364\" y=\"413\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"430\" y=\"446\">白裙少女</text><text class=\"sb\" x=\"430\" y=\"466\">天阳会馆 · 可找“小青”</text></g>\n<g class=\"n org\" data-id=\"yu\"><rect x=\"283\" y=\"210\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"349\" y=\"243\">余先生</text><text class=\"sb\" x=\"349\" y=\"263\">甄府供奉 · 暗中随行</text></g>\n<g class=\"n friend\" data-id=\"shao\"><rect x=\"634\" y=\"802\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"700\" y=\"835\">邵神医</text><text class=\"sb\" x=\"700\" y=\"855\">药王派 · 分文不取</text></g>\n<g class=\"n foe\" data-id=\"chen\"><rect x=\"443\" y=\"222\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"509\" y=\"255\">陈羽亮</text><text class=\"sb\" x=\"509\" y=\"275\">小船帮幡主 · 玄龟神功</text></g>", "<line x1=\"742\" y1=\"492\" x2=\"944\" y2=\"694\" class=\"e bond\" data-a=\"hero\" data-b=\"qy\"/>\n<line x1=\"700\" y1=\"408\" x2=\"700\" y2=\"222\" class=\"e blood\" data-a=\"hero\" data-b=\"mu\"/>\n<line x1=\"700\" y1=\"492\" x2=\"700\" y2=\"678\" class=\"e blood\" data-a=\"hero\" data-b=\"fu\"/>\n<line x1=\"742\" y1=\"492\" x2=\"849\" y2=\"599\" class=\"e blood\" data-a=\"hero\" data-b=\"da\"/>\n<line x1=\"700\" y1=\"678\" x2=\"700\" y2=\"222\" class=\"e blood\" data-a=\"fu\" data-b=\"mu\"/>\n<line x1=\"717\" y1=\"222\" x2=\"874\" y2=\"599\" class=\"e blood\" data-a=\"mu\" data-b=\"da\"/>\n<line x1=\"658\" y1=\"492\" x2=\"551\" y2=\"599\" class=\"e bond\" data-a=\"hero\" data-b=\"nuan\"/>\n<line x1=\"492\" y1=\"599\" x2=\"447\" y2=\"492\" class=\"e bond\" data-a=\"nuan\" data-b=\"quan\"/>\n<line x1=\"501\" y1=\"450\" x2=\"899\" y2=\"450\" class=\"e blood\" data-a=\"quan\" data-b=\"zhen\"/>\n<line x1=\"771\" y1=\"450\" x2=\"899\" y2=\"450\" class=\"e deal\" data-a=\"hero\" data-b=\"zhen\"/>\n<line x1=\"742\" y1=\"408\" x2=\"944\" y2=\"206\" class=\"e bond\" data-a=\"hero\" data-b=\"qing\"/>\n<line x1=\"742\" y1=\"408\" x2=\"849\" y2=\"301\" class=\"e deal\" data-a=\"hero\" data-b=\"yu\"/>\n<line x1=\"908\" y1=\"301\" x2=\"953\" y2=\"408\" class=\"e deal\" data-a=\"yu\" data-b=\"zhen\"/>\n<line x1=\"580\" y1=\"259\" x2=\"820\" y2=\"259\" class=\"e deal\" data-a=\"zheng\" data-b=\"yu\"/>\n<line x1=\"658\" y1=\"408\" x2=\"551\" y2=\"301\" class=\"e deal\" data-a=\"hero\" data-b=\"zheng\"/>\n<line x1=\"658\" y1=\"492\" x2=\"456\" y2=\"694\" class=\"e deal\" data-a=\"hero\" data-b=\"xu\"/>\n<g class=\"n hero\" data-id=\"hero\"><rect x=\"634\" y=\"413\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"700\" y=\"446\">丁松言</text><text class=\"sb\" x=\"700\" y=\"466\">穿越者 · 说书人</text></g>\n<g class=\"n blood\" data-id=\"qy\"><rect x=\"920\" y=\"699\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"986\" y=\"732\">丁轻烟</text><text class=\"sb\" x=\"986\" y=\"752\">妹妹</text></g>\n<g class=\"n blood\" data-id=\"mu\"><rect x=\"634\" y=\"143\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"700\" y=\"176\">刘玉藻</text><text class=\"sb\" x=\"700\" y=\"196\">母亲</text></g>\n<g class=\"n blood\" data-id=\"fu\"><rect x=\"634\" y=\"683\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"700\" y=\"716\">丁胜意</text><text class=\"sb\" x=\"700\" y=\"736\">父亲</text></g>\n<g class=\"n blood\" data-id=\"da\"><rect x=\"825\" y=\"604\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"891\" y=\"637\">丁大牛</text><text class=\"sb\" x=\"891\" y=\"657\">大哥</text></g>\n<g class=\"n friend\" data-id=\"nuan\"><rect x=\"443\" y=\"604\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"509\" y=\"637\">秦暖笙</text><text class=\"sb\" x=\"509\" y=\"657\">表姐</text></g>\n<g class=\"n org\" data-id=\"zhen\"><rect x=\"904\" y=\"413\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"970\" y=\"446\">甄千帆</text><text class=\"sb\" x=\"970\" y=\"466\">甄家老太爷</text></g>\n<g class=\"n org\" data-id=\"quan\"><rect x=\"364\" y=\"413\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"430\" y=\"446\">甄全望</text><text class=\"sb\" x=\"430\" y=\"466\">甄家嫡子 · 暖笙之夫</text></g>\n<g class=\"n friend\" data-id=\"qing\"><rect x=\"920\" y=\"127\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"986\" y=\"160\">小青</text><text class=\"sb\" x=\"986\" y=\"180\">白裙少女 · 白蛇</text></g>\n<g class=\"n org\" data-id=\"yu\"><rect x=\"825\" y=\"222\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"891\" y=\"255\">余先生</text><text class=\"sb\" x=\"891\" y=\"275\">甄府供奉</text></g>\n<g class=\"n friend\" data-id=\"shao\"><rect x=\"348\" y=\"127\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"414\" y=\"160\">邵神医</text><text class=\"sb\" x=\"414\" y=\"180\">药王派</text></g>\n<g class=\"n org\" data-id=\"zheng\"><rect x=\"443\" y=\"222\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"509\" y=\"255\">郑朱曦</text><text class=\"sb\" x=\"509\" y=\"275\">宵明宗 · 巡防领头</text></g>\n<g class=\"n friend\" data-id=\"xu\"><rect x=\"348\" y=\"699\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"414\" y=\"732\">许长安</text><text class=\"sb\" x=\"414\" y=\"752\">偷儿</text></g>", "<line x1=\"700\" y1=\"408\" x2=\"700\" y2=\"222\" class=\"e deal\" data-a=\"hero\" data-b=\"yan\"/>\n<line x1=\"771\" y1=\"209\" x2=\"820\" y2=\"230\" class=\"e war\" data-a=\"yan\" data-b=\"zhen\"/>\n<line x1=\"629\" y1=\"450\" x2=\"501\" y2=\"450\" class=\"e deal\" data-a=\"hero\" data-b=\"ren\"/>\n<line x1=\"742\" y1=\"492\" x2=\"849\" y2=\"599\" class=\"e deal\" data-a=\"hero\" data-b=\"liwu\"/>\n<line x1=\"771\" y1=\"450\" x2=\"899\" y2=\"450\" class=\"e war\" data-a=\"hero\" data-b=\"liu\"/>\n<line x1=\"700\" y1=\"492\" x2=\"700\" y2=\"678\" class=\"e bond\" data-a=\"hero\" data-b=\"qing\"/>\n<line x1=\"658\" y1=\"492\" x2=\"551\" y2=\"599\" class=\"e bond\" data-a=\"hero\" data-b=\"qy\"/>\n<line x1=\"658\" y1=\"408\" x2=\"551\" y2=\"301\" class=\"e war\" data-a=\"hero\" data-b=\"yu\"/>\n<line x1=\"742\" y1=\"408\" x2=\"849\" y2=\"301\" class=\"e war\" data-a=\"hero\" data-b=\"zhen\"/>\n<g class=\"n hero\" data-id=\"hero\"><rect x=\"634\" y=\"413\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"700\" y=\"446\">丁松言</text><text class=\"sb\" x=\"700\" y=\"466\">穿越者 · 说书人</text></g>\n<g class=\"n foe\" data-id=\"yan\"><rect x=\"634\" y=\"143\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"700\" y=\"176\">严长青</text><text class=\"sb\" x=\"700\" y=\"196\">地牢贵客 · 擅术数</text></g>\n<g class=\"n org\" data-id=\"zhen\"><rect x=\"825\" y=\"222\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"891\" y=\"255\">甄千帆</text><text class=\"sb\" x=\"891\" y=\"275\">甄家老太爷</text></g>\n<g class=\"n friend\" data-id=\"ren\"><rect x=\"364\" y=\"413\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"430\" y=\"446\">任右阳</text><text class=\"sb\" x=\"430\" y=\"466\">真灵宗真传</text></g>\n<g class=\"n org\" data-id=\"liwu\"><rect x=\"825\" y=\"604\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"891\" y=\"637\">李雾</text><text class=\"sb\" x=\"891\" y=\"657\">县衙捕快</text></g>\n<g class=\"n foe\" data-id=\"liu\"><rect x=\"904\" y=\"413\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"970\" y=\"446\">刘宇轩</text><text class=\"sb\" x=\"970\" y=\"466\">石池武馆馆主</text></g>\n<g class=\"n friend\" data-id=\"qing\"><rect x=\"634\" y=\"683\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"700\" y=\"716\">小青</text><text class=\"sb\" x=\"700\" y=\"736\">白蛇 · 消息来源</text></g>\n<g class=\"n blood\" data-id=\"qy\"><rect x=\"443\" y=\"604\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"509\" y=\"637\">丁轻烟</text><text class=\"sb\" x=\"509\" y=\"657\">妹妹</text></g>\n<g class=\"n org\" data-id=\"yu\"><rect x=\"443\" y=\"222\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"509\" y=\"255\">余先生</text><text class=\"sb\" x=\"509\" y=\"275\">甄府供奉</text></g>", "<line x1=\"629\" y1=\"409\" x2=\"420\" y2=\"288\" class=\"e deal\" data-a=\"hero\" data-b=\"yan\"/>\n<line x1=\"771\" y1=\"409\" x2=\"980\" y2=\"288\" class=\"e deal\" data-a=\"hero\" data-b=\"ren\"/>\n<line x1=\"629\" y1=\"450\" x2=\"501\" y2=\"450\" class=\"e bond\" data-a=\"hero\" data-b=\"qing\"/>\n<line x1=\"700\" y1=\"408\" x2=\"700\" y2=\"222\" class=\"e war\" data-a=\"hero\" data-b=\"yang\"/>\n<line x1=\"717\" y1=\"222\" x2=\"874\" y2=\"599\" class=\"e deal\" data-a=\"yang\" data-b=\"liu\"/>\n<line x1=\"700\" y1=\"492\" x2=\"700\" y2=\"678\" class=\"e deal\" data-a=\"hero\" data-b=\"liwu\"/>\n<line x1=\"700\" y1=\"492\" x2=\"700\" y2=\"797\" class=\"e deal\" data-a=\"hero\" data-b=\"xue\"/>\n<line x1=\"658\" y1=\"408\" x2=\"551\" y2=\"301\" class=\"e bond\" data-a=\"hero\" data-b=\"qy\"/>\n<line x1=\"658\" y1=\"492\" x2=\"551\" y2=\"599\" class=\"e blood\" data-a=\"hero\" data-b=\"mu\"/>\n<line x1=\"771\" y1=\"450\" x2=\"899\" y2=\"450\" class=\"e blood\" data-a=\"hero\" data-b=\"fu\"/>\n<line x1=\"742\" y1=\"408\" x2=\"849\" y2=\"301\" class=\"e blood\" data-a=\"hero\" data-b=\"da\"/>\n<g class=\"n hero\" data-id=\"hero\"><rect x=\"634\" y=\"413\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"700\" y=\"446\">丁松言</text><text class=\"sb\" x=\"700\" y=\"466\">穿越者 · 说书人</text></g>\n<g class=\"n foe\" data-id=\"yan\"><rect x=\"283\" y=\"210\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"349\" y=\"243\">严长青</text><text class=\"sb\" x=\"349\" y=\"263\">地牢贵客 · 传其秘法</text></g>\n<g class=\"n friend\" data-id=\"ren\"><rect x=\"985\" y=\"211\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"1051\" y=\"244\">任右阳</text><text class=\"sb\" x=\"1051\" y=\"264\">真灵宗真传</text></g>\n<g class=\"n friend\" data-id=\"qing\"><rect x=\"364\" y=\"413\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"430\" y=\"446\">小青</text><text class=\"sb\" x=\"430\" y=\"466\">白蛇 · 消息来源</text></g>\n<g class=\"n foe\" data-id=\"yang\"><rect x=\"634\" y=\"143\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"700\" y=\"176\">杨世铎</text><text class=\"sb\" x=\"700\" y=\"196\">石池武馆弟子</text></g>\n<g class=\"n foe\" data-id=\"liu\"><rect x=\"825\" y=\"604\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"891\" y=\"637\">刘宇轩</text><text class=\"sb\" x=\"891\" y=\"657\">石池武馆馆主</text></g>\n<g class=\"n org\" data-id=\"liwu\"><rect x=\"634\" y=\"683\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"700\" y=\"716\">李雾</text><text class=\"sb\" x=\"700\" y=\"736\">县衙捕快</text></g>\n<g class=\"n org\" data-id=\"xue\"><rect x=\"634\" y=\"802\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"700\" y=\"835\">薛仗剑</text><text class=\"sb\" x=\"700\" y=\"855\">捕头 · 疑幕后有人</text></g>\n<g class=\"n blood\" data-id=\"qy\"><rect x=\"443\" y=\"222\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"509\" y=\"255\">丁轻烟</text><text class=\"sb\" x=\"509\" y=\"275\">妹妹</text></g>\n<g class=\"n blood\" data-id=\"mu\"><rect x=\"443\" y=\"604\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"509\" y=\"637\">刘玉藻</text><text class=\"sb\" x=\"509\" y=\"657\">母亲</text></g>\n<g class=\"n blood\" data-id=\"fu\"><rect x=\"904\" y=\"413\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"970\" y=\"446\">丁胜意</text><text class=\"sb\" x=\"970\" y=\"466\">父亲</text></g>\n<g class=\"n blood\" data-id=\"da\"><rect x=\"825\" y=\"222\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"891\" y=\"255\">丁大牛</text><text class=\"sb\" x=\"891\" y=\"275\">大哥</text></g>", "<line x1=\"676\" y1=\"408\" x2=\"522\" y2=\"141\" class=\"e deal\" data-a=\"hero\" data-b=\"yan\"/>\n<line x1=\"700\" y1=\"492\" x2=\"700\" y2=\"678\" class=\"e bond\" data-a=\"hero\" data-b=\"zheng\"/>\n<line x1=\"636\" y1=\"678\" x2=\"353\" y2=\"492\" class=\"e blood\" data-a=\"zheng\" data-b=\"tao\"/>\n<line x1=\"742\" y1=\"492\" x2=\"849\" y2=\"599\" class=\"e bond\" data-a=\"hero\" data-b=\"qing\"/>\n<line x1=\"820\" y1=\"670\" x2=\"568\" y2=\"772\" class=\"e blood\" data-a=\"qing\" data-b=\"su\"/>\n<line x1=\"724\" y1=\"492\" x2=\"878\" y2=\"759\" class=\"e deal\" data-a=\"hero\" data-b=\"ren\"/>\n<line x1=\"700\" y1=\"408\" x2=\"700\" y2=\"222\" class=\"e deal\" data-a=\"hero\" data-b=\"zhen\"/>\n<line x1=\"923\" y1=\"408\" x2=\"741\" y2=\"222\" class=\"e war\" data-a=\"ma\" data-b=\"zhen\"/>\n<line x1=\"948\" y1=\"408\" x2=\"907\" y2=\"301\" class=\"e deal\" data-a=\"ma\" data-b=\"dai\"/>\n<line x1=\"580\" y1=\"259\" x2=\"820\" y2=\"259\" class=\"e war\" data-a=\"lin\" data-b=\"dai\"/>\n<line x1=\"724\" y1=\"408\" x2=\"878\" y2=\"141\" class=\"e war\" data-a=\"hero\" data-b=\"mu\"/>\n<line x1=\"629\" y1=\"450\" x2=\"508\" y2=\"450\" class=\"e war\" data-a=\"hero\" data-b=\"fu\"/>\n<line x1=\"658\" y1=\"492\" x2=\"551\" y2=\"599\" class=\"e war\" data-a=\"hero\" data-b=\"da\"/>\n<line x1=\"1047\" y1=\"408\" x2=\"764\" y2=\"222\" class=\"e blood\" data-a=\"quan\" data-b=\"zhen\"/>\n<g class=\"n hero\" data-id=\"hero\"><rect x=\"634\" y=\"413\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"700\" y=\"446\">丁松言</text><text class=\"sb\" x=\"700\" y=\"466\">穿越者 · 说书人</text></g>\n<g class=\"n foe\" data-id=\"yan\"><rect x=\"431\" y=\"62\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"497\" y=\"95\">严长青</text><text class=\"sb\" x=\"497\" y=\"115\">地牢贵客</text></g>\n<g class=\"n friend\" data-id=\"zheng\"><rect x=\"634\" y=\"683\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"700\" y=\"716\">郑朱曦</text><text class=\"sb\" x=\"700\" y=\"736\">宵明宗 · 陶问书之女</text></g>\n<g class=\"n org\" data-id=\"tao\"><rect x=\"222\" y=\"413\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"288\" y=\"446\">陶问书</text><text class=\"sb\" x=\"288\" y=\"466\">宵明宗宗主</text></g>\n<g class=\"n friend\" data-id=\"qing\"><rect x=\"825\" y=\"604\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"891\" y=\"637\">苏青璃</text><text class=\"sb\" x=\"891\" y=\"657\">小青 · 天女派</text></g>\n<g class=\"n friend\" data-id=\"su\"><rect x=\"432\" y=\"764\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"498\" y=\"797\">苏重霄</text><text class=\"sb\" x=\"498\" y=\"817\">天女派 · 青璃二叔</text></g>\n<g class=\"n friend\" data-id=\"ren\"><rect x=\"836\" y=\"764\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"902\" y=\"797\">任右阳</text><text class=\"sb\" x=\"902\" y=\"817\">真灵宗真传</text></g>\n<g class=\"n org\" data-id=\"zhen\"><rect x=\"634\" y=\"143\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"700\" y=\"176\">甄千帆</text><text class=\"sb\" x=\"700\" y=\"196\">甄家老太爷</text></g>\n<g class=\"n org\" data-id=\"quan\"><rect x=\"1046\" y=\"413\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"1112\" y=\"446\">甄全望</text><text class=\"sb\" x=\"1112\" y=\"466\">甄家嫡子</text></g>\n<g class=\"n foe\" data-id=\"ma\"><rect x=\"898\" y=\"413\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"964\" y=\"446\">马寒江</text><text class=\"sb\" x=\"964\" y=\"466\">小船帮帮主</text></g>\n<g class=\"n foe\" data-id=\"dai\"><rect x=\"825\" y=\"222\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"891\" y=\"255\">戴蜃</text><text class=\"sb\" x=\"891\" y=\"275\">覆舟派邪道</text></g>\n<g class=\"n org\" data-id=\"lin\"><rect x=\"443\" y=\"222\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"509\" y=\"255\">林寒声</text><text class=\"sb\" x=\"509\" y=\"275\">定江府府尹</text></g>\n<g class=\"n foe\" data-id=\"mu\"><rect x=\"836\" y=\"62\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"902\" y=\"95\">齐潇湘</text><text class=\"sb\" x=\"902\" y=\"115\">“刘玉藻”真名</text></g>\n<g class=\"n foe\" data-id=\"fu\"><rect x=\"370\" y=\"413\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"436\" y=\"446\">邱辰</text><text class=\"sb\" x=\"436\" y=\"466\">“丁胜意”真名 · 蛾神宗</text></g>\n<g class=\"n foe\" data-id=\"da\"><rect x=\"443\" y=\"604\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"509\" y=\"637\">李彘</text><text class=\"sb\" x=\"509\" y=\"657\">“丁大牛”真名 · 巨匪</text></g>", "<line x1=\"700\" y1=\"408\" x2=\"700\" y2=\"222\" class=\"e war\" data-a=\"hero\" data-b=\"ji\"/>\n<line x1=\"874\" y1=\"599\" x2=\"717\" y2=\"222\" class=\"e bond\" data-a=\"yan\" data-b=\"ji\"/>\n<line x1=\"742\" y1=\"492\" x2=\"849\" y2=\"599\" class=\"e war\" data-a=\"hero\" data-b=\"yan\"/>\n<line x1=\"771\" y1=\"450\" x2=\"899\" y2=\"450\" class=\"e bond\" data-a=\"hero\" data-b=\"tao\"/>\n<line x1=\"928\" y1=\"408\" x2=\"742\" y2=\"222\" class=\"e war\" data-a=\"tao\" data-b=\"ji\"/>\n<line x1=\"658\" y1=\"408\" x2=\"551\" y2=\"301\" class=\"e bond\" data-a=\"hero\" data-b=\"qing\"/>\n<line x1=\"820\" y1=\"230\" x2=\"771\" y2=\"209\" class=\"e deal\" data-a=\"qi\" data-b=\"ji\"/>\n<line x1=\"962\" y1=\"254\" x2=\"980\" y2=\"253\" class=\"e bond\" data-a=\"qi\" data-b=\"qiu\"/>\n<line x1=\"849\" y1=\"301\" x2=\"551\" y2=\"599\" class=\"e blood\" data-a=\"qi\" data-b=\"li\"/>\n<line x1=\"700\" y1=\"492\" x2=\"700\" y2=\"678\" class=\"e war\" data-a=\"hero\" data-b=\"dai\"/>\n<line x1=\"472\" y1=\"408\" x2=\"658\" y2=\"222\" class=\"e deal\" data-a=\"ma\" data-b=\"ji\"/>\n<line x1=\"700\" y1=\"492\" x2=\"700\" y2=\"797\" class=\"e bond\" data-a=\"hero\" data-b=\"ren\"/>\n<g class=\"n hero\" data-id=\"hero\"><rect x=\"634\" y=\"413\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"700\" y=\"446\">丁松言</text><text class=\"sb\" x=\"700\" y=\"466\">吞浑沌 · 六足四翼</text></g>\n<g class=\"n foe\" data-id=\"ji\"><rect x=\"634\" y=\"143\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"700\" y=\"176\">季寒衣</text><text class=\"sb\" x=\"700\" y=\"196\">“丁轻烟”真身 · 绝圣道</text></g>\n<g class=\"n foe\" data-id=\"yan\"><rect x=\"825\" y=\"604\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"891\" y=\"637\">严长青</text><text class=\"sb\" x=\"891\" y=\"657\">被反杀于地牢</text></g>\n<g class=\"n friend\" data-id=\"tao\"><rect x=\"904\" y=\"413\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"970\" y=\"446\">陶问书</text><text class=\"sb\" x=\"970\" y=\"466\">宵明宗宗主 · 其师</text></g>\n<g class=\"n friend\" data-id=\"qing\"><rect x=\"443\" y=\"222\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"509\" y=\"255\">苏青璃</text><text class=\"sb\" x=\"509\" y=\"275\">天女派 · 患难相助</text></g>\n<g class=\"n foe\" data-id=\"qi\"><rect x=\"825\" y=\"222\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"891\" y=\"255\">齐潇湘</text><text class=\"sb\" x=\"891\" y=\"275\">“刘玉藻”真身</text></g>\n<g class=\"n foe\" data-id=\"qiu\"><rect x=\"985\" y=\"211\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"1051\" y=\"244\">邱辰</text><text class=\"sb\" x=\"1051\" y=\"264\">“丁胜意”真身</text></g>\n<g class=\"n foe\" data-id=\"li\"><rect x=\"443\" y=\"604\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"509\" y=\"637\">李彘</text><text class=\"sb\" x=\"509\" y=\"657\">“丁大牛”真身 · 死于城门</text></g>\n<g class=\"n foe\" data-id=\"dai\"><rect x=\"634\" y=\"683\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"700\" y=\"716\">戴蜃</text><text class=\"sb\" x=\"700\" y=\"736\">覆舟派 · 被诛</text></g>\n<g class=\"n org\" data-id=\"zhen\"><rect x=\"283\" y=\"210\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"349\" y=\"243\">甄千帆</text><text class=\"sb\" x=\"349\" y=\"263\">自尽</text></g>\n<g class=\"n friend\" data-id=\"ren\"><rect x=\"634\" y=\"802\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"700\" y=\"835\">任右阳</text><text class=\"sb\" x=\"700\" y=\"855\">死而为神</text></g>\n<g class=\"n foe\" data-id=\"ma\"><rect x=\"364\" y=\"413\" width=\"132\" height=\"74\" rx=\"13\"/><text class=\"nm\" x=\"430\" y=\"446\">马寒江</text><text class=\"sb\" x=\"430\" y=\"466\">小船帮帮主</text></g>"];
   const svg = document.getElementById("graph");
+  let cur = 0;
 
-  function el(tag, attrs){
-    const e = document.createElementNS(SVGNS, tag);
-    for(const k in attrs) e.setAttribute(k, attrs[k]);
-    return e;
-  }
-
-  /* 线段与矩形边框的交点 */
-  function trim(from, to){
-    const dx = to.cx - from.cx, dy = to.cy - from.cy;
-    const len = Math.hypot(dx, dy) || 1;
-    const ux = dx/len, uy = dy/len;
-    function out(n){
-      const tx = (n.w/2 + 3) / Math.abs(ux || 1e-6);
-      const ty = (n.h/2 + 3) / Math.abs(uy || 1e-6);
-      return Math.min(tx, ty);
-    }
-    const a = out(from), b = out(to);
-    return {
-      x1: from.cx + ux*a, y1: from.cy + uy*a,
-      x2: to.cx  - ux*b, y2: to.cy  - uy*b,
-      ux, uy, len
-    };
-  }
-
-  /* 构建 SVG */
-  const gEdges = el("g", {}), gLabels = el("g", {}), gNodes = el("g", {});
-  const defs = el("defs", {});
-  defs.innerHTML = `
-    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#b0372b"/>
-    </marker>`;
-  svg.appendChild(defs);
-  svg.appendChild(gEdges); svg.appendChild(gLabels); svg.appendChild(gNodes);
-
-  const edgeEls = EDGES.map((e, i) => {
-    const A = byId[e.a], B = byId[e.b];
-    const t = trim(A, B);
-    const p = el("path", {
-      d:`M ${t.x1.toFixed(1)} ${t.y1.toFixed(1)} L ${t.x2.toFixed(1)} ${t.y2.toFixed(1)}`,
-      fill:"none", "stroke-linecap":"round", class:"edge",
-      "data-a":e.a, "data-b":e.b, "data-i":i
-    });
-    gEdges.appendChild(p);
-
-    const g = el("g", {class:"elabel", "data-a":e.a, "data-b":e.b});
-    const txt = el("text", {"text-anchor":"middle", "font-size":"10.5", "letter-spacing":"0.02em"});
-    const bg = el("rect", {rx:5, ry:5, height:15, fill:"#fffdf9", "fill-opacity":"0.94"});
-    g.appendChild(bg); g.appendChild(txt);
-    gLabels.appendChild(g);
-    return {p, g, txt, bg, e, t, lx:0, ly:0, maxW:0};
-  });
-
-  /* 标签自动避让：沿连线试多个位置，避开节点与已放置标签 */
-  function overlapArea(a, b){
-    const x = Math.max(0, Math.min(a.x+a.w, b.x+b.w) - Math.max(a.x, b.x));
-    const y = Math.max(0, Math.min(a.y+a.h, b.y+b.h) - Math.max(a.y, b.y));
-    return x * y;
-  }
-  (function placeLabels(){
-    const nodeRects = NODES.map(n => ({
-      x:n.cx-n.w/2-7, y:n.cy-n.h/2-7, w:n.w+14, h:n.h+14
-    }));
-    const placed = [];
-    edgeEls.forEach(item => {
-      const {e, t} = item;
-      const labels = Object.values(e.label).map(s => s || "");
-      const maxW = Math.max(30, ...labels.map(s => s.length * 10.6 + 14));
-      item.maxW = maxW;
-      const fracs = [0.68, 0.60, 0.76, 0.52, 0.84, 0.44, 0.90, 0.36];
-      const offs  = [0, -16, 16, -30, 30, -44, 44];
-      let best = null, bestScore = Infinity;
-      for(const f of fracs){
-        for(const o of offs){
-          const px = t.x1 + (t.x2-t.x1)*f, py = t.y1 + (t.y2-t.y1)*f;
-          const x = px + (-t.uy)*o, y = py + t.ux*o;
-          const r = {x:x-maxW/2, y:y-8, w:maxW, h:16};
-          let score = Math.abs(f-0.68)*12 + Math.abs(o)*0.6;
-          for(const nr of nodeRects) score += overlapArea(r, nr) * 10;
-          for(const pr of placed)    score += overlapArea(r, pr) * 4;
-          if(score < bestScore){ bestScore = score; best = {x, y, r}; }
-        }
-      }
-      placed.push(best.r);
-      item.lx = best.x; item.ly = best.y;
-      item.txt.setAttribute("x", best.x.toFixed(1));
-      item.txt.setAttribute("y", (best.y + 3.5).toFixed(1));
-      item.bg.setAttribute("x", (best.x - maxW/2).toFixed(1));
-      item.bg.setAttribute("y", (best.y - 7.5).toFixed(1));
-      item.bg.setAttribute("width", maxW.toFixed(1));
-    });
-  })();
-
-  const nodeEls = {};
-  NODES.forEach(n => {
-    const g = el("g", {class:"node", "data-id":n.id});
-    const s = KIND_STYLE[n.kind];
-    const rect = el("rect", {
-      x:n.cx-n.w/2, y:n.cy-n.h/2, width:n.w, height:n.h, rx:13,
-      fill:s.fill, stroke:s.stroke, "stroke-width":s.sw,
-      "stroke-dasharray":s.dash, class:"box"
-    });
-    const tName = el("text", {x:n.cx, y:n.cy-5, "text-anchor":"middle",
-      "font-size": n.kind==="hero" ? "19" : "16", "font-weight":"600",
-      fill:s.name, "letter-spacing":"0.02em"});
-    const tSub = el("text", {x:n.cx, y:n.cy+17, "text-anchor":"middle",
-      "font-size":"11", fill:"#857b70"});
-    g.appendChild(rect); g.appendChild(tName); g.appendChild(tSub);
-    gNodes.appendChild(g);
-    nodeEls[n.id] = {g, rect, tName, tSub};
-
-    g.addEventListener("pointerenter", ev => { if(ev.pointerType === "mouse") focusNode(n.id); });
-    g.addEventListener("pointerleave", ev => { if(ev.pointerType === "mouse") clearFocus(); });
-    g.addEventListener("click", ev => { ev.stopPropagation(); toggleFocus(n.id); });
-  });
-
-  /* ---------------------------------------------------------------- 渲染 */
-  let cur = 1;
-
-  function nameOf(n, ch){
-    let v = n.names[0], best = 0;
-    for(const k in n.names){ const kk = +k; if(kk <= ch && kk >= best){ best = kk; v = n.names[k]; } }
-    return v;
-  }
-  function subOf(n, ch){
-    let v = n.subs[0], best = 0;
-    for(const k in n.subs){ const kk = +k; if(kk <= ch && kk >= best){ best = kk; v = n.subs[k]; } }
-    return v;
-  }
-  function labelOf(e, ch){
-    let v = e.label[0], best = 0;
-    for(const k in e.label){ const kk = +k; if(kk <= ch && kk >= best){ best = kk; v = e.label[k]; } }
-    return v;
-  }
-
-  function render(ch, animate = true){
-    cur = ch;
-    NODES.forEach(n => {
-      const o = nodeEls[n.id];
-      const vis = ch >= n.appear;
-      o.g.classList.toggle("hidden", !vis);
-      o.tName.textContent = nameOf(n, ch);
-      o.tSub.textContent  = subOf(n, ch);
-      if(vis){
-        const isNew = (CH[ch-1].newNodes.includes(n.id)) && n.appear === ch;
-        o.rect.setAttribute("stroke-width", isNew ? (KIND_STYLE[n.kind].sw + 0.9) : KIND_STYLE[n.kind].sw);
-      }
-    });
-
-    edgeEls.forEach(({p, g, txt, bg, e}) => {
-      const vis = ch >= e.from;
-      p.classList.toggle("hidden", !vis);
-      g.classList.toggle("hidden", !vis);
-      if(!vis) return;
-      const st = EDGE_STYLE[e.kind];
-      p.setAttribute("stroke", st.stroke);
-      p.setAttribute("stroke-width", st.sw);
-      p.setAttribute("stroke-dasharray", st.dash);
-      if(st.arrow) p.setAttribute("marker-end","url(#arw)");
-      else p.removeAttribute("marker-end");
-      const lb = labelOf(e, ch);
-      txt.textContent = lb;
-      bg.setAttribute("fill-opacity", lb ? "0.94" : "0");
-      txt.setAttribute("fill", st.text);
-    });
-
-    // 面板
-    const c = CH[ch-1];
-    document.getElementById("chapTitle").textContent = `第${c.no}章 ${c.title}`;
-    document.getElementById("chapMeta").innerHTML =
-      `起点中文网 · <em>${c.words.toLocaleString()}</em> 字（原文字数）`;
-    document.getElementById("chapDesc").textContent = c.desc;
-
-    const chips = document.getElementById("newNodes");
-    chips.innerHTML = "";
-    c.newNodes.forEach(id => {
-      const n = byId[id];
-      const s = document.createElement("span");
-      s.className = "chip new";
-      s.textContent = nameOf(n, ch);
-      s.addEventListener("pointerenter", () => focusNode(id));
-      s.addEventListener("pointerleave", () => { if(focusedId === null) clearFocus(); });
-      s.addEventListener("click", ev => { ev.stopPropagation(); toggleFocus(id); });
-      chips.appendChild(s);
-    });
-    if(!c.newNodes.length){
-      const s0 = document.createElement("span");
-      s0.className = "chip";
-      s0.style.color = "#b3a89a";
-      s0.textContent = "— 本章无新人物";
-      chips.appendChild(s0);
-    }
-
-    const ul = document.getElementById("changes");
-    ul.innerHTML = "";
-    c.changes.forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
-
-    // 本章新增的关系与节点闪一下，强调“变化”
-    svg.querySelectorAll(".flash").forEach(x => x.classList.remove("flash"));
-    if(animate){
-      void svg.getBoundingClientRect();
-      edgeEls.forEach(({p, g, e}) => {
-        if(e.from === ch){ p.classList.add("flash"); g.classList.add("flash"); }
+  function bindHover(){
+    const nodes = [...svg.querySelectorAll(".n")];
+    const edges = [...svg.querySelectorAll(".e")];
+    nodes.forEach(n=>{
+      const id = n.dataset.id;
+      n.addEventListener("pointerenter", ()=>{
+        const linked = new Set([id]);
+        edges.forEach(e=>{
+          const rel = e.dataset.a === id || e.dataset.b === id;
+          e.classList.toggle("dim", !rel);
+          if(e.dataset.a === id) linked.add(e.dataset.b);
+          if(e.dataset.b === id) linked.add(e.dataset.a);
+        });
+        nodes.forEach(o=>o.classList.toggle("dim", !linked.has(o.dataset.id)));
       });
-      NODES.forEach(n => { if(n.appear === ch) nodeEls[n.id].g.classList.add("flash"); });
-    }
-
-    // 章节按钮 + 矩阵高亮
-    document.querySelectorAll(".ch").forEach(b => b.classList.toggle("on", +b.dataset.ch === ch));
-    document.querySelectorAll("td.c").forEach(td => {
-      td.classList.toggle("cur", +td.dataset.ch === ch);
-    });
-    document.querySelectorAll("thead th.c").forEach(th => {
-      th.classList.toggle("cur", +th.dataset.ch === ch);
-    });
-    document.querySelectorAll(".mcard .dot").forEach(d => {
-      d.classList.toggle("cur", +d.dataset.ch === ch);
+      n.addEventListener("pointerleave", ()=>{
+        nodes.forEach(o=>o.classList.remove("dim"));
+        edges.forEach(e=>e.classList.remove("dim"));
+      });
     });
   }
 
-  /* 交互：聚焦某个节点 */
-  function focusNode(id){
-    edgeEls.forEach(({p, g, e}) => {
-      const related = e.a === id || e.b === id;
-      p.classList.toggle("dim", !related);
-      g.classList.toggle("dim", !related);
-    });
-    NODES.forEach(n => {
-      const related = n.id === id || EDGES.some(e => (e.a === id && e.b === n.id) || (e.b === id && e.a === n.id));
-      nodeEls[n.id].g.classList.toggle("fade", !related);
-    });
-  }
-  let focusedId = null;
-  function toggleFocus(id){
-    if(focusedId === id){ clearFocus(); focusedId = null; }
-    else { focusNode(id); focusedId = id; }
-  }
-  document.addEventListener("click", ev => {
-    if(!ev.target.closest(".node") && !ev.target.closest(".chip")){ clearFocus(); focusedId = null; }
-  });
-
-  function clearFocus(){
-    edgeEls.forEach(({p, g}) => { p.classList.remove("dim"); g.classList.remove("dim"); });
-    NODES.forEach(n => nodeEls[n.id].g.classList.remove("fade"));
+  function render(i){
+    cur = i;
+    const p = PHASES[i];
+    svg.innerHTML = FIGS[i];
+    document.getElementById("ptitle").textContent = p.label + " · " + p.title;
+    document.getElementById("pmeta").textContent = "第 " + p.range + " 章";
+    document.getElementById("pdesc").textContent = p.summary;
+    document.getElementById("prev").innerHTML = p.reveals.map(r=>"<li>"+r+"</li>").join("");
+    document.getElementById("pch").innerHTML = p.chapters.map(c=>
+      "<li><b>"+c.no+"</b><span><em>"+c.title+"</em> "+c.line+"</span></li>").join("");
+    document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on", +t.dataset.p === i));
+    bindHover();
   }
 
-  /* 章节按钮 */
-  const chaptersBox = document.getElementById("chapters");
-  CH.forEach((c, i) => {
-    const b = document.createElement("button");
-    b.className = "ch"; b.dataset.ch = i+1; b.type = "button";
-    b.innerHTML = `<span class="no">${c.no}</span><span class="t">${c.title}</span><span class="w">${c.words}字</span>`;
-    b.addEventListener("click", () => { stop(); render(i+1); });
-    chaptersBox.appendChild(b);
+  document.querySelectorAll(".tab").forEach(t=>{
+    t.addEventListener("click", ()=>render(+t.dataset.p));
   });
-  const playBtn = document.createElement("button");
-  playBtn.className = "play"; playBtn.type = "button"; playBtn.textContent = "▶ 播放演变";
-  chaptersBox.appendChild(playBtn);
-
-  let timer = null;
-  function stop(){ if(timer){ clearInterval(timer); timer = null; playBtn.textContent = "▶ 播放演变"; } }
-  playBtn.addEventListener("click", () => {
-    if(timer){ stop(); return; }
-    playBtn.textContent = "❚❚ 暂停";
-    render(1);
-    timer = setInterval(() => {
-      const next = cur + 1;
-      if(next > 10){ stop(); return; }
-      render(next);
-    }, 2200);
+  document.addEventListener("keydown", ev=>{
+    if(ev.key === "ArrowRight" && cur < PHASES.length-1) render(cur+1);
+    if(ev.key === "ArrowLeft" && cur > 0) render(cur-1);
   });
-
-  /* 键盘 */
-  document.addEventListener("keydown", ev => {
-    if(ev.key === "ArrowRight" && cur < 10){ stop(); render(cur+1); }
-    if(ev.key === "ArrowLeft"  && cur > 1){ stop(); render(cur-1); }
-  });
-
-  /* 矩阵 */
-  const tb = document.getElementById("matrixBody");
-  MATRIX.forEach(row => {
-    const tr = document.createElement("tr");
-    const tdRel = document.createElement("td");
-    tdRel.className = "rel";
-    tdRel.textContent = row.rel;
-    tr.appendChild(tdRel);
-    const tdType = document.createElement("td");
-    tdType.style.color = "#857b70"; tdType.style.fontSize = "12.5px";
-    tdType.textContent = row.type;
-    tr.appendChild(tdType);
-    for(let ch = 1; ch <= 10; ch++){
-      const td = document.createElement("td");
-      td.className = "c" + (row.on.includes(ch) ? " on" : "");
-      td.dataset.ch = ch;
-      td.innerHTML = row.on.includes(ch) ? "<span class='badge'>●</span>" : "";
-      tr.appendChild(td);
-    }
-    const tdNote = document.createElement("td");
-    tdNote.className = "note"; tdNote.textContent = row.note;
-    tr.appendChild(tdNote);
-    tb.appendChild(tr);
-  });
-
-  /* 初始章节：?ch=3 */
-  /* 窄屏用的卡片式矩阵 */
-  const cardsBox = document.getElementById("matrixCards");
-  const CIRC = "①②③④⑤⑥⑦⑧⑨⑩";
-  MATRIX.forEach(row => {
-    const d = document.createElement("div");
-    d.className = "mcard";
-    d.innerHTML = `<h4>${row.rel}</h4><div class="t">${row.type}</div>` +
-      `<div class="dots">` + [1,2,3,4,5,6,7,8,9,10].map(ch =>
-        `<span class="dot${row.on.includes(ch) ? " on" : ""}" data-ch="${ch}">${CIRC[ch-1]}</span>`
-      ).join("") + `</div><div class="n">${row.note}</div>`;
-    cardsBox.appendChild(d);
-  });
-
-  /* 窄屏：初始把横向滚动的图谱对准主角 */
-  const gsBox = document.querySelector('.graph-scroll');
-  function centerGraph(){
-    if(!window.matchMedia('(max-width:760px)').matches) return;
-    const w = document.getElementById('graph').getBoundingClientRect().width;
-    gsBox.scrollLeft = 720 * (w / 1460) - gsBox.clientWidth / 2;
-  }
-  setTimeout(centerGraph, 80);
-
   const qs = new URLSearchParams(location.search);
-  const start = Math.min(10, Math.max(1, parseInt(qs.get("ch") || "1", 10) || 1));
-  render(start, false);
-  if(qs.get("play") === "1") playBtn.click();
+  render(Math.min(PHASES.length-1, Math.max(0, (parseInt(qs.get("p")||"1",10)||1)-1)));
 })();
 </script>
 </body>
