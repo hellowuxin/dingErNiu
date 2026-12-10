@@ -15,7 +15,7 @@
 ```
 index.html   主页：19 个节点 / 27 条关系，十章逐章推进
 meiren.html  次级页：只保留与四位女性相关的线（10 节点 / 10 关系）
-README.md / NOTICE.md / LICENSE / .gitignore
+README.md / NOTICE.md / LICENSE / AGENTS.md / .gitignore
 原文/        本地章节文本（不入库）
 scripts/     本地抓取脚本（不入库，见下）
 ```
