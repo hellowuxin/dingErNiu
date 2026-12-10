@@ -25,6 +25,9 @@
   .bar label{font-size:12.5px;color:var(--muted)}
   .bar input[type=range]{flex:1;min-width:180px;accent-color:#a8456b}
   .bar b{font-variant-numeric:tabular-nums;color:var(--ink)}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fffdfa}
+  .seg button{border:0;background:none;padding:4px 11px;font:inherit;font-size:12px;color:#6b6155;cursor:pointer;transition:.18s}
+  .seg button.on{background:var(--ink);color:#fdf8ef}
   .chips{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}
   .chip{font-size:11.5px;padding:3px 9px;border-radius:999px;background:#f6f1e7;border:1px solid #e8dfcd;color:#6b6155}
 
@@ -125,6 +128,10 @@
     <label for="spoil">看到第</label>
     <input id="spoil" type="range" min="1" max="60" value="60">
     <b><span id="spoilv">60</span> 章</b>
+    <div class="seg" id="seg">
+      <button type="button" data-mode="curve" class="on">曲线</button>
+      <button type="button" data-mode="step">阶梯</button>
+    </div>
     <div class="chips">
       <span class="chip">● 相遇·亲近</span>
       <span class="chip">○ 揭示</span>
@@ -180,7 +187,7 @@
   const spoilv = document.getElementById("spoilv");
   const drawer = document.getElementById("drawer");
   const backdrop = document.getElementById("backdrop");
-  let focused = null, cur = null;
+  let focused = null, cur = null, mode = "curve";
 
   const x = ch => L + (ch - 1) / 59 * (W - L - R);
   const Y0 = 0.5, Y1 = 4.6;
@@ -251,6 +258,17 @@
     return d;
   }
 
+  /* 阶梯：保持上一状态，直到下一个事件才跳变 */
+  function stepPath(pts){
+    if(!pts.length) return "";
+    let d = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
+    for(let i = 1; i < pts.length; i++){
+      d += "L" + pts[i][0].toFixed(1) + " " + pts[i-1][1].toFixed(1);
+      d += "L" + pts[i][0].toFixed(1) + " " + pts[i][1].toFixed(1);
+    }
+    return d;
+  }
+
   function draw(maxCh){
     const parts = [];
     // 网格与坐标
@@ -283,7 +301,7 @@
       const evs = EVENTS.filter(e => e.who === k && e.ch <= maxCh).sort((a,b) => a.ch - b.ch);
       if(!evs.length) return;
       const pts = evs.map(e => [x(e.ch), y(SCORE[e.kind] + OFF[k])]);
-      const d = smooth(pts);
+      const d = (mode === "step") ? stepPath(pts) : smooth(pts);
       const base = y(Y0);
       if(pts.length > 1){
         const area = d + "L" + pts[pts.length-1][0].toFixed(1) + " " + base.toFixed(1) +
@@ -367,8 +385,21 @@
   }
   spoil.addEventListener("input", applySpoiler);
 
+  const seg = document.getElementById("seg");
+  seg.querySelectorAll("button").forEach(b => {
+    b.addEventListener("click", () => {
+      mode = b.dataset.mode;
+      seg.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+      draw(+spoil.value);
+    });
+  });
+
   const qs = new URLSearchParams(location.search);
   if(qs.get("ch")){ spoil.value = Math.min(60, Math.max(1, +qs.get("ch"))); }
+  if(qs.get("mode") === "step"){
+    mode = "step";
+    seg.querySelectorAll("button").forEach(x => x.classList.toggle("on", x.dataset.mode === "step"));
+  }
   applySpoiler();
 })();
 </script>
