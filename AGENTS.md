@@ -18,14 +18,16 @@
 ## 二、文件结构
 
 ```
-index.html   唯一页面：美人线事件时间轴（DOM 渲染，非 SVG）
+index.html   事件时间轴（DOM 渲染，非 SVG）
+story.html   单人剧情页，按 ?who= 渲染五条线之一
+data.js      两页共用数据：EVENTS / WHOS / CHAR / IDENT
 原文/        十章正文 + 索引（本地，不入库）
 scripts/     fetch_qidian.py（抓取）、index_chapters.py（重建章节目录）
 ```
 
 ## 三、数据在哪
 
-`index.html` 的 `<script>` 里只有两组数据：
+`data.js` 挂 `window.STORY_DATA`，两页共用；改数据只改这一处：
 
 | 常量 | 内容 |
 | --- | --- |
@@ -34,7 +36,7 @@ scripts/     fetch_qidian.py（抓取）、index_chapters.py（重建章节目�
 | `CHAR` | 六个人物的小传（含未进泳道的丁松言） |
 | `IDENT` | 身份区间：如 `qy:[[1,50,"丁家幼女（妹妹）"],[51,60,"季寒衣 · 绝圣道妖女"]]`，抽屉里按章取用 |
 
-时间轴布局在 `CHW`（每章像素）、`LEFT`（左边距）、`LANEH`（泳道高）三个常量里；加事件只需往 `EVENTS` 里塞一条，坐标自动算。
+时间轴布局在 `index.html` 的 `CHW`（每章像素）、`LEFT`（左边距）、`LANEH`（泳道高）三个常量里；加事件只需往 `data.js` 的 `EVENTS` 里塞一条，坐标与详情页自动生效。
 
 ## 四、加一章 / 加一个事件
 
@@ -45,7 +47,7 @@ scripts/     fetch_qidian.py（抓取）、index_chapters.py（重建章节目�
 
 ## 五、提交前必做
 
-- 打开页面，拖动滑杆、点击若干节点，**控制台无报错**；
+- 打开 `index.html`：滑杆、节点抽屉、泳道名跳转；打开 `story.html?who=` 五个值，**控制台无报错**；
 - 时间轴标签不互相压盖（相邻事件会自动换行或隐藏）；
 - 390px 窄屏：无整页横向溢出，时间轴在容器内横向滚动；
 - `git status` 确认没有 `原文/`、`scripts/`、`tmp/` 混进来。

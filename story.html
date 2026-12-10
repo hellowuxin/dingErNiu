@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一条线的完整剧情｜《剑烛大荒》</title>
+<style>
+  :root{--paper:#f6f1e8;--card:#fffdfa;--ink:#2b2721;--muted:#857b70;--line:#e7ded0;--red:#b0372b}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:radial-gradient(1100px 600px at 12% -12%,#fffdf8 0%,rgba(255,253,248,0) 62%),var(--paper);
+    color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:30px 26px 48px}
+  .back{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#857b70;text-decoration:none;
+    border:1px solid #e2d8c8;border-radius:999px;padding:5px 12px;margin-bottom:14px}
+  .back:hover{color:#2b2721;border-color:#c9b79a}
+  .kicker{font-size:12.5px;letter-spacing:.2em;color:var(--muted);margin-bottom:8px}
+  h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:32px;margin:0;font-weight:700;
+    display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  h1 .x{font-size:20px;color:#b3a89a;font-weight:400}
+  h1 em{font-style:normal;font-size:17px;color:var(--muted);font-weight:400}
+  .lead{font-size:13.6px;color:#4a443c;margin:10px 0 18px;max-width:760px}
+  .switcher{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+  .switcher a{font-size:12.5px;text-decoration:none;color:#6b6155;border:1px solid var(--line);
+    background:var(--card);border-radius:999px;padding:5px 12px;display:inline-flex;align-items:center;gap:7px}
+  .switcher a i{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .switcher a.on{background:var(--ink);border-color:var(--ink);color:#fdf8ef}
+  .switcher a:hover{border-color:#c9b79a}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;
+    box-shadow:0 10px 30px rgba(90,72,42,.06);margin-bottom:18px}
+  .panel h2{font-size:12.5px;font-weight:600;letter-spacing:.14em;color:var(--muted);margin:0 0 12px;
+    display:flex;align-items:center;gap:8px}
+  .panel h2::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.4px}
+  .strip .st{border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:#fbf7ef;color:#5b5347}
+  .strip .st b{font-weight:600;margin-right:4px;color:#8a7f72}
+  .strip .ar{color:#c9bdd0}
+
+  .curve{width:100%;height:auto;display:block}
+  .curve .ln{fill:none;stroke-width:2}
+  .curve .grid{stroke:#efe7d9;stroke-width:1}
+  .curve text{font-size:10px;fill:#b3a89a}
+
+  .tl{list-style:none;margin:0;padding:0 0 0 18px;position:relative}
+  .tl::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:2px;background:#efe7d9}
+  .tl li{position:relative;padding:0 0 18px 22px}
+  .tl li:last-child{padding-bottom:0}
+  .tl .dot{position:absolute;left:-19px;top:6px;width:11px;height:11px;border-radius:50%;
+    background:var(--c,#c2708c);border:2px solid var(--c,#c2708c)}
+  .tl li[data-k=reveal] .dot{background:#fff;border-width:3px}
+  .tl li[data-k=break] .dot{border-radius:2px;transform:rotate(45deg)}
+  .tl li[data-k=loss] .dot{background:#fff;border-color:#bdb2a3}
+  .tl li[data-k=help] .dot{background:#fff;border-width:2.5px}
+  .cardx{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 15px;
+    box-shadow:0 4px 14px rgba(90,72,42,.05)}
+  .row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:3px}
+  .row .ch{font-size:11.5px;color:#a8456b;border:1px solid #ecd3dc;background:#fdf3f6;border-radius:999px;
+    padding:1px 8px;font-variant-numeric:tabular-nums}
+  .row b{font-size:15.5px;font-weight:600}
+  .row i{font-style:normal;font-size:11.5px;color:#8a7f72;letter-spacing:.06em}
+  .cardx p{margin:4px 0 6px;font-size:13.4px;color:#3f3931}
+  .when{font-size:11.8px;color:#8a7f72;border-top:1px dashed #f0e8db;padding-top:6px;display:flex;gap:14px;flex-wrap:wrap}
+  .when span b{color:#5b5347;font-weight:600;margin-right:4px}
+  footer{margin-top:26px;font-size:12px;color:#a3988a;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}
+  @media (max-width:760px){
+    .wrap{padding:22px 14px 40px}
+    h1{font-size:24px}
+    .when{flex-direction:column;gap:4px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← 返回事件图</a>
+  <div class="kicker">《剑烛大荒》· 爱潜水的乌贼</div>
+  <h1 id="h1">—</h1>
+  <p class="lead" id="lead"></p>
+  <div class="switcher" id="switcher"></div>
+
+  <section class="panel">
+    <h2>关系走向</h2>
+    <div class="strip" id="strip"></div>
+  </section>
+
+  <section class="panel">
+    <h2>疏密起伏（数值仅示意）</h2>
+    <svg class="curve" id="curve" viewBox="0 0 900 120"></svg>
+  </section>
+
+  <section class="panel">
+    <h2>完整时间线</h2>
+    <ul class="tl" id="tl"></ul>
+  </section>
+
+  <footer>
+    本页为静态单文件（数据来自 <code>data.js</code>），不含小说正文；事件依据正文归纳，身份按揭晓章节切换。<br>
+    数值曲线只是把「相遇/亲近/揭示/决裂/退场」折算成高低，用来示意关系冷热，不是原文数据。
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  "use strict";
+  const {EVENTS, WHOS, CHAR, IDENT} = window.STORY_DATA;
+  const ORDER = ["qy","mu","nuan","qing","zheng"];
+  const KIND_NAME = {meet:"相遇", close:"亲近", reveal:"揭示", break:"决裂", help:"相助", loss:"退场"};
+  const SCORE = {meet:3, close:4, help:4, reveal:2.4, break:1.4, loss:1};
+
+  const qs = new URLSearchParams(location.search);
+  const who = ORDER.includes(qs.get("who")) ? qs.get("who") : "qy";
+
+  function identOf(id, ch){
+    const list = IDENT[id] || [];
+    const hit = list.find(r => ch >= r[0] && ch <= r[1]);
+    return hit ? hit[2] : (list[0] ? list[0][2] : "");
+  }
+
+  const evs = EVENTS.filter(e => e.who === who).sort((a,b) => a.ch - b.ch);
+  const name = WHOS[who][0], color = WHOS[who][1];
+
+  document.title = "丁松言 × " + name + "｜《剑烛大荒》";
+  const h1 = document.getElementById("h1");
+  h1.innerHTML = '丁松言<span class="x">×</span>' + name + '<em>' + evs.length + ' 个节点 · 第 ' +
+    evs[0].ch + "–" + evs[evs.length-1].ch + " 章</em>";
+
+  const first = evs[0].kind === "meet" ? "初识" : KIND_NAME[evs[0].kind];
+  const last = evs[evs.length-1];
+  document.getElementById("lead").textContent =
+    "从第 " + evs[0].ch + " 章的「" + evs[0].title + "」到第 " + last.ch + " 章的「" + last.title +
+    "」，这条线一共 " + evs.length + " 个转折。" + CHAR[who].bio;
+
+  // 切换
+  const sw = document.getElementById("switcher");
+  ORDER.forEach(k => {
+    const a = document.createElement("a");
+    a.href = "story.html?who=" + k;
+    a.className = k === who ? "on" : "";
+    a.innerHTML = '<i style="background:' + WHOS[k][1] + '"></i>' + WHOS[k][0];
+    sw.appendChild(a);
+  });
+
+  // 走向条
+  const strip = document.getElementById("strip");
+  evs.forEach((e, i) => {
+    if(i) strip.insertAdjacentHTML("beforeend", '<span class="ar">→</span>');
+    const s = document.createElement("span");
+    s.className = "st";
+    s.style.borderColor = kindColor(e.kind);
+    s.innerHTML = '<b>' + e.ch + '</b>' + e.title;
+    strip.appendChild(s);
+  });
+
+  // 曲线
+  const svg = document.getElementById("curve");
+  const W = 900, H = 120, P = 26;
+  const x = ch => P + (ch - 1) / 59 * (W - P*2);
+  const y = v => H - P - (v / 5) * (H - P*2);
+  let d = evs.map((e,i) => (i ? "L" : "M") + x(e.ch).toFixed(1) + " " + y(SCORE[e.kind]).toFixed(1)).join(" ");
+  svg.innerHTML =
+    '<line class="grid" x1="' + P + '" y1="' + y(5) + '" x2="' + (W-P) + '" y2="' + y(5) + '"/>' +
+    '<line class="grid" x1="' + P + '" y1="' + y(0) + '" x2="' + (W-P) + '" y2="' + y(0) + '"/>' +
+    '<path class="ln" d="' + d + '" stroke="' + color + '"/>' +
+    evs.map(e => '<circle cx="' + x(e.ch).toFixed(1) + '" cy="' + y(SCORE[e.kind]).toFixed(1) +
+      '" r="3.2" fill="' + color + '"/>').join("") +
+    '<text x="' + P + '" y="' + (H-6) + '">第1章</text>' +
+    '<text x="' + (W-P-30) + '" y="' + (H-6) + '">第60章</text>';
+
+  // 时间线
+  const tl = document.getElementById("tl");
+  evs.forEach(e => {
+    const li = document.createElement("li");
+    li.dataset.k = e.kind;
+    li.style.setProperty("--c", kindColor(e.kind));
+    li.innerHTML =
+      '<span class="dot"></span>' +
+      '<div class="cardx">' +
+        '<div class="row"><span class="ch">第 ' + e.ch + ' 章</span><b>' + e.title + '</b><i>' +
+          KIND_NAME[e.kind] + '</i></div>' +
+        '<p>' + e.text + '</p>' +
+        '<div class="when">' +
+          '<span><b>丁松言</b>' + identOf("hero", e.ch) + '</span>' +
+          '<span><b>' + name + '</b>' + identOf(who, e.ch) + '</span>' +
+        '</div>' +
+      '</div>';
+    tl.appendChild(li);
+  });
+
+  function kindColor(k){
+    return {meet:"#c2708c", close:"#c2708c", reveal:"#8a7fb0", break:"#b0372b", help:"#4a8c7a", loss:"#bdb2a3"}[k] || "#c2708c";
+  }
+})();
+</script>
+</body>
+</html>
