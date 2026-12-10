@@ -11,7 +11,7 @@
 - `原文/` 存放抓取到本地的小说正文，**已被 `.gitignore` 排除，永不提交**。
 - `scripts/`（抓取脚本）、`tmp/`（截图）同样不入库。
 - 不要用 `git add -f` 绕过忽略规则；确实需要提交纯文本时，先确认其中不含正文。
-- 页面里的原文引用限于**评论所需的极短片段**（实测：两页合计约 280 字，最长一条 25 字，集中在 `meiren.html`）。新增引文要克制，单条尽量不超过 20 字，且必须指明出处。
+- 页面里的原文引用限于**评论所需的极短片段**（目前只有 `detail.html` 里约 34 字，最长一条 12 字；`meiren.html` 已改为事件摘要，不再引原文）。新增引文要克制，单条尽量不超过 20 字，且必须指明出处。
 - 不要引入封面、站点 logo、官方页面截图等美术素材。
 - 不要改动 `NOTICE.md` 里的权利归属与删除承诺。
 
@@ -20,7 +20,7 @@
 ```
 index.html   首页：60 章 · 六幕地图（脚本产物，改 scripts/gen_juan1.py 后重跑）
 detail.html  第一幕细读：前 10 章，19 节点 / 27 关系，逐章推进
-meiren.html  次级页：四位女性的线（1–10 章）
+meiren.html  美人线事件图：五位女性 × 60 章，43 个事件节点（手写数据）
 原文/        十章正文 + 索引（本地，不入库）
 scripts/     fetch_qidian.py 抓取脚本（本地，不入库）
 ```
@@ -30,7 +30,7 @@ scripts/     fetch_qidian.py 抓取脚本（本地，不入库）
 
 ## 三、数据在哪
 
-`detail.html` / `meiren.html` 各含四块 `const`，位置在 `<script>` 里；`index.html` 的数据在 `scripts/gen_juan1.py` 的 `PHASES` 中（每幕一份 nodes/edges）。
+`detail.html` 含四块 `const`；`meiren.html` 只有 `EVENTS` / `WHOS` 两组数据，位置在 `<script>` 里；`index.html` 的数据在 `scripts/gen_juan1.py` 的 `PHASES` 中（每幕一份 nodes/edges）。
 
 | 常量 | 作用 | 关键字段 |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ scripts/     fetch_qidian.py 抓取脚本（本地，不入库）
 | `EDGES` | 关系连线 | `a` `b`、`kind`、`from`（从此章可见）、`label`（同样按章覆盖） |
 | `MATRIX` | 底部矩阵 | `rel` / `type` / `on`（生效章节数组）/ `note` |
 
-画布尺寸写在 `<svg viewBox>` 里（细读页 1460×900，美人页 1200×770，六幕页 1400×900），节点坐标必须落在画布内。
+画布尺寸写在 `<svg viewBox>` 里（细读页 1460×900，六幕页 1400×900），节点坐标必须落在画布内；美人页不用 SVG，是 DOM 时间轴（横向滚动，章宽 38px）。
 
 ## 四、加一章要改什么
 

@@ -3,767 +3,242 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>《剑烛大荒》四位美人 · 丁松言的纠葛</title>
+<title>美人线 · 事件图｜《剑烛大荒》</title>
 <style>
-  :root{
-    --paper:#f6f1e8; --card:#fffdf9; --ink:#2b2721; --muted:#857b70;
-    --line:#e7ded0; --red:#b0372b; --blue:#3f6a9e; --gold:#a8833b;
-    --green:#4a7a5c; --grey:#9a938a; --past:#a9b0c4;
-  }
+  :root{--paper:#f6f1e8;--card:#fffdfa;--ink:#2b2721;--muted:#857b70;--line:#e7ded0;
+    --red:#b0372b;--blue:#3f6a9e;--gold:#a8833b;--green:#4a7a5c}
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
-  body{
-    background:
-      radial-gradient(1200px 600px at 15% -10%, #fffdf7 0%, rgba(255,253,247,0) 60%),
-      radial-gradient(900px 500px at 100% 0%, #f3ead9 0%, rgba(243,234,217,0) 55%),
-      var(--paper);
-    color:var(--ink);
-    font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
-    font-size:15px; line-height:1.7;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:1420px;margin:0 auto;padding:34px 28px 56px}
-
-  header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:22px}
-  .kicker{font-size:12.5px;letter-spacing:.22em;color:var(--muted);margin-bottom:8px}
-  h1{
-    font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;
-    font-size:34px;line-height:1.25;margin:0;font-weight:700;letter-spacing:.02em;
-  }
-  h1 small{display:block;font-family:inherit;font-size:15px;font-weight:400;color:var(--muted);letter-spacing:.06em;margin-top:10px}
+  body{background:radial-gradient(1100px 600px at 12% -12%,#fffdf8 0%,rgba(255,253,248,0) 62%),var(--paper);
+    color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1500px;margin:0 auto;padding:30px 26px 48px}
+  .back{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#857b70;text-decoration:none;
+    border:1px solid #e2d8c8;border-radius:999px;padding:5px 12px;margin-bottom:14px}
+  .back:hover{color:#2b2721;border-color:#c9b79a}
+  .kicker{font-size:12.5px;letter-spacing:.2em;color:var(--muted);margin-bottom:8px}
+  h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:33px;margin:0;font-weight:700;letter-spacing:.02em}
+  h1 small{display:block;font-size:14.5px;font-weight:400;color:var(--muted);letter-spacing:.05em;margin-top:10px}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:16px}
   .src{font-size:12.5px;color:var(--muted);text-align:right;line-height:1.9;border-left:2px solid var(--line);padding-left:14px}
-  .src b{color:var(--ink);font-weight:600}
+  .src a{color:#a8456b;text-decoration:none;border-bottom:1px dashed #e2c6d2}
 
-  /* 章节时间轴 */
-  .chapters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 20px}
-  .ch{
-    appearance:none;border:1px solid var(--line);background:var(--card);
-    border-radius:999px;padding:9px 16px 9px 12px;cursor:pointer;color:var(--muted);
-    display:flex;align-items:center;gap:9px;font:inherit;font-size:13.5px;
-    transition:.22s ease; white-space:nowrap;
-  }
-  .ch .no{
-    width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
-    background:#efe8db;color:#8a7b64;font-size:12px;transition:.22s ease;
-  }
-  .ch:hover{border-color:#d9cbb4;transform:translateY(-1px)}
-  .ch.on{background:var(--ink);border-color:var(--ink);color:#fdf8ef;box-shadow:0 6px 18px rgba(43,39,33,.18)}
-  .ch.on .no{background:rgba(255,255,255,.16);color:#fdf8ef}
-  .ch .t{font-weight:600;color:inherit;letter-spacing:.03em}
-  .ch .w{font-size:11.5px;opacity:.7}
-  .play{
-    margin-left:auto;border:1px dashed #cdbfa8;background:transparent;color:var(--muted);
-    border-radius:999px;padding:8px 15px;cursor:pointer;font:inherit;font-size:13px;transition:.2s;
-  }
-  .play:hover{color:var(--ink);border-color:var(--ink)}
+  .bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0 14px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+  .bar label{font-size:12.5px;color:var(--muted)}
+  .bar input[type=range]{flex:1;min-width:200px;accent-color:#a8456b}
+  .bar b{font-variant-numeric:tabular-nums;color:var(--ink)}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}
+  .chip{font-size:11.5px;padding:3px 9px;border-radius:999px;background:#f6f1e7;border:1px solid #e8dfcd;color:#6b6155}
 
-  /* 主体 */
-  .stage{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px;align-items:start}
+  .tl-scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;
+    box-shadow:0 10px 30px rgba(90,72,42,.07);padding:6px 0 10px}
+  .tl{position:relative;height:642px;min-width:2508px}
+  .axis{position:absolute;left:0;top:0;width:100%;height:44px;border-bottom:1px solid var(--line)}
+  .tick{position:absolute;top:0;height:44px;border-left:1px solid #efe7d9}
+  .tick span{position:absolute;top:8px;left:4px;font-size:10.5px;color:#b3a89a;white-space:nowrap}
+  .lane{position:absolute;left:0;width:100%;height:118px;border-bottom:1px dashed #f0e8db}
+  .lane:last-child{border-bottom:none}
+  .lane-name{position:sticky;left:0;z-index:5;display:inline-flex;align-items:center;gap:8px;
+    margin:10px 0 0 12px;padding:3px 10px 3px 8px;border-radius:999px;background:#fffdfa;
+    border:1px solid var(--line);font-size:12.5px;font-weight:600;white-space:nowrap}
+  .lane-name i{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .lane-line{position:absolute;left:0;right:0;top:50%;height:1px;background:#efe7d9}
 
-  .board{
-    background:var(--card);border:1px solid var(--line);border-radius:20px;
-    padding:10px 10px 4px;box-shadow:0 10px 30px rgba(90,72,42,.07);
-  }
-  .board svg{width:100%;height:auto;display:block;border-radius:14px}
+  .ev{position:absolute;transform:translateX(-50%);border:0;background:none;padding:0;cursor:pointer;
+    width:14px;height:14px;z-index:4}
+  .ev .dot{display:block;width:11px;height:11px;border-radius:50%;background:var(--c);border:2px solid var(--c);transition:.2s}
+  .ev[data-k=reveal] .dot{background:#fff;border-width:3px}
+  .ev[data-k=break] .dot{border-radius:2px;transform:rotate(45deg);background:var(--c)}
+  .ev[data-k=loss] .dot{background:#fff;border-color:#bdb2a3}
+  .ev[data-k=help] .dot{background:#fff;border-width:2.5px}
+  .ev .lb{position:absolute;left:50%;transform:translateX(-50%);font-size:11px;color:#6b6155;
+    white-space:nowrap;background:rgba(255,253,250,.95);padding:0 3px;border-radius:4px;transition:.2s}
+  .ev:hover .dot{transform:scale(1.25)}
+  .ev:hover .lb{color:#2b2721;font-weight:600}
+  .ev.on .dot{box-shadow:0 0 0 4px rgba(168,69,107,.18)}
+  .ev.on .lb{color:#2b2721;font-weight:600}
+  .ev.hide{opacity:.12;pointer-events:none;filter:grayscale(1)}
+  .ev.on .lb{background:#fff}
 
-  .legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 14px 12px;font-size:12px;color:#857b70}
-  .legend i{display:inline-block;width:22px;height:2px;border-radius:2px;margin-right:7px;vertical-align:middle;background:#999}
-  .legend span{display:inline-flex;align-items:center;white-space:nowrap}
-  .legend .dash{background:none;border-top:2px dashed #a8833b;height:0}
-  .legend .dashg{background:none;border-top:2px dashed #b3aa9c;height:0}
-
-  @keyframes pop{0%{opacity:.1}55%{opacity:1}100%{opacity:1}}
-  .edge.flash,.node.flash{animation:pop .85s ease both}
-  .elabel.flash{animation:pop .85s ease .1s both}
-
-  .node{cursor:default;transition:opacity .5s ease, transform .5s cubic-bezier(.2,.7,.3,1)}
-  .node.hidden{opacity:0;pointer-events:none}
-  .node .box{transition:stroke .3s, filter .3s}
-  .node.hl .box{filter:drop-shadow(0 0 0 #fff)}
-  .edge{transition:opacity .5s ease, stroke-width .25s}
-  .edge.hidden{opacity:0}
-  .elabel{transition:opacity .45s ease}
-  .elabel.hidden{opacity:0}
-  .dim{opacity:.16 !important}
-  .fade{opacity:.28 !important}
-
-  /* 右侧面板 */
-  .panel{position:sticky;top:20px;display:flex;flex-direction:column;gap:16px}
-  .card{
-    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;
-    box-shadow:0 8px 24px rgba(90,72,42,.06);
-  }
-  .card h2{
-    margin:0 0 4px;font-size:20px;font-weight:700;letter-spacing:.03em;
-    font-family:"Songti SC","STSong",serif;
-  }
-  .card .meta{font-size:12.5px;color:var(--muted);margin-bottom:12px}
-  .card .meta em{font-style:normal;color:var(--red);font-weight:600}
-  .desc{font-size:13.5px;color:#4a443c;margin:0 0 2px}
-  .card h3{
-    margin:16px 0 8px;font-size:12.5px;font-weight:600;letter-spacing:.14em;color:var(--muted);
-    display:flex;align-items:center;gap:8px;
-  }
-  .card h3::after{content:"";flex:1;height:1px;background:var(--line)}
-  .chips{display:flex;flex-wrap:wrap;gap:7px}
-  .chip{
-    font-size:12.5px;padding:4px 10px;border-radius:999px;background:#f6f1e7;
-    border:1px solid #e8dfcd;color:#5b5347;transition:.3s;
-  }
-  .chip.new{background:#fdf1ec;border-color:#eccfbe;color:#a4503a}
-  ul.changes{margin:0;padding-left:16px;font-size:13.2px;color:#4a443c}
-  ul.changes li{margin:6px 0}
-  ul.changes li::marker{color:#c9b79a}
-  .hint{font-size:12px;color:#a3988a;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
-
-  /* 演变矩阵 */
-  .matrix{margin-top:26px}
-  .matrix h2{
-    font-family:"Songti SC","STSong",serif;font-size:21px;margin:0 0 4px;letter-spacing:.03em;
-  }
-  .matrix .sub{font-size:12.5px;color:var(--muted);margin-bottom:12px}
-  table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);
-    border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:13px}
-  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid #f0e8db;vertical-align:middle}
-  thead th{background:#faf5ec;font-size:12px;font-weight:600;color:#6f6558;letter-spacing:.08em;white-space:nowrap}
-  thead th.c{text-align:center;width:52px}
-  tbody tr:last-child td{border-bottom:none}
-  tbody tr:hover{background:#fdfaf3}
-  td.rel{font-weight:600;white-space:nowrap}
-  td.rel span{font-weight:400;color:var(--muted);font-size:12px;display:block}
-  td.c{text-align:center;color:#ddd3c2}
-  td.c.on{color:var(--blue);font-size:15px}
-  td.c.cur{background:#f4f7fb;box-shadow:inset 0 0 0 1px #dbe6f2}
-  td.note{color:#6f6558;font-size:12.3px}
-  thead th.cur{background:#e9f0f8;color:#3f6a9e}
-  .badge{display:inline-block;min-width:20px;text-align:center}
-
-  footer{margin-top:28px;font-size:12px;color:#a3988a;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}
-  footer a{color:#8a7b64}
-
-  /* 窄屏：图谱横向滚动，表格换卡片 */
-  .swipe-hint{display:none;font-size:12px;color:#a3988a;padding:2px 14px 8px}
-  .matrix-cards{display:none;gap:10px}
-  .mcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-  .mcard h4{margin:0 0 2px;font-size:13.5px;font-weight:600}
-  .mcard .t{font-size:12px;color:var(--muted);margin-bottom:9px}
-  .mcard .dots{display:flex;gap:7px;margin-bottom:9px}
-  .mcard .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
-    font-size:11px;background:#f4efe6;color:#bdb1a0;border:1px solid #ece4d6}
-  .mcard .dot.on{background:#fdf1ec;border-color:#eccfbe;color:#a4503a}
-  .mcard .dot.cur{box-shadow:0 0 0 2px #f3d9cf}
-  .mcard .n{font-size:12.2px;color:#6f6558;border-top:1px dashed var(--line);padding-top:8px}
-
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:16px;
+    min-height:96px;box-shadow:0 8px 24px rgba(90,72,42,.06)}
+  .card h3{margin:0 0 4px;font-size:18px;font-family:"Songti SC","STSong",serif}
+  .card .meta{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+  .card .meta b{color:#a8456b;font-variant-numeric:tabular-nums}
+  .card p{margin:0;font-size:13.6px;color:#4a443c}
+  .card .hint{color:#a3988a;font-size:13px}
+  footer{margin-top:22px;font-size:12px;color:#a3988a;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}
   @media (max-width:760px){
     .wrap{padding:22px 14px 40px}
-    h1{font-size:24px}
-    h1 small{font-size:13px}
-    .ch{padding:7px 11px 7px 8px;font-size:12.5px;gap:7px}
-    .ch .w{display:none}
-    .play{margin-left:0;padding:7px 13px;font-size:12.5px}
-    .stage{grid-template-columns:minmax(0,1fr)}
-    .board,.panel{min-width:0}
-    .graph-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;max-width:100%}
-    .graph-scroll svg{min-width:920px}
-    .swipe-hint{display:block}
-    .legend{gap:5px 14px;font-size:11.5px}
-    table{display:none}
-    .matrix-cards{display:grid}
-    .card{padding:15px 15px 12px}
-  }
-
-  @media (max-width:1080px){
-    .stage{grid-template-columns:minmax(0,1fr)}
-    .board,.panel{min-width:0}
-    .panel{position:static;flex-direction:row;flex-wrap:wrap}
-    .panel .card{flex:1 1 300px}
-    h1{font-size:27px}
+    h1{font-size:25px}
     .src{text-align:left;border-left:none;padding-left:0}
+    .tl{min-width:2508px}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-
-  <header class="top">
+  <a class="back" href="index.html">← 全卷地图</a>
+  <div class="head">
     <div>
-      <a class="back" href="index.html">← 全卷地图</a>
-      <div class="kicker">起点中文网 · 爱潜水的乌贼</div>
-      <h1>四位美人
-        <small>《剑烛大荒》一至十章 · 丁松言身边的三条旧线，与一条新线</small>
+      <div class="kicker">《剑烛大荒》· 爱潜水的乌贼</div>
+      <h1>美人线 · 事件图
+        <small>丁松言与五位女性 · 每一次关系变化，一个节点</small>
       </h1>
     </div>
     <div class="src">
-      <b>数据</b>　第一至十章正文（共 33,214 字）<br>
-      <b>聚焦</b>　只看与四位女性相关的线，其余从略<br>
-      <b>提示</b>　悬停／点按人物可高亮其全部连线
+      <b>读法</b>　横轴为章（1–60），纵轴为人物<br>
+      <b>拖滑杆</b>　只看你已经读到的章，防剧透<br>
+      <b>另见</b>　<a href="detail.html">前十章细读 →</a>
     </div>
-  </header>
-
-  <div class="chapters" id="chapters"></div>
-
-  <div class="stage">
-    <div class="board">
-      <div class="graph-scroll">
-        <svg id="graph" viewBox="0 0 1200 770" role="img" aria-label="人物关系图"></svg>
-      </div>
-      <div class="swipe-hint">← 左右滑动查看完整图谱，点人物可高亮其关系 →</div>
-      <div class="legend">
-        <span><i style="background:#b0372b"></i>主线 / 事件</span>
-        <span><i style="background:#3f6a9e"></i>血缘</span>
-        <span><i style="background:#7fa08c"></i>街坊 / 帮手</span>
-        <span><i class="dash"></i>存疑 / 势力</span>
-        <span><i class="dashg"></i>前世 / 仅被提及</span>
-        <span><i style="background:none;border-top:2px dashed #b0372b;height:0"></i>敌对</span>
-        <span style="color:#a3988a">← → 切换章节</span>
-      </div>
-    </div>
-
-    <aside class="panel">
-      <div class="card">
-        <h2 id="chapTitle">第一章 晓梦</h2>
-        <div class="meta" id="chapMeta"></div>
-        <p class="desc" id="chapDesc"></p>
-        <div id="lines"></div>
-        <div class="hint">玫瑰色与棕色边框＝原文着意写容貌的女性；金色虚线＝存疑或未坐实。点按／悬停人物可高亮其连线。</div>
-      </div>
-    </aside>
   </div>
 
-  <section class="matrix">
-    <h2>关系演变矩阵</h2>
-    <div class="sub">● 该章关系成立或仍有效；选中章节的列会高亮。称谓→实名、关系性质的变化写在备注里。</div>
-    <table>
-      <thead>
-        <tr>
-          <th style="width:250px">关系</th>
-          <th style="width:150px">性质</th>
-          <th class="c">①</th><th class="c">②</th><th class="c">③</th><th class="c">④</th><th class="c">⑤</th><th class="c">⑥</th><th class="c">⑦</th><th class="c">⑧</th><th class="c">⑨</th><th class="c">⑩</th>
-          <th>变化备注</th>
-        </tr>
-      </thead>
-      <tbody id="matrixBody"></tbody>
-    </table>
-    <div class="matrix-cards" id="matrixCards"></div>
-  </section>
+  <div class="bar">
+    <label for="spoil">看到第</label>
+    <input id="spoil" type="range" min="1" max="60" value="60">
+    <b><span id="spoilv">60</span> 章</b>
+    <div class="chips">
+      <span class="chip">● 相遇·亲近</span>
+      <span class="chip">○ 揭示</span>
+      <span class="chip">◆ 决裂</span>
+      <span class="chip">◌ 退场</span>
+    </div>
+  </div>
+
+  <div class="tl-scroll"><div class="tl" id="tl"></div></div>
+
+  <div class="card" id="card">
+    <h3>点一个节点看详情</h3>
+    <div class="meta">五条线：丁轻烟、刘玉藻、秦暖笙、白裙少女、郑朱曦</div>
+    <p class="hint">拖动上方滑杆可以只看到某一章为止，避免被后面的反转剧透。</p>
+  </div>
 
   <footer>
-    本页为静态单文件，无外部依赖，可直接双击打开；不包含小说正文，仅在评论范围内保留极少量原文短语。<br>
-    四位女性的身份依次是妹妹丁轻烟、母亲刘玉藻、表姐秦暖笙、第八章留名“小青”的白裙少女；另有宵明宗郑朱曦仅在第七章被提及。 · <a href="detail.html">前十章细读</a> · <a href="index.html">全卷地图</a><br>
-    身份真相（丁轻烟＝季寒衣、刘玉藻＝齐潇湘、白裙少女＝苏青璃）在全卷地图中按揭晓章节呈现。
+    本页为静态单文件，不含小说正文；事件依据第一至六十章正文归纳，身份反转按揭晓章节呈现。<br>
+    丁轻烟＝季寒衣（第 51 章）· 刘玉藻＝齐潇湘（第 50 章）· 白裙少女＝小青＝苏青璃（第 46 章）。
   </footer>
 </div>
 
 <script>
 (function(){
   "use strict";
+  const EVENTS = [{"who": "qy", "ch": 1, "kind": "meet", "title": "认亲", "text": "破庙里自称“姐姐”试探，又改口“二哥”。"}, {"who": "qy", "ch": 2, "kind": "close", "title": "帷帽", "text": "出庙即戴帷帽遮面；曲三郎一路“轻烟妹妹”。"}, {"who": "qy", "ch": 3, "kind": "close", "title": "报名字", "text": "把爹娘兄长的名字一个个报给失忆的二哥。"}, {"who": "qy", "ch": 4, "kind": "close", "title": "夜话", "text": "隔屏风讲母亲被掳的旧事，末了自嘲一句。"}, {"who": "qy", "ch": 5, "kind": "close", "title": "一霸", "text": "自封“城余巷一霸”，警告许长安别偷二哥。"}, {"who": "qy", "ch": 7, "kind": "break", "title": "被比较", "text": "市集闲谈里被拿去与白裙少女比：只差“一点点”。"}, {"who": "qy", "ch": 10, "kind": "break", "title": "再比较", "text": "哥哥把她的容色与白裙少女并提。"}, {"who": "qy", "ch": 30, "kind": "close", "title": "赠钗", "text": "赠银钗、为他说书，兄妹情回暖。"}, {"who": "qy", "ch": 45, "kind": "reveal", "title": "索誓", "text": "噩梦后逼他发誓：去哪都带着她。"}, {"who": "qy", "ch": 50, "kind": "reveal", "title": "现身", "text": "成年现身秘牢，冲严长青唤一声“师父”。"}, {"who": "qy", "ch": 51, "kind": "break", "title": "揭穿", "text": "严长青点破：她就是季寒衣。"}, {"who": "qy", "ch": 55, "kind": "break", "title": "放生", "text": "坦言前身是她所杀，却放他一命。"}, {"who": "qy", "ch": 60, "kind": "loss", "title": "吞骸", "text": "登船吞食浑沌遗骸，曲终人散。"}, {"who": "mu", "ch": 1, "kind": "meet", "title": "无名", "text": "只在妹妹口中一句“爹娘都在世”。"}, {"who": "mu", "ch": 3, "kind": "close", "title": "现身", "text": "先查耳后黑痣，再摸头问“痛吗”。"}, {"who": "mu", "ch": 4, "kind": "reveal", "title": "旧事", "text": "岳江府美名→被采花大盗掳走数年→生下丁大牛。"}, {"who": "mu", "ch": 5, "kind": "close", "title": "塞钱", "text": "清早递来二钱碎银，只说“有爱吃的吃些”。"}, {"who": "mu", "ch": 32, "kind": "close", "title": "纳鞋", "text": "每旬行善为子女祈福，亲手为他纳鞋。"}, {"who": "mu", "ch": 42, "kind": "reveal", "title": "破妄", "text": "破妄之下，丁胜意现出蛾父之相，夫妻密谈身世。"}, {"who": "mu", "ch": 49, "kind": "break", "title": "放火", "text": "江波堂混战中放火放烟花，指点秦暖笙撤离。"}, {"who": "mu", "ch": 50, "kind": "reveal", "title": "揭晓", "text": "她不是刘玉藻，是齐潇湘。"}, {"who": "mu", "ch": 59, "kind": "loss", "title": "人去", "text": "归家时，已是人去屋空。"}, {"who": "nuan", "ch": 1, "kind": "meet", "title": "传闻", "text": "“投奔姨母家的秦姐姐，已经有大半年。”"}, {"who": "nuan", "ch": 3, "kind": "meet", "title": "有名", "text": "从“秦姐姐”变成“暖笙表姐”。"}, {"who": "nuan", "ch": 4, "kind": "close", "title": "登场", "text": "一句“言哥儿”，请神医、唤供奉、塞银锞子。"}, {"who": "nuan", "ch": 5, "kind": "close", "title": "银子", "text": "她给的银锞子成了他出门的“本金”。"}, {"who": "nuan", "ch": 11, "kind": "reveal", "title": "夫家", "text": "甄全望之妻、甄府妾室，两年多无子。"}, {"who": "nuan", "ch": 49, "kind": "loss", "title": "撤离", "text": "甄府乱起，扮作丫鬟撤离。"}, {"who": "nuan", "ch": 59, "kind": "loss", "title": "败落", "text": "甄府倾覆，下落未明说。"}, {"who": "qing", "ch": 7, "kind": "meet", "title": "掷银", "text": "白裙、不遮脸，掷银听书出手阔绰。"}, {"who": "qing", "ch": 8, "kind": "close", "title": "留话", "text": "住天阳会馆，可找“小青”。"}, {"who": "qing", "ch": 15, "kind": "reveal", "title": "蛇尾", "text": "夜里现出蛇尾，自承“小青”。"}, {"who": "qing", "ch": 16, "kind": "close", "title": "结交", "text": "坦承白蛇身份，丁松言决意结交。"}, {"who": "qing", "ch": 29, "kind": "help", "title": "易容", "text": "易容替他盯梢，点破甄千帆亲自到场。"}, {"who": "qing", "ch": 39, "kind": "help", "title": "点破", "text": "一句“蛾神宗”，把线头接上。"}, {"who": "qing", "ch": 43, "kind": "reveal", "title": "遇袭", "text": "遇袭，二叔出手相救。"}, {"who": "qing", "ch": 46, "kind": "reveal", "title": "露名", "text": "任右阳点破：小青即苏青璃。"}, {"who": "qing", "ch": 49, "kind": "help", "title": "救人", "text": "提着重伤的任右阳跃上房顶脱险。"}, {"who": "qing", "ch": 58, "kind": "loss", "title": "送归", "text": "送他归家，然后各自上路。"}, {"who": "zheng", "ch": 11, "kind": "meet", "title": "查案", "text": "郑女侠查问陈羽亮之死。"}, {"who": "zheng", "ch": 43, "kind": "close", "title": "夜访", "text": "夜访城余巷，问《秘传山海经》。"}, {"who": "zheng", "ch": 44, "kind": "help", "title": "借剑", "text": "借剑意护他三日。"}, {"who": "zheng", "ch": 47, "kind": "reveal", "title": "母女", "text": "母亲陶问书借甄府之局，教她江湖取舍。"}];
+  const WHOS = {"qy": ["丁轻烟 → 季寒衣", "#c2708c"], "mu": ["刘玉藻 → 齐潇湘", "#b08a6b"], "nuan": ["秦暖笙", "#a8456b"], "qing": ["白裙少女 → 苏青璃", "#8a7fb0"], "zheng": ["郑朱曦", "#4a7a8c"]};
+  const CHW = 38, LEFT = 210, TLW = LEFT + 59*CHW + 60;
+  const LANEH = 92, TOP = 44;
+  const order = ["qy","mu","nuan","qing","zheng"];
 
-  /* ---------------------------------------------------------------- 数据 */
-  const CH = [
-    {no:"一", title:"晓梦", words:3040,
-     desc:"破庙醒来，第一个见到的是个十四五岁的美貌少女——她自称“姐姐”，又改口“二哥”。",
-     lines:[
-       {who:"qy", head:"丁轻烟", role:"兄妹 · 认亲",
-        text:"她先以“我的好弟弟，你不认得姐姐了？”试探，再改口“二哥”。丁松言偏要她举证，逼得这姑娘要拉街坊、上衙门。",
-        q:"“你怎么证明你是我的亲妹妹？”——丁松言"},
-       {who:"mu", head:"刘玉藻", role:"母亲 · 仅有其名",
-        text:"只在妹妹口中出现一句“爹娘都在世”。连名字都还没有。", q:""},
-       {who:"nuan", head:"秦暖笙", role:"表姐 · 一个模糊的坐标",
-        text:"“来定江府投奔姨母家的秦姐姐，已经有大半年了。”是亲是友、什么身份，全不清楚。", q:""},
-       {who:"bai", head:"白裙少女", role:"尚未登场", text:"未登场。", q:""}
-     ]},
-    {no:"二", title:"木鸢", words:3853,
-     desc:"一出庙就戴上帷帽：这张脸需要被遮起来。",
-     lines:[
-       {who:"qy", head:"丁轻烟", role:"兄妹 · 容貌成了问题",
-        text:"白纱落下遮住容颜；曲三郎却“轻烟妹妹”叫个不停，主动驾木鸢来寻人。",
-        q:"“是太过漂亮，怕被登徒子看上，招惹来麻烦？”——丁松言"},
-       {who:"mu", head:"刘玉藻", role:"母亲", text:"未出场。", q:""},
-       {who:"nuan", head:"秦暖笙", role:"表姐", text:"未出场。", q:""},
-       {who:"bai", head:"白裙少女", role:"尚未登场", text:"未登场。", q:""}
-     ]},
-    {no:"三", title:"丁家", words:3257,
-     desc:"母亲现身，表姐有了名字，妹妹露出“一霸”的底子。",
-     lines:[
-       {who:"qy", head:"丁轻烟", role:"兄妹 · 互认",
-        text:"她把爹娘兄长的名字一个个报给失忆的二哥；路上还说“整条城余巷的小子、姑娘都听我的”。",
-        q:"“爹爹叫丁胜意。娘亲叫刘玉藻，大哥叫丁大牛……”——丁轻烟"},
-       {who:"mu", head:"刘玉藻", role:"母亲 · 现身",
-        text:"容貌秀美、气质清冷，看着三十四五却像三十出头；见面第一件事是查耳后那颗黑痣，再摸头问一句。",
-        q:"“痛吗？”——刘玉藻"},
-       {who:"nuan", head:"秦暖笙", role:"表姐 · 有了下落",
-        text:"从“秦姐姐”变成“暖笙表姐”。刘玉藻当即决定：带儿子去甄府求她。", q:""},
-       {who:"bai", head:"白裙少女", role:"尚未登场", text:"未登场。", q:""}
-     ]},
-    {no:"四", title:"隔帘夜话", words:3631,
-     desc:"两条线同时见底：母亲的旧事，表姐的登场。",
-     lines:[
-       {who:"qy", head:"丁轻烟", role:"兄妹 · 隔屏风夜话",
-        text:"她没同去甄府。夜里隔着屏风，把母亲被掳的旧事讲给二哥，末了自嘲一句。",
-        q:"“有时，只能往好里想……”——丁轻烟"},
-       {who:"mu", head:"刘玉藻", role:"母亲 · 旧事揭底",
-        text:"岳江府“少有美名”→被采花大盗掳走数年→生下丁大牛→被救后嫁与落魄书生。全家戴帷帽的缘由，到这里才讲通。",
-        q:"“娘亲是少有美名，后来被采花大盗盯上，找到机会掳走。”——丁轻烟"},
-       {who:"nuan", head:"秦暖笙", role:"表姐 · 正式登场",
-        text:"坠马髻、额间花钿、大红齐胸罗裙，一句“言哥儿”叫得亲昵；请神医、唤供奉、塞银锞子，顺手把私事绑上“冲着甄府来”。",
-        q:"“水激扇车，言哥儿不记得了？”——秦暖笙"},
-       {who:"bai", head:"白裙少女", role:"尚未登场", text:"未登场。", q:""}
-     ]},
-    {no:"五", title:"城余巷一霸", words:3349,
-     desc:"一个护兄的妹妹、一个塞钱的母亲、一个只留下银子的表姐。",
-     lines:[
-       {who:"qy", head:"丁轻烟", role:"兄妹 · 护兄",
-        text:"自封“城余巷一霸”，当面警告偷儿许长安别打二哥主意。",
-        q:"“我可是城余巷一霸！”——丁轻烟"},
-       {who:"mu", head:"刘玉藻", role:"母亲 · 塞钱",
-        text:"清早递来二钱碎银，只说“有爱吃的吃些，有喜欢的买些”，自己去做篦头、抄经的营生。", q:""},
-       {who:"nuan", head:"秦暖笙", role:"表姐 · 人不在钱在场",
-        text:"未出场。但她给的银锞子成了丁松言出门的“本金”。", q:""},
-       {who:"bai", head:"白裙少女", role:"尚未登场", text:"未登场。", q:""}
-     ]},
-    {no:"六", title:"大赵", words:3129,
-     desc:"本章没有她们——市集听书，江湖的门缝开了条缝。",
-     lines:[
-       {who:"qy", head:"丁轻烟", role:"兄妹", text:"本章未出场，戏全在市集。", q:""},
-       {who:"mu", head:"刘玉藻", role:"母亲", text:"未出场。", q:""},
-       {who:"nuan", head:"秦暖笙", role:"表姐", text:"未出场。", q:""},
-       {who:"bai", head:"白裙少女", role:"尚未登场", text:"未登场——但下一章她就来了。", q:""}
-     ]},
-    {no:"七", title:"惊蛇", words:3232,
-     desc:"第四条线登场：白裙、不遮脸、掷银听书。妹妹第一次被拿去比较。",
-     lines:[
-       {who:"qy", head:"丁轻烟", role:"兄妹 · 被比较",
-        text:"市集闲谈里，她被拿来与白裙少女比较：容色只差“一点点”，而且“不像轻烟妹妹那样会戴帷帽”。同章还点出宵明宗郑朱曦“美名远播”。",
-        q:"“当然，比轻烟妹妹还是差了一点的，一点点。”"},
-       {who:"mu", head:"刘玉藻", role:"母亲", text:"未出场。", q:""},
-       {who:"nuan", head:"秦暖笙", role:"表姐", text:"未出场。", q:""},
-       {who:"bai", head:"白裙少女", role:"新线 · 登场",
-        text:"白裙、不做遮掩，掷银听书出手阔绰；连许长安的目光都忍不住往她那边去。",
-        q:"“她这般容颜，出门又不做遮掩……”"}
-     ]},
-    {no:"八", title:"说书", words:3177,
-     desc:"说书吊住白裙少女；她留话天阳会馆，可找“小青”。",
-     lines:[
-       {who:"qy", head:"丁轻烟", role:"兄妹", text:"未出场。", q:""},
-       {who:"mu", head:"刘玉藻", role:"母亲", text:"未出场。", q:""},
-       {who:"nuan", head:"秦暖笙", role:"表姐", text:"未出场。", q:""},
-       {who:"bai", head:"白裙少女", role:"听书 · 留了地址",
-        text:"连听两回，被《白蛇传》在法海出场处断章吊住；临走留话：住天阳会馆，可找“小青”。",
-        q:""}
-     ]},
-    {no:"九", title:"一诈再诈", words:3370,
-     desc:"本章无她们出场，只有妹妹的一句旧话在回忆里。",
-     lines:[
-       {who:"qy", head:"丁轻烟", role:"兄妹 · 回忆里",
-        text:"只在丁松言心里出现一次——她说过武功练到深处，身体会有异状外显。", q:""},
-       {who:"mu", head:"刘玉藻", role:"母亲", text:"未出场。", q:""},
-       {who:"nuan", head:"秦暖笙", role:"表姐", text:"未出场。", q:""},
-       {who:"bai", head:"白裙少女", role:"未出场", text:"未出场，“小青”这条线还悬着。", q:""}
-     ]},
-    {no:"十", title:"人不可貌相", words:3176,
-     desc:"哥哥把妹妹、母亲与白裙少女放在一起比较——容色、帷帽、远行的风险。",
-     lines:[
-       {who:"qy", head:"丁轻烟", role:"兄妹 · 被拿来比较",
-        text:"容色不比白裙少女差，出门必戴帷帽；丁松言由此想到一家人远行时被宵小盯上的可能。",
-        q:"“轻烟的容色不比那白裙少女差，娘亲也是姿容上佳……”——丁松言"},
-       {who:"mu", head:"刘玉藻", role:"母亲 · 一句带过",
-        text:"被提到“姿容上佳”，同样帷帽不离身；丁松言从她对丁大牛的态度里，看出几分冷。", q:""},
-       {who:"nuan", head:"秦暖笙", role:"表姐", text:"未出场。", q:""},
-       {who:"bai", head:"白裙少女", role:"被推断",
-        text:"能远行来定江府、不做遮掩、天真烂漫——丁松言断定：不是家世极好，就是武功高强。", q:""}
-     ]}
-  ];
+  const tl = document.getElementById("tl");
+  tl.style.height = (TOP + LANEH*order.length + 8) + "px";
 
-  const NODES = [
-    {id:"hero", cx:600, cy:400, w:162, h:90, kind:"hero", appear:1,
-     names:{0:"丁松言"}, subs:{0:"穿越者 · 记忆空白"}},
-    {id:"qy",   cx:400, cy:170, w:152, h:82, kind:"blood", appear:1,
-     names:{0:"丁轻烟"}, subs:{0:"妹妹 · 十四五岁"}},
-    {id:"mu",   cx:200, cy:300, w:152, h:82, kind:"blood", appear:1,
-     names:{0:"刘玉藻"}, subs:{0:"母亲 · 昔日美名"}},
-    {id:"nuan", cx:862, cy:190, w:170, h:86, kind:"rose", appear:1,
-     names:{0:"秦暖笙"}, subs:{0:"表姐 · 甄府妾室"}},
-    {id:"bai",  cx:830, cy:600, w:168, h:86, kind:"rose", appear:7,
-     names:{0:"白裙少女"}, subs:{0:"天阳会馆 · 可找“小青”"}},
-    {id:"qu",   cx:450, cy:600, w:150, h:78, kind:"soc", appear:2,
-     names:{0:"曲中横"}, subs:{0:"曲三郎 · 讨好轻烟"}},
-    {id:"xu",   cx:620, cy:690, w:150, h:78, kind:"soc", appear:5,
-     names:{0:"许长安"}, subs:{0:"偷儿 · 暗恋轻烟"}},
-    {id:"dao2", cx:120, cy:120, w:146, h:74, kind:"power", appear:4,
-     names:{0:"采花大盗"}, subs:{0:"传闻 · 未出场"}},
-    {id:"fu",   cx:120, cy:470, w:146, h:80, kind:"blood", appear:1,
-     names:{0:"丁胜意"}, subs:{0:"父亲 · 因祸得嫁"}},
-    {id:"da",   cx:300, cy:690, w:150, h:80, kind:"blood", appear:1,
-     names:{0:"丁大牛"}, subs:{0:"兄长 · 被掳后所生"}}
-  ];
-
-  /* kind: blood 血缘 | main 主线 | past 前世 | event 事件 | serve 存疑/势力 | social 街坊帮手 */
-  const EDGES = [
-    {a:"hero", b:"qy",   kind:"main",  from:1, label:{0:"兄妹", 5:"护兄一霸"}},
-    {a:"hero", b:"mu",   kind:"main",  from:1, label:{0:"母子", 4:"旧事揭底"}},
-    {a:"hero", b:"nuan", kind:"serve", from:1, label:{0:"模糊的秦姐姐", 4:"表姐 · 亲昵"}},
-    {a:"hero", b:"bai",  kind:"main",  from:7, label:{0:"听书 · 留人情", 8:"断章留钩"}},
-    {a:"qy",   b:"qu",   kind:"social", from:2, label:{0:"讨好"}},
-    {a:"qy",   b:"xu",   kind:"social", from:5, label:{0:"暗恋 · 惧一霸"}},
-    {a:"xu",   b:"bai",  kind:"social", from:7, label:{0:"张望"}},
-    {a:"fu",   b:"mu",   kind:"blood", from:1, label:{0:"夫妻"}},
-    {a:"mu",   b:"da",   kind:"blood", from:1, label:{0:"", 4:"被掳后所生"}},
-    {a:"dao2", b:"mu",   kind:"power", from:4, label:{0:"掳走数年"}}
-  ];
-
-  const MATRIX = [
-    {rel:"丁松言 ⇄ 丁轻烟", type:"兄妹", on:[1,2,3,4,5,6,7,8,9,10], note:"①认亲存疑→③互认→⑤护兄；⑦被拿去与白裙少女比较"},
-    {rel:"丁松言 ⇄ 刘玉藻", type:"母子", on:[1,2,3,4,5,6,7,8,9,10], note:"③现身；④旧事揭底；⑩一句“姿容上佳”"},
-    {rel:"丁松言 ⇄ 秦暖笙", type:"表姐", on:[1,2,3,4,5,6,7,8,9,10], note:"①模糊“秦姐姐”→④亲昵与算计；⑥起未再出场"},
-    {rel:"丁松言 ⇄ 白裙少女", type:"听书 · 留人情", on:[7,8,9,10], note:"⑦掷银来听；⑧断章留钩；⑩被推断家世或武功"},
-    {rel:"刘玉藻 ⇄ 采花大盗", type:"被掳", on:[4], note:"④传闻：岳江府美名招祸"},
-    {rel:"刘玉藻 ⇄ 丁胜意", type:"夫妻", on:[3,4,5,6,7,8,9,10], note:"④才知“因祸得嫁”"},
-    {rel:"刘玉藻 → 丁大牛", type:"母子", on:[3,4,5,6,7,8,9,10], note:"④揭示“被掳后所生”；⑩母亲态度冷淡"},
-    {rel:"曲中横 → 丁轻烟", type:"讨好", on:[2,3,4,5,6,7,8,9,10], note:"②驾木鸢来寻；⑤托买机关戏具回礼"},
-    {rel:"许长安 → 丁轻烟", type:"暗恋", on:[5,6,7,8,9,10], note:"⑤自认“未来舅哥”；⑦目光又被白裙少女勾走"},
-    {rel:"许长安 → 白裙少女", type:"张望", on:[7], note:"⑦只敢看，搭不上话"}
-  ];
-
-  const KIND_STYLE = {
-    hero:  {fill:"#fff7f3", stroke:"#b0372b", sw:2.3, dash:"",         name:"#b0372b"},
-    blood: {fill:"#ffffff", stroke:"#3f6a9e", sw:1.6, dash:"",         name:"#2b2721"},
-    soc:   {fill:"#ffffff", stroke:"#7fa08c", sw:1.5, dash:"",         name:"#2b2721"},
-    power: {fill:"#f4f1ea", stroke:"#b3aa9c", sw:1.4, dash:"7 5",      name:"#5b5347"},
-    past:  {fill:"#f8f9fc", stroke:"#a9b0c4", sw:1.4, dash:"7 5",      name:"#5b5347"},
-    rose:  {fill:"#fff7fa", stroke:"#c2708c", sw:1.9, dash:"",         name:"#a8456b"},
-    foe:   {fill:"#fff6f4", stroke:"#b0372b", sw:1.6, dash:"7 5",      name:"#8f2f26"}
-  };
-  const EDGE_STYLE = {
-    main:  {stroke:"#b0372b", sw:2.6, dash:"",     arrow:true,  text:"#b0372b"},
-    blood: {stroke:"#3f6a9e", sw:1.5, dash:"",     arrow:false, text:"#3f6a9e"},
-    social:{stroke:"#7fa08c", sw:1.4, dash:"",     arrow:false, text:"#4a7a5c"},
-    past:  {stroke:"#a9b0c4", sw:1.4, dash:"",     arrow:false, text:"#7c8298"},
-    event: {stroke:"#b0372b", sw:2.0, dash:"",     arrow:true,  text:"#b0372b"},
-    serve: {stroke:"#a8833b", sw:1.4, dash:"6 5",  arrow:false, text:"#a8833b"},
-    power: {stroke:"#b3aa9c", sw:1.2, dash:"5 5",  arrow:false, text:"#8d8478"}
-  };
-
-  const byId = Object.fromEntries(NODES.map(n=>[n.id,n]));
-  const SVGNS = "http://www.w3.org/2000/svg";
-  const svg = document.getElementById("graph");
-
-  function el(tag, attrs){
-    const e = document.createElementNS(SVGNS, tag);
-    for(const k in attrs) e.setAttribute(k, attrs[k]);
-    return e;
+  // 坐标轴
+  const axis = document.createElement("div");
+  axis.className = "axis";
+  for(let ch = 1; ch <= 60; ch += 5){
+    const t = document.createElement("div");
+    t.className = "tick";
+    t.style.left = (LEFT + (ch-1)*CHW) + "px";
+    t.innerHTML = "<span>第" + ch + "章</span>";
+    axis.appendChild(t);
   }
+  tl.appendChild(axis);
 
-  /* 线段与矩形边框的交点 */
-  function trim(from, to){
-    const dx = to.cx - from.cx, dy = to.cy - from.cy;
-    const len = Math.hypot(dx, dy) || 1;
-    const ux = dx/len, uy = dy/len;
-    function out(n){
-      const tx = (n.w/2 + 3) / Math.abs(ux || 1e-6);
-      const ty = (n.h/2 + 3) / Math.abs(uy || 1e-6);
-      return Math.min(tx, ty);
-    }
-    const a = out(from), b = out(to);
-    return {
-      x1: from.cx + ux*a, y1: from.cy + uy*a,
-      x2: to.cx  - ux*b, y2: to.cy  - uy*b,
-      ux, uy, len
-    };
-  }
-
-  /* 构建 SVG */
-  const gEdges = el("g", {}), gLabels = el("g", {}), gNodes = el("g", {});
-  const defs = el("defs", {});
-  defs.innerHTML = `
-    <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#b0372b"/>
-    </marker>`;
-  svg.appendChild(defs);
-  svg.appendChild(gEdges); svg.appendChild(gLabels); svg.appendChild(gNodes);
-
-  const edgeEls = EDGES.map((e, i) => {
-    const A = byId[e.a], B = byId[e.b];
-    const t = trim(A, B);
-    const p = el("path", {
-      d:`M ${t.x1.toFixed(1)} ${t.y1.toFixed(1)} L ${t.x2.toFixed(1)} ${t.y2.toFixed(1)}`,
-      fill:"none", "stroke-linecap":"round", class:"edge",
-      "data-a":e.a, "data-b":e.b, "data-i":i
-    });
-    gEdges.appendChild(p);
-
-    const g = el("g", {class:"elabel", "data-a":e.a, "data-b":e.b});
-    const txt = el("text", {"text-anchor":"middle", "font-size":"10.5", "letter-spacing":"0.02em"});
-    const bg = el("rect", {rx:5, ry:5, height:15, fill:"#fffdf9", "fill-opacity":"0.94"});
-    g.appendChild(bg); g.appendChild(txt);
-    gLabels.appendChild(g);
-    return {p, g, txt, bg, e, t, lx:0, ly:0, maxW:0};
+  // 泳道与事件
+  order.forEach((who, li) => {
+    const lane = document.createElement("div");
+    lane.className = "lane";
+    lane.style.top = (TOP + li*LANEH) + "px";
+    lane.style.setProperty("--c", WHOS[who][1]);
+    const line = document.createElement("div");
+    line.className = "lane-line";
+    lane.appendChild(line);
+    const nm = document.createElement("div");
+    nm.className = "lane-name";
+    nm.innerHTML = '<i style="background:' + WHOS[who][1] + '"></i>' + WHOS[who][0];
+    lane.appendChild(nm);
+    tl.appendChild(lane);
   });
 
-  /* 标签自动避让：沿连线试多个位置，避开节点与已放置标签 */
-  function overlapArea(a, b){
-    const x = Math.max(0, Math.min(a.x+a.w, b.x+b.w) - Math.max(a.x, b.x));
-    const y = Math.max(0, Math.min(a.y+a.h, b.y+b.h) - Math.max(a.y, b.y));
-    return x * y;
-  }
-  (function placeLabels(){
-    const nodeRects = NODES.map(n => ({
-      x:n.cx-n.w/2-7, y:n.cy-n.h/2-7, w:n.w+14, h:n.h+14
-    }));
-    const placed = [];
-    edgeEls.forEach(item => {
-      const {e, t} = item;
-      const labels = Object.values(e.label).map(s => s || "");
-      const maxW = Math.max(30, ...labels.map(s => s.length * 10.6 + 14));
-      item.maxW = maxW;
-      const fracs = [0.68, 0.60, 0.76, 0.52, 0.84, 0.44, 0.90, 0.36];
-      const offs  = [0, -16, 16, -30, 30, -44, 44];
-      let best = null, bestScore = Infinity;
-      for(const f of fracs){
-        for(const o of offs){
-          const px = t.x1 + (t.x2-t.x1)*f, py = t.y1 + (t.y2-t.y1)*f;
-          const x = px + (-t.uy)*o, y = py + t.ux*o;
-          const r = {x:x-maxW/2, y:y-8, w:maxW, h:16};
-          let score = Math.abs(f-0.68)*12 + Math.abs(o)*0.6;
-          for(const nr of nodeRects) score += overlapArea(r, nr) * 10;
-          for(const pr of placed)    score += overlapArea(r, pr) * 4;
-          if(score < bestScore){ bestScore = score; best = {x, y, r}; }
-        }
-      }
-      placed.push(best.r);
-      item.lx = best.x; item.ly = best.y;
-      item.txt.setAttribute("x", best.x.toFixed(1));
-      item.txt.setAttribute("y", (best.y + 3.5).toFixed(1));
-      item.bg.setAttribute("x", (best.x - maxW/2).toFixed(1));
-      item.bg.setAttribute("y", (best.y - 7.5).toFixed(1));
-      item.bg.setAttribute("width", maxW.toFixed(1));
-    });
-  })();
+  const evs = EVENTS.map((e, i) => ({...e, idx:i}));
+  const rows = {};           // who -> [[x1,x2], ...] 两个标签行的占用区间
 
-  const nodeEls = {};
-  NODES.forEach(n => {
-    const g = el("g", {class:"node", "data-id":n.id});
-    const s = KIND_STYLE[n.kind];
-    const rect = el("rect", {
-      x:n.cx-n.w/2, y:n.cy-n.h/2, width:n.w, height:n.h, rx:13,
-      fill:s.fill, stroke:s.stroke, "stroke-width":s.sw,
-      "stroke-dasharray":s.dash, class:"box"
-    });
-    const tName = el("text", {x:n.cx, y:n.cy-5, "text-anchor":"middle",
-      "font-size": n.kind==="hero" ? "19" : "16", "font-weight":"600",
-      fill:s.name, "letter-spacing":"0.02em"});
-    const tSub = el("text", {x:n.cx, y:n.cy+17, "text-anchor":"middle",
-      "font-size":"11", fill:"#857b70"});
-    g.appendChild(rect); g.appendChild(tName); g.appendChild(tSub);
-    gNodes.appendChild(g);
-    nodeEls[n.id] = {g, rect, tName, tSub};
-
-    g.addEventListener("pointerenter", ev => { if(ev.pointerType === "mouse") focusNode(n.id); });
-    g.addEventListener("pointerleave", ev => { if(ev.pointerType === "mouse") clearFocus(); });
-    g.addEventListener("click", ev => { ev.stopPropagation(); toggleFocus(n.id); });
-  });
-
-  /* ---------------------------------------------------------------- 渲染 */
-  let cur = 1;
-
-  function nameOf(n, ch){
-    let v = n.names[0], best = 0;
-    for(const k in n.names){ const kk = +k; if(kk <= ch && kk >= best){ best = kk; v = n.names[k]; } }
-    return v;
-  }
-  function subOf(n, ch){
-    let v = n.subs[0], best = 0;
-    for(const k in n.subs){ const kk = +k; if(kk <= ch && kk >= best){ best = kk; v = n.subs[k]; } }
-    return v;
-  }
-  function labelOf(e, ch){
-    let v = e.label[0], best = 0;
-    for(const k in e.label){ const kk = +k; if(kk <= ch && kk >= best){ best = kk; v = e.label[k]; } }
-    return v;
-  }
-
-  function render(ch, animate = true){
-    cur = ch;
-    NODES.forEach(n => {
-      const o = nodeEls[n.id];
-      const vis = ch >= n.appear;
-      o.g.classList.toggle("hidden", !vis);
-      o.tName.textContent = nameOf(n, ch);
-      o.tSub.textContent  = subOf(n, ch);
-      if(vis){
-        const isNew = n.appear === ch;
-        o.rect.setAttribute("stroke-width", isNew ? (KIND_STYLE[n.kind].sw + 0.9) : KIND_STYLE[n.kind].sw);
-      }
-    });
-
-    edgeEls.forEach(({p, g, txt, bg, e}) => {
-      const vis = ch >= e.from;
-      p.classList.toggle("hidden", !vis);
-      g.classList.toggle("hidden", !vis);
-      if(!vis) return;
-      const st = EDGE_STYLE[e.kind];
-      p.setAttribute("stroke", st.stroke);
-      p.setAttribute("stroke-width", st.sw);
-      p.setAttribute("stroke-dasharray", st.dash);
-      if(st.arrow) p.setAttribute("marker-end","url(#arw)");
-      else p.removeAttribute("marker-end");
-      const lb = labelOf(e, ch);
-      txt.textContent = lb;
-      bg.setAttribute("fill-opacity", lb ? "0.94" : "0");
-      txt.setAttribute("fill", st.text);
-    });
-
-    // 面板
-    const c = CH[ch-1];
-    document.getElementById("chapTitle").textContent = `第${c.no}章 ${c.title}`;
-    document.getElementById("chapMeta").innerHTML =
-      `起点中文网 · <em>${c.words.toLocaleString()}</em> 字（原文字数）`;
-    document.getElementById("chapDesc").textContent = c.desc;
-
-    const box = document.getElementById("lines");
-    box.innerHTML = "";
-    c.lines.forEach(l => {
-      const d = document.createElement("div");
-      d.className = "line " + l.who;
-      d.innerHTML = `<h4>${l.head}<em>${l.role}</em></h4><p>${l.text}</p>` +
-                    (l.q ? `<div class="q">${l.q}</div>` : "");
-      d.addEventListener("pointerenter", () => focusNode(l.who));
-      d.addEventListener("pointerleave", () => { if(focusedId === null) clearFocus(); });
-      box.appendChild(d);
-    });
-
-    // 本章新增的关系与节点闪一下，强调“变化”
-    svg.querySelectorAll(".flash").forEach(x => x.classList.remove("flash"));
-    if(animate){
-      void svg.getBoundingClientRect();
-      edgeEls.forEach(({p, g, e}) => {
-        if(e.from === ch){ p.classList.add("flash"); g.classList.add("flash"); }
-      });
-      NODES.forEach(n => { if(n.appear === ch) nodeEls[n.id].g.classList.add("flash"); });
-    }
-
-    // 章节按钮 + 矩阵高亮
-    document.querySelectorAll(".ch").forEach(b => b.classList.toggle("on", +b.dataset.ch === ch));
-    document.querySelectorAll("td.c").forEach(td => {
-      td.classList.toggle("cur", +td.dataset.ch === ch);
-    });
-    document.querySelectorAll("thead th.c").forEach(th => {
-      th.classList.toggle("cur", +th.dataset.ch === ch);
-    });
-    document.querySelectorAll(".mcard .dot").forEach(d => {
-      d.classList.toggle("cur", +d.dataset.ch === ch);
-    });
-  }
-
-  /* 交互：聚焦某个节点 */
-  function focusNode(id){
-    edgeEls.forEach(({p, g, e}) => {
-      const related = e.a === id || e.b === id;
-      p.classList.toggle("dim", !related);
-      g.classList.toggle("dim", !related);
-    });
-    NODES.forEach(n => {
-      const related = n.id === id || EDGES.some(e => (e.a === id && e.b === n.id) || (e.b === id && e.a === n.id));
-      nodeEls[n.id].g.classList.toggle("fade", !related);
-    });
-  }
-  let focusedId = null;
-  function toggleFocus(id){
-    if(focusedId === id){ clearFocus(); focusedId = null; }
-    else { focusNode(id); focusedId = id; }
-  }
-  document.addEventListener("click", ev => {
-    if(!ev.target.closest(".node") && !ev.target.closest(".chip")){ clearFocus(); focusedId = null; }
-  });
-
-  function clearFocus(){
-    edgeEls.forEach(({p, g}) => { p.classList.remove("dim"); g.classList.remove("dim"); });
-    NODES.forEach(n => nodeEls[n.id].g.classList.remove("fade"));
-  }
-
-  /* 章节按钮 */
-  const chaptersBox = document.getElementById("chapters");
-  CH.forEach((c, i) => {
+  evs.forEach(e => {
+    const li = order.indexOf(e.who);
+    const laneY = TOP + li*LANEH + LANEH/2;
+    const x = LEFT + (e.ch-1)*CHW;
     const b = document.createElement("button");
-    b.className = "ch"; b.dataset.ch = i+1; b.type = "button";
-    b.innerHTML = `<span class="no">${c.no}</span><span class="t">${c.title}</span><span class="w">${c.words}字</span>`;
-    b.addEventListener("click", () => { stop(); render(i+1); });
-    chaptersBox.appendChild(b);
-  });
-  const playBtn = document.createElement("button");
-  playBtn.className = "play"; playBtn.type = "button"; playBtn.textContent = "▶ 播放演变";
-  chaptersBox.appendChild(playBtn);
+    b.className = "ev";
+    b.type = "button";
+    b.dataset.k = e.kind;
+    b.dataset.i = e.idx;
+    b.style.left = x + "px";
+    b.style.top = (laneY - 7) + "px";
+    b.style.setProperty("--c", WHOS[e.who][1]);
+    b.title = WHO_TITLE(e);
 
-  let timer = null;
-  function stop(){ if(timer){ clearInterval(timer); timer = null; playBtn.textContent = "▶ 播放演变"; } }
-  playBtn.addEventListener("click", () => {
-    if(timer){ stop(); return; }
-    playBtn.textContent = "❚❚ 暂停";
-    render(1);
-    timer = setInterval(() => {
-      const next = cur + 1;
-      if(next > 10){ stop(); return; }
-      render(next);
-    }, 2200);
-  });
-
-  /* 键盘 */
-  document.addEventListener("keydown", ev => {
-    if(ev.key === "ArrowRight" && cur < 10){ stop(); render(cur+1); }
-    if(ev.key === "ArrowLeft"  && cur > 1){ stop(); render(cur-1); }
-  });
-
-  /* 矩阵 */
-  const tb = document.getElementById("matrixBody");
-  MATRIX.forEach(row => {
-    const tr = document.createElement("tr");
-    const tdRel = document.createElement("td");
-    tdRel.className = "rel";
-    tdRel.textContent = row.rel;
-    tr.appendChild(tdRel);
-    const tdType = document.createElement("td");
-    tdType.style.color = "#857b70"; tdType.style.fontSize = "12.5px";
-    tdType.textContent = row.type;
-    tr.appendChild(tdType);
-    for(let ch = 1; ch <= 10; ch++){
-      const td = document.createElement("td");
-      td.className = "c" + (row.on.includes(ch) ? " on" : "");
-      td.dataset.ch = ch;
-      td.innerHTML = row.on.includes(ch) ? "<span class='badge'>●</span>" : "";
-      tr.appendChild(td);
+    const lblW = e.title.length * 11 + 8;
+    if(!rows[e.who]) rows[e.who] = [[], []];
+    const slot = rows[e.who].findIndex(used =>
+      !used.some(iv => !(x + lblW/2 < iv[0] || x - lblW/2 > iv[1])));
+    let label = "";
+    if(slot >= 0){
+      rows[e.who][slot].push([x - lblW/2, x + lblW/2]);
+      label = '<span class="lb" style="' + (slot === 0 ? "top:-19px" : "top:13px") + '">' + e.title + '</span>';
     }
-    const tdNote = document.createElement("td");
-    tdNote.className = "note"; tdNote.textContent = row.note;
-    tr.appendChild(tdNote);
-    tb.appendChild(tr);
+    b.innerHTML = '<span class="dot"></span>' + label;
+    b.addEventListener("click", () => select(e.idx));
+    tl.appendChild(b);
   });
 
-  /* 初始章节：?ch=3 */
-  /* 窄屏用的卡片式矩阵 */
-  const cardsBox = document.getElementById("matrixCards");
-  const CIRC = "①②③④⑤⑥⑦⑧⑨⑩";
-  MATRIX.forEach(row => {
-    const d = document.createElement("div");
-    d.className = "mcard";
-    d.innerHTML = `<h4>${row.rel}</h4><div class="t">${row.type}</div>` +
-      `<div class="dots">` + [1,2,3,4,5,6,7,8,9,10].map(ch =>
-        `<span class="dot${row.on.includes(ch) ? " on" : ""}" data-ch="${ch}">${CIRC[ch-1]}</span>`
-      ).join("") + `</div><div class="n">${row.note}</div>`;
-    cardsBox.appendChild(d);
-  });
+  function WHO_TITLE(e){ return WHOS[e.who][0] + " · 第" + e.ch + "章 · " + e.title + "：" + e.text; }
 
-  /* 窄屏：初始把横向滚动的图谱对准主角 */
-  const gsBox = document.querySelector('.graph-scroll');
-  function centerGraph(){
-    if(!window.matchMedia('(max-width:760px)').matches) return;
-    const w = document.getElementById('graph').getBoundingClientRect().width;
-    gsBox.scrollLeft = 600 * (w / 1200) - gsBox.clientWidth / 2;
+  const card = document.getElementById("card");
+  const spoil = document.getElementById("spoil");
+  const spoilv = document.getElementById("spoilv");
+  let cur = null;
+
+  function select(i){
+    cur = i;
+    const e = evs[i];
+    document.querySelectorAll(".ev").forEach(el => el.classList.toggle("on", +el.dataset.i === i));
+    card.innerHTML = "<h3>" + e.title + "</h3>" +
+      '<div class="meta">' + WHOS[e.who][0] + " · 第 <b>" + e.ch + "</b> 章 · " + kindName(e.kind) + "</div>" +
+      "<p>" + e.text + "</p>";
+    const el = document.querySelector('.ev[data-i="' + i + '"]');
+    if(el){
+      const r = el.getBoundingClientRect();
+      const sc = document.querySelector(".tl-scroll").getBoundingClientRect();
+      if(r.left < sc.left + 40 || r.right > sc.right - 40){
+        document.querySelector(".tl-scroll").scrollLeft += r.left - sc.left - sc.width/2;
+      }
+    }
   }
-  setTimeout(centerGraph, 80);
+  function kindName(k){
+    return {meet:"相遇", close:"亲近", reveal:"揭示", break:"决裂", help:"相助", loss:"退场"}[k] || k;
+  }
 
+  function applySpoiler(){
+    const v = +spoil.value;
+    spoilv.textContent = v;
+    document.querySelectorAll(".ev").forEach(el => {
+      const e = evs[+el.dataset.i];
+      el.classList.toggle("hide", e.ch > v);
+    });
+    if(cur !== null && evs[cur].ch > v){ cur = null;
+      card.innerHTML = '<h3>点一个节点看详情</h3><div class="meta">当前只显示到第 ' + v + ' 章</div>' +
+        '<p class="hint">右侧还有事件被收起，拖动滑杆可以放出来。</p>';
+      document.querySelectorAll(".ev").forEach(el=>el.classList.remove("on"));
+    }
+  }
+  spoil.addEventListener("input", applySpoiler);
+
+  // 默认选中第一章的认亲
+  const first = evs.findIndex(e => e.ch === 1);
+  if(first >= 0) select(first);
+  applySpoiler();
   const qs = new URLSearchParams(location.search);
-  const start = Math.min(10, Math.max(1, parseInt(qs.get("ch") || "1", 10) || 1));
-  render(start, false);
-  if(qs.get("play") === "1") playBtn.click();
+  if(qs.get("ch")){ spoil.value = qs.get("ch"); applySpoiler(); }
 })();
 </script>
 </body>
