@@ -31,6 +31,8 @@ scripts/     fetch_qidian.py（抓取）、index_chapters.py（重建章节目�
 | --- | --- |
 | `EVENTS` | 43 个事件：`who`（qy/mu/nuan/qing/zheng）、`ch`、`kind`（meet/close/reveal/break/help/loss）、`title`、`text` |
 | `WHOS` | 五条泳道的显示名与颜色 |
+| `CHAR` | 六个人物的小传（含未进泳道的丁松言） |
+| `IDENT` | 身份区间：如 `qy:[[1,50,"丁家幼女（妹妹）"],[51,60,"季寒衣 · 绝圣道妖女"]]`，抽屉里按章取用 |
 
 时间轴布局在 `CHW`（每章像素）、`LEFT`（左边距）、`LANEH`（泳道高）三个常量里；加事件只需往 `EVENTS` 里塞一条，坐标自动算。
 
