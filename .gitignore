@@ -1,0 +1,19 @@
+# 本地素材：小说正文、静态图与截图，绝不入库
+原文/
+tmp/
+figures/
+drafts/
+
+# 抓取脚本只留本地：避免仓库被当作正文获取渠道，也避免违反目标站点协议
+scripts/
+
+# 兜底：任何抓取/导出的纯文本也不要误提交（如确需提交，用 git add -f）
+*.txt
+*.epub
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
