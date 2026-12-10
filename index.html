@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>美人线 · 事件图｜《剑烛大荒》</title>
+<title>美人线 · 关系起伏｜《剑烛大荒》</title>
 <style>
   :root{--paper:#f6f1e8;--card:#fffdfa;--ink:#2b2721;--muted:#857b70;--line:#e7ded0;
     --red:#b0372b;--blue:#3f6a9e;--gold:#a8833b;--green:#4a7a5c}
@@ -12,10 +12,7 @@
   body{background:radial-gradient(1100px 600px at 12% -12%,#fffdf8 0%,rgba(255,253,248,0) 62%),var(--paper);
     color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
     font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:1500px;margin:0 auto;padding:30px 26px 48px}
-  .back{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#857b70;text-decoration:none;
-    border:1px solid #e2d8c8;border-radius:999px;padding:5px 12px;margin-bottom:14px}
-  .back:hover{color:#2b2721;border-color:#c9b79a}
+  .wrap{max-width:1420px;margin:0 auto;padding:30px 26px 48px}
   .kicker{font-size:12.5px;letter-spacing:.2em;color:var(--muted);margin-bottom:8px}
   h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:33px;margin:0;font-weight:700;letter-spacing:.02em}
   h1 small{display:block;font-size:14.5px;font-weight:400;color:var(--muted);letter-spacing:.05em;margin-top:10px}
@@ -26,55 +23,34 @@
   .bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0 14px;
     background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
   .bar label{font-size:12.5px;color:var(--muted)}
-  .bar input[type=range]{flex:1;min-width:200px;accent-color:#a8456b}
+  .bar input[type=range]{flex:1;min-width:180px;accent-color:#a8456b}
   .bar b{font-variant-numeric:tabular-nums;color:var(--ink)}
   .chips{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}
   .chip{font-size:11.5px;padding:3px 9px;border-radius:999px;background:#f6f1e7;border:1px solid #e8dfcd;color:#6b6155}
 
-  .tl-wrap{display:flex;align-items:flex-start;background:var(--card);border:1px solid var(--line);
-    border-radius:18px;box-shadow:0 10px 30px rgba(90,72,42,.07);overflow:hidden}
-  .tl-names{flex:0 0 196px;padding-top:44px;border-right:1px solid var(--line);background:#fdfaf4}
-  .tl-names a{display:flex;align-items:center;gap:8px;height:92px;padding:0 14px 0 16px;
-    font-size:12.5px;font-weight:600;color:#2b2721;text-decoration:none;border-bottom:1px dashed #f0e8db;
-    line-height:1.4;transition:.18s}
-  .tl-names a:last-child{border-bottom:none}
-  .tl-names a i{width:8px;height:8px;border-radius:50%;flex:none}
-  .tl-names a:hover{background:#fff;color:#a8456b}
-  .tl-names .n2{margin-left:4px}
-  .tl-names .go{display:block;font-size:10.5px;font-weight:400;color:#b3a89a;margin-top:2px}
-  .tl-scroll{overflow-x:auto;flex:1;min-width:0;padding:6px 0 10px}
-  .tl{position:relative;height:642px;min-width:2508px}
-  .axis{position:absolute;left:0;top:0;width:100%;height:44px;border-bottom:1px solid var(--line)}
-  .tick{position:absolute;top:0;height:44px;border-left:1px solid #efe7d9}
-  .tick span{position:absolute;top:8px;left:4px;font-size:10.5px;color:#b3a89a;white-space:nowrap}
-  .lane{position:absolute;left:0;width:100%;height:118px;border-bottom:1px dashed #f0e8db}
-  .lane:last-child{border-bottom:none}
-  a.lane-name{text-decoration:none;color:inherit}
-  .lane-name .go{font-size:10.5px;color:#b3a89a;margin-left:2px;opacity:0;transition:.18s}
-  a.lane-name:hover .go{opacity:1}
-  a.lane-name:hover{border-color:#c9b79a;background:#fff}
-  .lane-name{display:none}
-  .lane-name i{width:8px;height:8px;border-radius:50%;display:inline-block}
-  .lane-line{position:absolute;left:0;right:0;top:50%;height:1px;background:#efe7d9}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    box-shadow:0 10px 30px rgba(90,72,42,.07);padding:14px 16px 8px}
+  .legend{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 6px}
+  .legend a{display:inline-flex;align-items:center;gap:7px;font-size:12.6px;text-decoration:none;color:#4a443c;
+    border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#fffdfa;transition:.18s}
+  .legend a i{width:9px;height:9px;border-radius:50%;flex:none}
+  .legend a:hover{border-color:#c9b79a;color:#2b2721}
+  .legend a.on{background:var(--ink);border-color:var(--ink);color:#fdf8ef}
+  .legend a .go{font-size:10.5px;color:#b3a89a}
+  .legend a.on .go{color:#e8dcc8}
 
-  .ev{position:absolute;transform:translateX(-50%);border:0;background:none;padding:0;cursor:pointer;
-    width:14px;height:14px;z-index:4}
-  .ev .dot{display:block;width:11px;height:11px;border-radius:50%;background:var(--c);border:2px solid var(--c);transition:.2s}
-  .ev[data-k=reveal] .dot{background:#fff;border-width:3px}
-  .ev[data-k=break] .dot{border-radius:2px;transform:rotate(45deg);background:var(--c)}
-  .ev[data-k=loss] .dot{background:#fff;border-color:#bdb2a3}
-  .ev[data-k=help] .dot{background:#fff;border-width:2.5px}
-  .ev .lb{position:absolute;left:50%;transform:translateX(-50%);font-size:11px;color:#6b6155;
-    white-space:nowrap;background:rgba(255,253,250,.95);padding:0 3px;border-radius:4px;transition:.2s}
-  .ev:hover .dot{transform:scale(1.25)}
-  .ev:hover .lb{color:#2b2721;font-weight:600}
-  .ev.on .dot{box-shadow:0 0 0 4px rgba(168,69,107,.18)}
-  .ev.on .lb{color:#2b2721;font-weight:600}
-  .ev.hide{opacity:.12;pointer-events:none;filter:grayscale(1)}
-  .ev.on .lb{background:#fff}
+  .chart-scroll{width:100%}
+  #chart{width:100%;height:auto;display:block;margin-top:4px;touch-action:manipulation}
+  .swipe{display:none;text-align:center;font-size:11.5px;color:#b3a89a;padding:4px 0 2px}
+  .axis line{stroke:#efe7d9}
+  .axis text{font-size:11px;fill:#b3a89a}
+  .gridline{stroke:#f2ebdd;stroke-width:1}
+  .ln{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;transition:opacity .2s}
+  .pt{cursor:pointer;transition:opacity .2s,r .15s}
+  .pt:hover{r:7}
+  .ser.dim,.pt.dim{opacity:.1}
+  .ser{fill:none;transition:opacity .2s}
 
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-top:16px;
-    min-height:96px;box-shadow:0 8px 24px rgba(90,72,42,.06)}
   .backdrop{position:fixed;inset:0;background:rgba(43,39,33,.28);opacity:0;pointer-events:none;transition:.25s;z-index:40}
   .backdrop.on{opacity:1;pointer-events:auto}
   .drawer{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:92vw;background:var(--card);
@@ -95,29 +71,15 @@
   .pc .pn i{width:8px;height:8px;border-radius:50%;display:inline-block}
   .pc .pi{font-size:11.8px;color:#8a7f72;margin-top:3px}
   .pc .pb{font-size:12.4px;color:#5b5347;margin-top:6px;line-height:1.6}
-  .pstate{font-size:12.5px;color:#a8456b;text-align:center;padding:2px 0 2px;
+  .pstate{font-size:12.5px;color:#a8456b;text-align:center;padding:2px 0;
     border-top:1px dashed #f0e8db;border-bottom:1px dashed #f0e8db;margin:2px 0}
-  .pstate b{font-weight:600}
   .dr-text{font-size:13.6px;color:#3f3931;line-height:1.75;margin:0 0 16px}
   .dr-nav{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px}
   .dr-nav button{text-align:left;border:1px solid var(--line);background:#fbf7ef;border-radius:12px;
     padding:9px 12px;font:inherit;font-size:12.6px;color:#5b5347;cursor:pointer;transition:.18s}
   .dr-nav button:hover{border-color:#d9cbb4;color:#2b2721}
   .dr-nav b{color:#a8456b;font-weight:600;margin-right:4px}
-  @media (max-width:760px){
-    .tl-names{flex:0 0 118px}
-    .tl-names a{font-size:11.5px;padding:0 8px 0 10px;height:92px;gap:6px;align-items:center}
-    .tl-names .n2{display:block;margin-left:0}
-    .tl-names .go{display:none}
-    .drawer{top:auto;left:0;right:0;width:auto;max-width:none;max-height:82vh;border-left:0;
-      border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(102%);padding:18px 16px 26px}
-    .drawer.on{transform:none}
-  }
-  .card h3{margin:0 0 4px;font-size:18px;font-family:"Songti SC","STSong",serif}
-  .card .meta{font-size:12.5px;color:var(--muted);margin-bottom:8px}
-  .card .meta b{color:#a8456b;font-variant-numeric:tabular-nums}
-  .card p{margin:0;font-size:13.6px;color:#4a443c}
-  .card .hint{color:#a3988a;font-size:13px}
+
   .who{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;
     box-shadow:0 8px 24px rgba(90,72,42,.06)}
   .who h2{font-family:"Songti SC","STSong",serif;font-size:19px;margin:0 0 2px}
@@ -127,11 +89,18 @@
   .who dt{font-weight:600;color:#2b2721;white-space:nowrap;min-width:52px}
   .who dd{margin:0;color:#5b5347}
   footer{margin-top:22px;font-size:12px;color:#a3988a;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}
+
   @media (max-width:760px){
     .wrap{padding:22px 14px 40px}
     h1{font-size:25px}
     .src{text-align:left;border-left:none;padding-left:0}
-    .tl{min-width:2508px}
+    .chips{margin-left:0}
+    .chart-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    #chart{min-width:820px}
+    .swipe{display:block}
+    .drawer{top:auto;left:0;right:0;width:auto;max-width:none;max-height:82vh;border-left:0;
+      border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(102%);padding:18px 16px 26px}
+    .drawer.on{transform:none}
   }
 </style>
 </head>
@@ -140,14 +109,14 @@
   <div class="head">
     <div>
       <div class="kicker">《剑烛大荒》· 爱潜水的乌贼</div>
-      <h1>美人线 · 事件图
-        <small>丁松言与五位女性 · 每一次关系变化，一个节点</small>
+      <h1>美人线 · 关系起伏
+        <small>丁松言与五位女性 · 第一至六十章 · 43 个转折</small>
       </h1>
     </div>
     <div class="src">
-      <b>读法</b>　横轴为章（1–60），纵轴为人物<br>
-      <b>拖滑杆</b>　只看你已经读到的章，防剧透<br>
-      <b>人物</b>　点左侧人物名，可看这条线的完整剧情
+      <b>读法</b>　横轴是章，纵轴是关系冷热（示意）<br>
+      <b>点圆点</b>　看那一章两个人各自的处境<br>
+      <b>点名字</b>　进入这条线的完整剧情
     </div>
   </div>
 
@@ -163,18 +132,15 @@
     </div>
   </div>
 
-  <div class="tl-wrap">
-    <div class="tl-names" id="names"></div>
-    <div class="tl-scroll"><div class="tl" id="tl"></div></div>
-  </div>
-
-
-  <div class="backdrop" id="backdrop"></div>
-  <aside class="drawer" id="drawer" aria-hidden="true"></aside>
+  <section class="panel">
+    <div class="legend" id="legend"></div>
+    <div class="chart-scroll"><svg id="chart" viewBox="0 0 1240 470"></svg></div>
+    <div class="swipe">← 左右滑动看完整 60 章 →</div>
+  </section>
 
   <section class="who">
     <h2>他们是谁</h2>
-    <p class="who-sub">这五位身边反复出现、但不在泳道里的人，按出场先后排。</p>
+    <p class="who-sub">这五位身边反复出现、但不在图上的人，按出场先后排。</p>
     <dl>
       <div><dt>严长青</dt><dd>甄府地牢里的“贵客”，擅术数，传丁松言秘法，末章被反杀。</dd></div>
       <div><dt>甄千帆</dt><dd>甄家老太爷，法境宗师，囚严长青，第 59 章自尽。</dd></div>
@@ -188,19 +154,36 @@
   </section>
 
   <footer>
-    本页为静态单文件，不含小说正文；事件依据第一至六十章正文归纳，身份反转按揭晓章节呈现。<br>
-    丁轻烟＝季寒衣（第 51 章）· 刘玉藻＝齐潇湘（第 50 章）· 白裙少女＝小青＝苏青璃（第 46 章）。
+    本页为静态单文件（数据来自 <code>data.js</code>），不含小说正文；事件依据正文归纳，身份按揭晓章节切换。<br>
+    纵轴的“冷热”只是把「相遇/亲近/揭示/决裂/退场」折算成高低，用来示意关系走向，不是原文数据。
   </footer>
 </div>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
 
 <script src="data.js"></script>
 <script>
 (function(){
   "use strict";
   const {EVENTS, WHOS, CHAR, IDENT} = window.STORY_DATA;
-  const order = ["qy","mu","nuan","qing","zheng"];
-  const CHW = 38, LEFT = 44, TLW = LEFT + 59*CHW + 60;
-  const LANEH = 92, TOP = 44;
+  const ORDER = ["qy","mu","nuan","qing","zheng"];
+  const KIND_NAME = {meet:"相遇", close:"亲近", reveal:"揭示", break:"决裂", help:"相助", loss:"退场"};
+  const SCORE = {meet:3, close:4, help:4, reveal:2.4, break:1.4, loss:1};
+  const OFF = {qy:0.16, mu:0.08, nuan:0, qing:-0.08, zheng:-0.16};
+
+  const W = 1240, H = 470, L = 62, R = 30, T = 34, B = 44;
+  const chart = document.getElementById("chart");
+  const legend = document.getElementById("legend");
+  const spoil = document.getElementById("spoil");
+  const spoilv = document.getElementById("spoilv");
+  const drawer = document.getElementById("drawer");
+  const backdrop = document.getElementById("backdrop");
+  let focused = null, cur = null;
+
+  const x = ch => L + (ch - 1) / 59 * (W - L - R);
+  const Y0 = 0.5, Y1 = 4.6;
+  const y = v => H - B - ((v - Y0) / (Y1 - Y0)) * (H - T - B);
 
   function identOf(id, ch){
     const list = IDENT[id] || [];
@@ -208,158 +191,131 @@
     return hit ? hit[2] : (list[0] ? list[0][2] : "");
   }
 
-  const tl = document.getElementById("tl");
-  const names = document.getElementById("names");
-  tl.style.height = (TOP + LANEH*order.length + 8) + "px";
-
-  // 坐标轴
-  const axis = document.createElement("div");
-  axis.className = "axis";
-  for(let ch = 1; ch <= 60; ch += 5){
-    const t = document.createElement("div");
-    t.className = "tick";
-    t.style.left = (LEFT + (ch-1)*CHW) + "px";
-    t.innerHTML = "<span>第" + ch + "章</span>";
-    axis.appendChild(t);
-  }
-  tl.appendChild(axis);
-
-  // 泳道与事件
-  order.forEach((who) => {
+  /* ---- 图例：点击进剧情页，悬停高亮 ---- */
+  ORDER.forEach(k => {
     const a = document.createElement("a");
-    a.href = "story.html?who=" + who;
-    a.title = "看这条线的完整剧情";
-    const parts = WHOS[who][0].split("→").map(x => x.trim());
-    a.innerHTML = '<i style="background:' + WHOS[who][1] + '"></i><span class="nm">' +
-      parts[0] + (parts[1] ? '<span class="n2">→ ' + parts[1] + '</span>' : '') +
-      '<span class="go">完整剧情 →</span></span>';
-    names.appendChild(a);
+    a.href = "story.html?who=" + k;
+    a.innerHTML = '<i style="background:' + WHOS[k][1] + '"></i>' + WHOS[k][0] + '<span class="go">→</span>';
+    a.addEventListener("pointerenter", () => highlight(k));
+    a.addEventListener("pointerleave", () => highlight(null));
+    legend.appendChild(a);
   });
 
-  order.forEach((who, li) => {
-    const lane = document.createElement("div");
-    lane.className = "lane";
-    lane.style.top = (TOP + li*LANEH) + "px";
-    lane.style.setProperty("--c", WHOS[who][1]);
-    const line = document.createElement("div");
-    line.className = "lane-line";
-    lane.appendChild(line);
-    /* 名字放在左侧固定列 */
-    tl.appendChild(lane);
-  });
+  function highlight(k){
+    focused = k;
+    document.querySelectorAll("#chart .ser").forEach(el =>
+      el.classList.toggle("dim", !!k && el.dataset.who !== k));
+    document.querySelectorAll("#chart .pt").forEach(el =>
+      el.classList.toggle("dim", !!k && el.dataset.who !== k));
+    document.querySelectorAll("#legend a").forEach((a, i) =>
+      a.classList.toggle("on", !!k && ORDER[i] === k));
+  }
 
-  const evs = EVENTS.map((e, i) => ({...e, idx:i}));
-  const rows = {};           // who -> [[x1,x2], ...] 两个标签行的占用区间
-
-  evs.forEach(e => {
-    const li = order.indexOf(e.who);
-    const laneY = TOP + li*LANEH + LANEH/2;
-    const x = LEFT + (e.ch-1)*CHW;
-    const b = document.createElement("button");
-    b.className = "ev";
-    b.type = "button";
-    b.dataset.k = e.kind;
-    b.dataset.i = e.idx;
-    b.style.left = x + "px";
-    b.style.top = (laneY - 7) + "px";
-    b.style.setProperty("--c", WHOS[e.who][1]);
-    b.title = WHO_TITLE(e);
-
-    const lblW = e.title.length * 11 + 8;
-    if(!rows[e.who]) rows[e.who] = [[], []];
-    const slot = rows[e.who].findIndex(used =>
-      !used.some(iv => !(x + lblW/2 < iv[0] || x - lblW/2 > iv[1])));
-    let label = "";
-    if(slot >= 0){
-      rows[e.who][slot].push([x - lblW/2, x + lblW/2]);
-      label = '<span class="lb" style="' + (slot === 0 ? "top:-19px" : "top:13px") + '">' + e.title + '</span>';
+  /* ---- 画图 ---- */
+  function draw(maxCh){
+    const parts = [];
+    // 网格与坐标
+    parts.push('<g class="axis">');
+    for(let v = 1; v <= 4; v++){
+      parts.push('<line class="gridline" x1="' + L + '" y1="' + y(v).toFixed(1) + '" x2="' + (W-R) + '" y2="' + y(v).toFixed(1) + '"/>');
     }
-    b.innerHTML = '<span class="dot"></span>' + label;
-    b.addEventListener("click", () => select(e.idx));
-    tl.appendChild(b);
-  });
+    parts.push('<line x1="' + L + '" y1="' + y(Y0) + '" x2="' + (W-R) + '" y2="' + y(Y0) + '"/>');
+    const yl = [[4.6,"亲近"],[3,"相逢"],[1.2,"决裂"]];
+    yl.forEach(([v, t]) => {
+      parts.push('<text x="' + (L-12) + '" y="' + (y(v)+4).toFixed(1) + '" text-anchor="end">' + t + '</text>');
+    });
+    for(let ch = 1; ch <= 60; ch += 5){
+      parts.push('<text x="' + x(ch).toFixed(1) + '" y="' + (H-14) + '" text-anchor="middle">' + ch + '</text>');
+    }
+    parts.push('<text x="' + (W-R) + '" y="' + (H-2) + '" text-anchor="end">章</text>');
+    parts.push('</g>');
 
-  function WHO_TITLE(e){ return WHOS[e.who][0] + " · 第" + e.ch + "章 · " + e.title + "：" + e.text; }
+    // 五条线
+    ORDER.forEach(k => {
+      const color = WHOS[k][1];
+      const evs = EVENTS.filter(e => e.who === k && e.ch <= maxCh).sort((a,b) => a.ch - b.ch);
+      if(!evs.length) return;
+      const pts = evs.map(e => [x(e.ch), y(SCORE[e.kind] + OFF[k])]);
+      const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+      parts.push('<path class="ser" data-who="' + k + '" d="' + d + '" stroke="' + color + '"/>');
+      evs.forEach(e => {
+        const cx = +x(e.ch).toFixed(1), cy = +y(SCORE[e.kind] + OFF[k]).toFixed(1);
+        const tip = '<title>' + WHOS[k][0] + " · 第" + e.ch + "章 · " + e.title + "：" + e.text + "</title>";
+        const base = 'class="pt" data-who="' + k + '" data-i="' + EVENTS.indexOf(e) + '"';
+        if(e.kind === "break"){
+          parts.push('<path ' + base + ' d="M' + cx + ' ' + (cy-6) + 'L' + (cx+6) + ' ' + cy +
+            'L' + cx + ' ' + (cy+6) + 'L' + (cx-6) + ' ' + cy + 'Z" fill="' + color + '">' + tip + '</path>');
+        } else {
+          const hollow = (e.kind === "reveal" || e.kind === "loss" || e.kind === "help");
+          parts.push('<circle ' + base + ' cx="' + cx + '" cy="' + cy + '" r="5" fill="' +
+            (hollow ? "#fff" : color) + '" stroke="' + (e.kind === "loss" ? "#bdb2a3" : color) +
+            '" stroke-width="2">' + tip + '</circle>');
+        }
+      });
+    });
+    chart.innerHTML = parts.join("");
+    chart.querySelectorAll(".pt").forEach(c => {
+      c.addEventListener("click", () => select(+c.dataset.i));
+    });
+    if(focused) highlight(focused);
+  }
 
-  const spoil = document.getElementById("spoil");
-  const spoilv = document.getElementById("spoilv");
-  let cur = null;
-
-  const drawer = document.getElementById("drawer");
-  const backdrop = document.getElementById("backdrop");
-
+  /* ---- 抽屉 ---- */
   function openDrawer(){ drawer.classList.add("on"); backdrop.classList.add("on"); drawer.setAttribute("aria-hidden","false"); }
   function closeDrawer(){ drawer.classList.remove("on"); backdrop.classList.remove("on"); drawer.setAttribute("aria-hidden","true"); }
 
-  function select(i, open){
-    if(open === undefined) open = true;
+  function select(i){
     cur = i;
-    const e = evs[i];
-    const who = e.who;
-    const same = evs.filter(x => x.who === who).sort((a,b) => a.ch - b.ch);
-    const k = same.findIndex(x => x.idx === i);
+    const e = EVENTS[i], who = e.who;
+    const same = EVENTS.filter(x => x.who === who).sort((a,b) => a.ch - b.ch);
+    const k = same.findIndex(x => x === e);
     const prev = k > 0 ? same[k-1] : null;
     const next = k >= 0 && k < same.length-1 ? same[k+1] : null;
-
-    document.querySelectorAll(".ev").forEach(el => el.classList.toggle("on", +el.dataset.i === i));
-
     const c1 = CHAR.hero, c2 = CHAR[who];
+
     drawer.innerHTML =
       '<div class="dr-head"><h3>' + e.title + '</h3>' +
         '<span class="dr-ch">第 ' + e.ch + ' 章</span>' +
         '<button class="dr-close" type="button" aria-label="关闭">×</button></div>' +
-      '<div class="dr-kind">' + kindName(e.kind) + ' · ' + WHOS[who][0] + '</div>' +
+      '<div class="dr-kind">' + KIND_NAME[e.kind] + ' · ' + WHOS[who][0] + '</div>' +
       '<div class="pair">' +
         '<div class="pc"><div class="pn"><i style="background:' + c1.color + '"></i>' + c1.name + '</div>' +
-          '<div class="pi">此刻：' + identOf("hero", e.ch) + '</div>' +
-          '<div class="pb">' + c1.bio + '</div></div>' +
-        '<div class="pstate">关系 · <b>' + kindName(e.kind) + '：' + e.title + '</b></div>' +
+          '<div class="pi">此刻：' + identOf("hero", e.ch) + '</div><div class="pb">' + c1.bio + '</div></div>' +
+        '<div class="pstate">关系 · <b>' + KIND_NAME[e.kind] + '：' + e.title + '</b></div>' +
         '<div class="pc"><div class="pn"><i style="background:' + c2.color + '"></i>' + c2.name + '</div>' +
-          '<div class="pi">此刻：' + identOf(who, e.ch) + '</div>' +
-          '<div class="pb">' + c2.bio + '</div></div>' +
+          '<div class="pi">此刻：' + identOf(who, e.ch) + '</div><div class="pb">' + c2.bio + '</div></div>' +
       '</div>' +
       '<p class="dr-text">' + e.text + '</p>' +
       '<div class="dr-nav">' +
-        (prev ? '<button type="button" data-go="' + prev.idx + '"><b>上回</b>第' + prev.ch + '章 · ' + prev.title + '</button>' : '') +
-        (next ? '<button type="button" data-go="' + next.idx + '"><b>下回</b>第' + next.ch + '章 · ' + next.title + '</button>' : '') +
+        (prev ? '<button type="button" data-go="' + EVENTS.indexOf(prev) + '"><b>上回</b>第' + prev.ch + '章 · ' + prev.title + '</button>' : '') +
+        (next ? '<button type="button" data-go="' + EVENTS.indexOf(next) + '"><b>下回</b>第' + next.ch + '章 · ' + next.title + '</button>' : '') +
+        '<a class="dr-more" href="story.html?who=' + who + '" style="display:block;text-align:center;font-size:12.5px;' +
+          'color:#a8456b;text-decoration:none;border:1px dashed #e6cbd5;border-radius:12px;padding:9px 12px">看完整条线 →</a>' +
         '<button type="button" data-close="1">关闭</button>' +
       '</div>';
 
     drawer.querySelector(".dr-close").addEventListener("click", closeDrawer);
-    drawer.querySelectorAll("[data-go]").forEach(b =>
-      b.addEventListener("click", () => select(+b.dataset.go)));
+    drawer.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => select(+b.dataset.go)));
     const cb = drawer.querySelector("[data-close]");
     if(cb) cb.addEventListener("click", closeDrawer);
-    if(open) openDrawer();
+    openDrawer();
   }
 
-  function kindName(k){
-    return {meet:"相遇", close:"亲近", reveal:"揭示", break:"决裂", help:"相助", loss:"退场"}[k] || k;
-  }
-
-  function applySpoiler(){
-    const v = +spoil.value;
-    spoilv.textContent = v;
-    document.querySelectorAll(".ev").forEach(el => {
-      const e = evs[+el.dataset.i];
-      el.classList.toggle("hide", e.ch > v);
-    });
-    if(cur !== null && evs[cur].ch > v){
-      cur = null;
-      closeDrawer();
-      document.querySelectorAll(".ev").forEach(el=>el.classList.remove("on"));
-    }
-  }
-  spoil.addEventListener("input", applySpoiler);
   backdrop.addEventListener("click", closeDrawer);
   document.addEventListener("keydown", ev => { if(ev.key === "Escape") closeDrawer(); });
 
-  // 默认选中第一章的认亲
-  const first = evs.findIndex(e => e.ch === 1);
-  if(first >= 0) select(first, false);
-  applySpoiler();
+  /* ---- 防剧透 ---- */
+  function applySpoiler(){
+    const v = +spoil.value;
+    spoilv.textContent = v;
+    draw(v);
+    if(cur !== null && EVENTS[cur].ch > v){ cur = null; closeDrawer(); }
+  }
+  spoil.addEventListener("input", applySpoiler);
+
   const qs = new URLSearchParams(location.search);
-  if(qs.get("ch")){ spoil.value = qs.get("ch"); applySpoiler(); }
+  if(qs.get("ch")){ spoil.value = Math.min(60, Math.max(1, +qs.get("ch"))); }
+  applySpoiler();
 })();
 </script>
 </body>
