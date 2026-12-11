@@ -3,10 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>美人线 · 关系起伏｜《剑烛大荒》</title>
+<title>美人线 · 关系温度｜《剑烛大荒》</title>
 <style>
-  :root{--paper:#f6f1e8;--card:#fffdfa;--ink:#2b2721;--muted:#857b70;--line:#e7ded0;
-    --red:#b0372b;--blue:#3f6a9e;--gold:#a8833b;--green:#4a7a5c}
+  :root{--paper:#f6f1e8;--card:#fffdfa;--ink:#2b2721;--muted:#857b70;--line:#e7ded0}
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{background:radial-gradient(1100px 600px at 12% -12%,#fffdf8 0%,rgba(255,253,248,0) 62%),var(--paper);
@@ -28,9 +27,9 @@
   .chips{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}
   .chip{font-size:11.5px;padding:3px 9px;border-radius:999px;background:#f6f1e7;border:1px solid #e8dfcd;color:#6b6155}
 
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;
-    box-shadow:0 10px 30px rgba(90,72,42,.07);padding:14px 16px 8px}
-  .legend{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 6px}
+  .panel{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;
+    box-shadow:0 10px 30px rgba(90,72,42,.07);padding:14px 16px 10px}
+  .legend{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 4px}
   .legend a{display:inline-flex;align-items:center;gap:7px;font-size:12.6px;text-decoration:none;color:#4a443c;
     border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#fffdfa;transition:.18s}
   .legend a i{width:9px;height:9px;border-radius:50%;flex:none}
@@ -40,46 +39,25 @@
   .legend a.on .go{color:#e8dcc8}
 
   .chart-scroll{width:100%}
-  #chart{width:100%;max-width:880px;height:auto;display:block;margin:4px auto 0;touch-action:manipulation}
+  #chart{width:100%;height:auto;display:block;margin-top:2px;touch-action:manipulation}
   .swipe{display:none;text-align:center;font-size:11.5px;color:#b3a89a;padding:4px 0 2px}
-  .axis line{stroke:#efe7d9}
-  .axis text{font-size:11px;fill:#b3a89a}
-  .gridline{stroke:#f6efe2;stroke-width:1}
-  .area{opacity:.32}
-  .ln{fill:none;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round;opacity:.92;transition:opacity .2s}
-  .pt{cursor:pointer;transition:opacity .2s,r .15s}
-  .pt:hover{r:6}
-  .ser.dim,.pt.dim{opacity:.1}
-  .ser{fill:none;transition:opacity .2s}
+  .grid{stroke:#f4ecdd;stroke-width:1}
+  .ylab{font-size:10.5px;fill:#b3a89a}
+  .xlab{font-size:10.5px;fill:#b3a89a}
+  .band{transition:opacity .18s}
+  .band.dim{opacity:.18}
+  .guide{stroke:#c8b9a4;stroke-width:1;stroke-dasharray:3 4;opacity:0;transition:opacity .12s}
+  .guide.on{opacity:1}
 
-  .backdrop{position:fixed;inset:0;background:rgba(43,39,33,.28);opacity:0;pointer-events:none;transition:.25s;z-index:40}
-  .backdrop.on{opacity:1;pointer-events:auto}
-  .drawer{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:92vw;background:var(--card);
-    border-left:1px solid var(--line);box-shadow:-18px 0 40px rgba(60,45,20,.12);z-index:41;
-    transform:translateX(102%);transition:transform .28s cubic-bezier(.3,.8,.4,1);
-    overflow-y:auto;padding:22px 22px 28px}
-  .drawer.on{transform:none}
-  .dr-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:4px}
-  .dr-head h3{margin:0;font-size:21px;font-family:"Songti SC","STSong",serif;flex:1}
-  .dr-ch{font-size:12px;color:#a8456b;font-variant-numeric:tabular-nums;border:1px solid #ecd3dc;
-    background:#fdf3f6;border-radius:999px;padding:2px 9px;white-space:nowrap}
-  .dr-close{border:0;background:none;font-size:20px;line-height:1;color:#a3988a;cursor:pointer;padding:2px 4px}
-  .dr-close:hover{color:#2b2721}
-  .dr-kind{font-size:12.5px;color:var(--muted);margin-bottom:14px}
-  .pair{display:grid;grid-template-columns:1fr;gap:8px;margin:14px 0 16px}
-  .pc{border:1px solid var(--line);border-radius:14px;padding:11px 13px;background:#fff}
-  .pc .pn{font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:7px}
-  .pc .pn i{width:8px;height:8px;border-radius:50%;display:inline-block}
-  .pc .pi{font-size:11.8px;color:#8a7f72;margin-top:3px}
-  .pc .pb{font-size:12.4px;color:#5b5347;margin-top:6px;line-height:1.6}
-  .pstate{font-size:12.5px;color:#a8456b;text-align:center;padding:2px 0;
-    border-top:1px dashed #f0e8db;border-bottom:1px dashed #f0e8db;margin:2px 0}
-  .dr-text{font-size:13.6px;color:#3f3931;line-height:1.75;margin:0 0 16px}
-  .dr-nav{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px}
-  .dr-nav button{text-align:left;border:1px solid var(--line);background:#fbf7ef;border-radius:12px;
-    padding:9px 12px;font:inherit;font-size:12.6px;color:#5b5347;cursor:pointer;transition:.18s}
-  .dr-nav button:hover{border-color:#d9cbb4;color:#2b2721}
-  .dr-nav b{color:#a8456b;font-weight:600;margin-right:4px}
+  .tip{position:absolute;pointer-events:none;background:#fffdfa;border:1px solid var(--line);
+    border-radius:12px;box-shadow:0 10px 26px rgba(70,55,30,.14);padding:10px 12px;font-size:12.4px;
+    min-width:190px;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;z-index:20}
+  .tip.on{opacity:1;transform:none}
+  .tip h4{margin:0 0 6px;font-size:12.5px;color:#a8456b;font-weight:600}
+  .tip div{display:flex;gap:7px;align-items:baseline;margin:2px 0;color:#4a443c}
+  .tip i{width:7px;height:7px;border-radius:50%;flex:none;margin-top:5px}
+  .tip b{font-weight:600;color:#2b2721}
+  .tip span{color:#8a7f72;font-size:11.5px}
 
   .who{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;
     box-shadow:0 8px 24px rgba(90,72,42,.06)}
@@ -99,9 +77,6 @@
     .chart-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
     #chart{min-width:820px}
     .swipe{display:block}
-    .drawer{top:auto;left:0;right:0;width:auto;max-width:none;max-height:82vh;border-left:0;
-      border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(102%);padding:18px 16px 26px}
-    .drawer.on{transform:none}
   }
 </style>
 </head>
@@ -110,14 +85,14 @@
   <div class="head">
     <div>
       <div class="kicker">《剑烛大荒》· 爱潜水的乌贼</div>
-      <h1>美人线 · 关系起伏
+      <h1>美人线 · 关系温度
         <small>丁松言与五位女性 · 第一至六十章 · 43 个转折</small>
       </h1>
     </div>
     <div class="src">
-      <b>读法</b>　大圆＝第一卷，中圆＝人物，小圆＝事件<br>
-      <b>点小圆</b>　看那一章两个人各自的处境<br>
-      <b>点名字</b>　进入这条线的完整剧情
+      <b>读法</b>　横轴是章；每层颜色＝一个人的“温度”<br>
+      <b>高度</b>　叠起来是这一章的情感总量<br>
+      <b>鼠标移入</b>　看这一章五个人的状态
     </div>
   </div>
 
@@ -126,17 +101,15 @@
     <input id="spoil" type="range" min="1" max="60" value="60">
     <b><span id="spoilv">60</span> 章</b>
     <div class="chips">
-      <span class="chip">● 相遇·亲近</span>
-      <span class="chip">○ 揭示</span>
-      <span class="chip">◆ 决裂</span>
-      <span class="chip">◌ 退场</span>
+      <span class="chip">每层厚度＝该人在这一章的冷热</span>
     </div>
   </div>
 
   <section class="panel">
     <div class="legend" id="legend"></div>
-    <div class="chart-scroll"><svg id="chart" viewBox="0 0 1000 1000"></svg></div>
+    <div class="chart-scroll"><svg id="chart" viewBox="0 0 1240 520"></svg></div>
     <div class="swipe">← 左右滑动看完整 60 章 →</div>
+    <div class="tip" id="tip"></div>
   </section>
 
   <section class="who">
@@ -155,235 +128,200 @@
   </section>
 
   <footer>
-    本页为静态单文件（数据来自 <code>data.js</code>），不含小说正文；事件依据正文归纳，身份按揭晓章节切换。<br>
-    圆的面积对应事件的分量（揭示/决裂更大），章号写在大圆里；不含原文正文。
+    本页为静态单文件（数据来自 <code>data.js</code>），不含小说正文；事件依据正文归纳。<br>
+    每层高度是把「相遇/亲近/揭示/决裂/退场」折算成 0–5 的温度后逐章保持的结果，属于示意，不是原文数据。
   </footer>
 </div>
-
-<div class="backdrop" id="backdrop"></div>
-<aside class="drawer" id="drawer" aria-hidden="true"></aside>
 
 <script src="data.js"></script>
 <script>
 (function(){
   "use strict";
-  const {EVENTS, WHOS, CHAR, IDENT} = window.STORY_DATA;
+  const {EVENTS, WHOS} = window.STORY_DATA;
   const ORDER = ["qy","mu","nuan","qing","zheng"];
-  const KIND_NAME = {meet:"相遇", close:"亲近", reveal:"揭示", break:"决裂", help:"相助", loss:"退场"};
-  const SCORE = {meet:3, close:4, help:4, reveal:2.4, break:1.4, loss:1};
-  const OFF = {qy:0.16, mu:0.08, nuan:0, qing:-0.08, zheng:-0.16};
+  const VIVID = {qy:"#e0567d", mu:"#cf8a45", nuan:"#c0326a", qing:"#7c6bd0", zheng:"#2f8fa3"};
+  const SCORE = {meet:3, close:4.2, help:4, reveal:2.4, break:1.5, loss:1};
 
-  const W = 1240, H = 470, L = 62, R = 30, T = 34, B = 44;
+  const W = 1240, H = 520, L = 46, R = 24, T = 26, B = 40;
   const chart = document.getElementById("chart");
   const legend = document.getElementById("legend");
+  const tip = document.getElementById("tip");
   const spoil = document.getElementById("spoil");
   const spoilv = document.getElementById("spoilv");
-  const drawer = document.getElementById("drawer");
-  const backdrop = document.getElementById("backdrop");
-  let focused = null, cur = null;
+  let focused = null, maxCh = 60;
 
   const x = ch => L + (ch - 1) / 59 * (W - L - R);
-  const Y0 = 0.5, Y1 = 4.6;
-  const y = v => H - B - ((v - Y0) / (Y1 - Y0)) * (H - T - B);
+  const y = v => H - B - (v / 19) * (H - T - B);
 
-  function identOf(id, ch){
-    const list = IDENT[id] || [];
-    const hit = list.find(r => ch >= r[0] && ch <= r[1]);
-    return hit ? hit[2] : (list[0] ? list[0][2] : "");
+  /* ---- 每章的温度：沿用上一条事件的分值 ---- */
+  function series(){
+    const out = {};
+    ORDER.forEach(k => {
+      const evs = EVENTS.filter(e => e.who === k).sort((a,b) => a.ch - b.ch);
+      const raw = new Array(60).fill(0);
+      let v = 0;
+      for(let i = 0; i < 60; i++){
+        const ch = i + 1;
+        evs.forEach(e => { if(e.ch === ch) v = SCORE[e.kind]; });
+        raw[i] = v;
+      }
+      // [1,2,1] 平滑一次：台阶变成缓坡，跨章过渡更自然
+      const arr = raw.map((_, i) => {
+        const a = raw[i-1] ?? raw[i], b = raw[i], c = raw[i+1] ?? raw[i];
+        return (a + 2*b + c) / 4;
+      });
+      out[k] = {vals: arr, evs};
+    });
+    return out;
+  }
+  const DATA = series();
+
+  /* 单调三次样条，只用于把阶跃画成柔和曲线 */
+  function smoothPts(pts){
+    const n = pts.length;
+    if(n < 2) return pts;
+    const dx = [], sl = [];
+    for(let i = 0; i < n-1; i++){
+      dx[i] = pts[i+1][0] - pts[i][0];
+      sl[i] = dx[i] ? (pts[i+1][1] - pts[i][1]) / dx[i] : 0;
+    }
+    const m = new Array(n);
+    m[0] = sl[0]; m[n-1] = sl[n-2];
+    for(let i = 1; i < n-1; i++) m[i] = (sl[i-1]*sl[i] <= 0) ? 0 : (sl[i-1]+sl[i])/2;
+    for(let i = 0; i < n-1; i++){
+      if(sl[i] === 0){ m[i] = 0; m[i+1] = 0; continue; }
+      const a = m[i]/sl[i], b = m[i+1]/sl[i], s = a*a+b*b;
+      if(s > 9){ const t = 3/Math.sqrt(s); m[i] = t*a*sl[i]; m[i+1] = t*b*sl[i]; }
+    }
+    let d = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
+    for(let i = 0; i < n-1; i++){
+      const c1x = pts[i][0] + dx[i]/3, c1y = pts[i][1] + m[i]*dx[i]/3;
+      const c2x = pts[i+1][0] - dx[i]/3, c2y = pts[i+1][1] - m[i+1]*dx[i]/3;
+      d += "C" + c1x.toFixed(1) + " " + c1y.toFixed(1) + " " +
+           c2x.toFixed(1) + " " + c2y.toFixed(1) + " " +
+           pts[i+1][0].toFixed(1) + " " + pts[i+1][1].toFixed(1);
+    }
+    return d;
   }
 
-  /* ---- 图例：点击进剧情页，悬停高亮 ---- */
+  function build(){
+    // 逐章累积（平滑后的值再累加，保证每层不为负）
+    const cum = ORDER.map(() => new Array(60).fill(0));
+    let running = new Array(60).fill(0);
+    ORDER.forEach((k, idx) => {
+      for(let i = 0; i < 60; i++){ running[i] += DATA[k].vals[i]; cum[idx][i] = running[i]; }
+    });
+    return cum;
+  }
+  const CUM = build();
+
+  function draw(){
+    const parts = [];
+    parts.push('<defs>' + ORDER.map(k => {
+      const c = VIVID[k];
+      return '<linearGradient id="b-' + k + '" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="' + c + '"/>' +
+        '<stop offset="100%" stop-color="' + c + '" stop-opacity=".72"/></linearGradient>';
+    }).join("") + '</defs>');
+
+    // 网格
+    for(let v = 0; v <= 15; v += 5){
+      parts.push('<line class="grid" x1="' + L + '" y1="' + y(v).toFixed(1) + '" x2="' + (W-R) + '" y2="' + y(v).toFixed(1) + '"/>');
+      parts.push('<text class="ylab" x="' + (L-8) + '" y="' + (y(v)+4).toFixed(1) + '" text-anchor="end">' + v + '</text>');
+    }
+    for(let ch = 1; ch <= 60; ch += 10){
+      parts.push('<text class="xlab" x="' + x(ch).toFixed(1) + '" y="' + (H-16) + '" text-anchor="middle">' + ch + '</text>');
+    }
+    parts.push('<text class="xlab" x="' + (W-R) + '" y="' + (H-2) + '" text-anchor="end">章</text>');
+
+    // 从最上层往下画：每层 = 上边界到自身边界
+    const upto = Math.max(1, maxCh);
+    for(let idx = ORDER.length - 1; idx >= 0; idx--){
+      const k = ORDER[idx];
+      const topPts = [], botPts = [];
+      for(let ch = 1; ch <= upto; ch++){
+        topPts.push([x(ch), y(CUM[idx][ch-1])]);
+        botPts.push([x(ch), y(idx ? CUM[idx-1][ch-1] : 0)]);
+      }
+      if(topPts.length < 2) continue;
+      const dTop = smoothPts(topPts);
+      const dBot = smoothPts(botPts.slice().reverse());
+      // 用直线连接底部（反向）形成闭合面
+      const d = dTop + "L" + botPts[botPts.length-1][0].toFixed(1) + " " +
+        y(idx ? CUM[idx-1][upto-1] : 0).toFixed(1) + " " + dBot.replace(/^M[^C]*/, "") +
+        "Z";
+      parts.push('<path class="band" data-who="' + k + '" d="' + d +
+        '" fill="url(#b-' + k + ')" fill-opacity="1" stroke="none"/>');
+    }
+
+    // 悬停竖线
+    parts.push('<line class="guide" id="guide" y1="' + T + '" y2="' + (H-B) + '"/>');
+    chart.innerHTML = parts.join("");
+  }
+
+  /* ---- 图例 ---- */
   ORDER.forEach(k => {
     const a = document.createElement("a");
     a.href = "story.html?who=" + k;
-    a.innerHTML = '<i style="background:' + WHOS[k][1] + '"></i>' + WHOS[k][0] + '<span class="go">→</span>';
+    a.innerHTML = '<i style="background:' + VIVID[k] + '"></i>' + WHOS[k][0] + '<span class="go">→</span>';
     a.addEventListener("pointerenter", () => highlight(k));
     a.addEventListener("pointerleave", () => highlight(null));
     legend.appendChild(a);
   });
-
   function highlight(k){
-    focused = k;
-    document.querySelectorAll("#chart .ser").forEach(el =>
-      el.classList.toggle("dim", !!k && el.dataset.who !== k));
-    document.querySelectorAll("#chart .pt").forEach(el =>
-      el.classList.toggle("dim", !!k && el.dataset.who !== k));
+    document.querySelectorAll("#chart .band").forEach(b =>
+      b.classList.toggle("dim", !!k && b.dataset.who !== k));
     document.querySelectorAll("#legend a").forEach((a, i) =>
       a.classList.toggle("on", !!k && ORDER[i] === k));
   }
 
-  /* ---- 画图 ---- */
-  /* ---------- 圆形打包 ---------- */
-  const LEAF_R = {reveal:17, break:16, close:13, meet:13, help:12, loss:11};
-  const PAD = 7;           // 父圆留白
-  const ROOT_PAD = 14;     // 大圆留白
+  /* ---- 悬停提示 ---- */
+  const panel = document.querySelector(".panel");
+  chart.addEventListener("mousemove", ev => {
+    const r = chart.getBoundingClientRect();
+    const px = (ev.clientX - r.left) / r.width * W;
+    let ch = Math.round((px - L) / (W - L - R) * 59 + 1);
+    ch = Math.min(60, Math.max(1, ch));
+    if(ch > maxCh) ch = maxCh;
 
-  /* 贪心螺旋打包：按半径从大到小，沿阿基米德螺线找空位 */
-  function pack(items){
-    items.sort((a,b) => b.r - a.r);
-    const placed = [];
-    items.forEach(it => {
-      if(!placed.length){ it.x = 0; it.y = 0; placed.push(it); return; }
-      let x = 0, y = 0, ok = false;
-      for(let s = 1; s < 6000 && !ok; s++){
-        const rad = 0.42 * s;
-        const ang = s * 1.13;
-        x = rad * Math.cos(ang);
-        y = rad * Math.sin(ang);
-        ok = placed.every(p => Math.hypot(p.x - x, p.y - y) >= p.r + it.r + 3);
-      }
-      it.x = x; it.y = y;
-      placed.push(it);
-    });
-    return placed;
-  }
+    const g = document.getElementById("guide");
+    if(g){ g.setAttribute("x1", x(ch)); g.setAttribute("x2", x(ch)); g.classList.add("on"); }
 
-  /* 向心压实：往原点方向拉，遇到重叠就停 */
-  function compact(items, target){
-    for(let it = 0; it < 260; it++){
-      items.forEach(a => {
-        const d = Math.hypot(a.x, a.y);
-        if(d < 1) return;
-        const step = Math.min(2.2, d * 0.09);
-        const nx = a.x - (a.x / d) * step, ny = a.y - (a.y / d) * step;
-        const clash = items.some(b => b !== a && Math.hypot(b.x - nx, b.y - ny) < b.r + a.r + 2);
-        if(!clash){ a.x = nx; a.y = ny; }
-      });
-    }
-  }
+    const rows = ORDER.map(k => {
+      const ev = DATA[k].evs.filter(e => e.ch <= ch).pop();
+      const v = DATA[k].vals[ch-1];
+      return '<div><i style="background:' + VIVID[k] + '"></i><b>' +
+        WHOS[k][0].split(" → ")[0] + '</b><span>' +
+        (ev ? (v >= 3.6 ? "亲近" : v >= 2.8 ? "相识" : v >= 1.8 ? "疏离" : "冷淡") +
+          " · " + ev.title + "（第" + ev.ch + "章）" : "尚未出场") +
+        '</span></div>';
+    }).join("");
+    tip.innerHTML = '<h4>第 ' + ch + ' 章</h4>' + rows;
+    tip.classList.add("on");
 
-  let LAYOUT = null;
-  function buildLayout(){
-    const groups = ORDER.map(k => {
-      const leaves = EVENTS.filter(e => e.who === k).map(e => ({r: LEAF_R[e.kind] || 10, e}));
-      const packed = pack(leaves);
-      compact(packed);
-      // 以最大外接圆重新居中
-      let rad = 0;
-      packed.forEach(p => { rad = Math.max(rad, Math.hypot(p.x, p.y) + p.r); });
-      packed.forEach(p => { p.x -= 0; p.y -= 0; });
-      return {k, leaves: packed, rad: rad + PAD};
-    });
-    const outer = pack(groups.map(g => ({r: g.rad, g})));
-    compact(outer);
-    // 近似最小外接圆：反复把原点推向“最远的那个圆”，让四周余量均衡
-    let ox = 0, oy = 0;
-    for(let it = 0; it < 120; it++){
-      let bx = 0, by = 0, bd = -1;
-      outer.forEach(p => {
-        const dx = p.x - ox, dy = p.y - oy, d = Math.hypot(dx, dy) + p.r;
-        if(d > bd){ bd = d; bx = dx; by = dy; }
-      });
-      const dl = Math.hypot(bx, by) || 1;
-      ox += (bx / dl) * 1.6;
-      oy += (by / dl) * 1.6;
-    }
-    outer.forEach(p => { p.x -= ox; p.y -= oy; });
-    let rootR = 0;
-    outer.forEach(p => { rootR = Math.max(rootR, Math.hypot(p.x, p.y) + p.r); });
-    return {groups: outer, rootR: rootR + ROOT_PAD};
-  }
-
-  function draw(maxCh){
-    if(!LAYOUT) LAYOUT = buildLayout();
-    const S = 440 / LAYOUT.rootR;
-    const parts = [];
-    parts.push('<g transform="translate(500 500) scale(' + S.toFixed(3) + ')">');
-    // 大圆
-    parts.push('<circle cx="0" cy="0" r="' + LAYOUT.rootR.toFixed(1) +
-      '" fill="#fffdfa" stroke="#d9cbb4" stroke-width="' + (1.4/S).toFixed(2) + '"/>');
-
-    LAYOUT.groups.forEach(gp => {
-      const g = gp.g, color = WHOS[g.k][1];
-      parts.push('<g transform="translate(' + gp.x.toFixed(1) + ' ' + gp.y.toFixed(1) + ')">');
-      // 父圆
-      parts.push('<circle cx="0" cy="0" r="' + g.rad.toFixed(1) + '" fill="' + color +
-        '" fill-opacity=".055" stroke="' + color + '" stroke-opacity=".55" stroke-width="' + (1.2/S).toFixed(2) +
-        '"><title>' + WHOS[g.k][0] + ' · ' + g.leaves.length + ' 个事件</title></circle>');
-      // 事件
-      g.leaves.forEach(p => {
-        const e = p.e;
-        const dim = e.ch > maxCh;
-        const strong = (e.kind === "reveal" || e.kind === "break");
-        const tip = WHOS[g.k][0] + " · 第" + e.ch + "章 · " + e.title + "：" + e.text;
-        parts.push('<circle class="pt" data-who="' + g.k + '" data-i="' + EVENTS.indexOf(e) +
-          '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + p.r.toFixed(1) +
-          '" fill="' + (strong ? color : "#fffdfa") + '" fill-opacity="' + (strong ? ".9" : "1") +
-          '" stroke="' + (strong ? "#fffdfa" : color) + '" stroke-width="' + (2/S).toFixed(2) +
-          '"' + (dim ? ' opacity=".12" pointer-events="none"' : '') + '><title>' + tip + '</title></circle>');
-        // 章号：只在较大的圆里写
-        if(p.r >= 13 && !dim){
-          parts.push('<text x="' + p.x.toFixed(1) + '" y="' + (p.y + 3).toFixed(1) +
-            '" text-anchor="middle" font-size="' + (9/S).toFixed(1) + '" fill="#fffdfa" pointer-events="none">' +
-            e.ch + '</text>');
-        }
-      });
-      parts.push('</g>');
-    });
-    parts.push('</g>');
-    chart.innerHTML = parts.join("");
-    chart.querySelectorAll(".pt").forEach(c => {
-      c.addEventListener("click", () => select(+c.dataset.i));
-    });
-    if(focused) highlight(focused);
-  }
-
-  /* ---- 抽屉 ---- */
-  function openDrawer(){ drawer.classList.add("on"); backdrop.classList.add("on"); drawer.setAttribute("aria-hidden","false"); }
-  function closeDrawer(){ drawer.classList.remove("on"); backdrop.classList.remove("on"); drawer.setAttribute("aria-hidden","true"); }
-
-  function select(i){
-    cur = i;
-    const e = EVENTS[i], who = e.who;
-    const same = EVENTS.filter(x => x.who === who).sort((a,b) => a.ch - b.ch);
-    const k = same.findIndex(x => x === e);
-    const prev = k > 0 ? same[k-1] : null;
-    const next = k >= 0 && k < same.length-1 ? same[k+1] : null;
-    const c1 = CHAR.hero, c2 = CHAR[who];
-
-    drawer.innerHTML =
-      '<div class="dr-head"><h3>' + e.title + '</h3>' +
-        '<span class="dr-ch">第 ' + e.ch + ' 章</span>' +
-        '<button class="dr-close" type="button" aria-label="关闭">×</button></div>' +
-      '<div class="dr-kind">' + KIND_NAME[e.kind] + ' · ' + WHOS[who][0] + '</div>' +
-      '<div class="pair">' +
-        '<div class="pc"><div class="pn"><i style="background:' + c1.color + '"></i>' + c1.name + '</div>' +
-          '<div class="pi">此刻：' + identOf("hero", e.ch) + '</div><div class="pb">' + c1.bio + '</div></div>' +
-        '<div class="pstate">关系 · <b>' + KIND_NAME[e.kind] + '：' + e.title + '</b></div>' +
-        '<div class="pc"><div class="pn"><i style="background:' + c2.color + '"></i>' + c2.name + '</div>' +
-          '<div class="pi">此刻：' + identOf(who, e.ch) + '</div><div class="pb">' + c2.bio + '</div></div>' +
-      '</div>' +
-      '<p class="dr-text">' + e.text + '</p>' +
-      '<div class="dr-nav">' +
-        (prev ? '<button type="button" data-go="' + EVENTS.indexOf(prev) + '"><b>上回</b>第' + prev.ch + '章 · ' + prev.title + '</button>' : '') +
-        (next ? '<button type="button" data-go="' + EVENTS.indexOf(next) + '"><b>下回</b>第' + next.ch + '章 · ' + next.title + '</button>' : '') +
-        '<a class="dr-more" href="story.html?who=' + who + '" style="display:block;text-align:center;font-size:12.5px;' +
-          'color:#a8456b;text-decoration:none;border:1px dashed #e6cbd5;border-radius:12px;padding:9px 12px">看完整条线 →</a>' +
-        '<button type="button" data-close="1">关闭</button>' +
-      '</div>';
-
-    drawer.querySelector(".dr-close").addEventListener("click", closeDrawer);
-    drawer.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => select(+b.dataset.go)));
-    const cb = drawer.querySelector("[data-close]");
-    if(cb) cb.addEventListener("click", closeDrawer);
-    openDrawer();
-  }
-
-  backdrop.addEventListener("click", closeDrawer);
-  document.addEventListener("keydown", ev => { if(ev.key === "Escape") closeDrawer(); });
+    const pr = panel.getBoundingClientRect();
+    let left = ev.clientX - pr.left + 16;
+    if(left + 210 > pr.width) left = ev.clientX - pr.left - 226;
+    tip.style.left = Math.max(8, left) + "px";
+    tip.style.top = (ev.clientY - pr.top + 12) + "px";
+  });
+  chart.addEventListener("mouseleave", () => {
+    tip.classList.remove("on");
+    const g = document.getElementById("guide");
+    if(g) g.classList.remove("on");
+  });
 
   /* ---- 防剧透 ---- */
-  function applySpoiler(){
-    const v = +spoil.value;
-    spoilv.textContent = v;
-    draw(v);
-    if(cur !== null && EVENTS[cur].ch > v){ cur = null; closeDrawer(); }
+  function apply(){
+    maxCh = +spoil.value;
+    spoilv.textContent = maxCh;
+    draw();
+    if(focused) highlight(focused);
   }
-  spoil.addEventListener("input", applySpoiler);
-
+  spoil.addEventListener("input", apply);
   const qs = new URLSearchParams(location.search);
-  if(qs.get("ch")){ spoil.value = Math.min(60, Math.max(1, +qs.get("ch"))); }
-  applySpoiler();
+  if(qs.get("ch")) spoil.value = Math.min(60, Math.max(1, +qs.get("ch")));
+  apply();
 })();
 </script>
 </body>
