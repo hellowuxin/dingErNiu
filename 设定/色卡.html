@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>色彩设定 · 人物色卡｜《剑烛大荒》</title>
+<style>
+  :root{--paper:#f6f1e8;--card:#fffdfa;--ink:#2b2721;--muted:#8a7f72;--line:#e4dac9}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--paper)}
+  body{
+    color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:min(1160px,100%);margin:0 auto;padding:58px 64px 44px}
+  .head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;
+    border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:6px}
+  h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:38px;font-weight:700;
+    letter-spacing:.04em;margin:0}
+  .sub{font-size:12.5px;color:var(--muted);letter-spacing:.18em;margin-top:10px}
+  .note{font-size:12px;color:var(--muted);line-height:2;text-align:right;letter-spacing:.04em}
+  .note b{color:#5b5347;font-weight:600}
+  .rows{margin-top:8px}
+  .row{display:grid;grid-template-columns:64px 250px 150px 1fr;gap:24px;align-items:center;
+    padding:20px 0;border-bottom:1px solid var(--line)}
+  .idx{font-family:"Songti SC",serif;font-size:13px;color:#b9ad9d;letter-spacing:.1em}
+  .who .name{font-family:"Songti SC","STSong",serif;font-size:25px;letter-spacing:.03em}
+  .who .alias{font-size:11.5px;color:var(--muted);letter-spacing:.06em;margin-top:5px}
+  .sw{display:flex;align-items:center}
+  .sw .stack{display:flex;flex-direction:column;gap:9px}
+  .sw .big{width:52px;height:52px;border-radius:50%;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 2px 6px rgba(70,55,30,.10)}
+  .sw .dots{display:flex;gap:7px;padding-left:2px}
+  .sw .dots i{display:block;width:13px;height:13px;border-radius:50%;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .words{font-size:14px;color:#4a443c;line-height:1.9}
+  .words b{font-weight:600;color:var(--ink)}
+  .words span{display:block;font-size:12.3px;color:var(--muted);line-height:1.85;margin-top:3px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-top:26px;
+    font-size:11.8px;color:var(--muted);letter-spacing:.05em}
+  .foot .key{display:flex;gap:18px;align-items:center}
+  .foot .key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+  .foot .quote{font-family:"Songti SC",serif;font-size:14px;color:#5b5347;letter-spacing:.08em}
+  .foot .tiny{font-size:10.5px;color:#b9ad9d;letter-spacing:.04em;margin-top:8px}
+  .back{display:inline-block;margin:8px 12px 0 0;font-size:12px;color:#a8456b;text-decoration:none;
+    border-bottom:1px dashed #e2c6d2}
+  @media (max-width:820px){
+    .wrap{padding:34px 22px 30px}
+    h1{font-size:30px}
+    .head{flex-direction:column;align-items:flex-start;gap:12px}
+    .note{text-align:left}
+    .row{grid-template-columns:1fr 96px;grid-template-areas:"who sw" "words words";gap:10px 16px;padding:18px 0}
+    .idx{display:none}
+    .who{grid-area:who}
+    .sw{grid-area:sw;justify-self:end}
+    .words{grid-area:words}
+    .foot{flex-direction:column;align-items:flex-start;gap:12px}
+    .foot .key{flex-wrap:wrap;gap:10px 14px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <h1>人物的颜色</h1>
+      <div class="sub">《剑烛大荒》第一、二卷 · 五个人，与一个提灯的人</div>
+    </div>
+    <div class="note">
+      底色：<b>夜、雨、雪</b><br>
+      暖光：<b>烛、灯、信</b>
+      <div><a class="back" href="../index.html">← 回到事件图</a>
+        <a class="back" href="../network.html">人物关系网 →</a></div>
+    </div>
+  </div>
+
+  <div class="rows">
+    <div class="row">
+      <div class="idx">01</div>
+      <div class="who"><div class="name">丁轻烟 <span style="color:#b9ad9d">/</span> 季寒衣</div><div class="alias">妹妹 · 绝圣道妖女</div></div>
+      <div class="sw"><div class="stack"><div class="big" style="background:#c49a45"></div><div class="dots"><i style="background:#e8dfcb"></i><i style="background:#b9b3a6"></i></div></div></div>
+      <div class="words"><b>鹅黄、葱白、银</b>
+        <span>破庙初见是一身葱白鹅黄；后来这套衣裳成了“妹妹”的戏服。真色是清濛濛的天心印记——能擦掉记忆的淡青。</span></div>
+    </div>
+
+    <div class="row">
+      <div class="idx">02</div>
+      <div class="who"><div class="name">刘玉藻 <span style="color:#b9ad9d">/</span> 齐潇湘</div><div class="alias">母亲 · 宗主一脉</div></div>
+      <div class="sw"><div class="stack"><div class="big" style="background:#4a5f6e"></div><div class="dots"><i style="background:#2f3a40"></i><i style="background:#7d8a91"></i></div></div></div>
+      <div class="words"><b>黛绿、灰蓝、黑</b>
+        <span>暗纹绿对襟配灰蓝马面裙，一顶黑纱帷帽从不离身。黑纱是壳；暗室里那件白中衣才是壳里的真相。</span></div>
+    </div>
+
+    <div class="row">
+      <div class="idx">03</div>
+      <div class="who"><div class="name">秦暖笙</div><div class="alias">表姐 · 甄府妾室</div></div>
+      <div class="sw"><div class="stack"><div class="big" style="background:#b05063"></div><div class="dots"><i style="background:#d9c7b8"></i><i style="background:#e6ded2"></i></div></div></div>
+      <div class="words"><b>大红、银、素</b>
+        <span>冰盆与水车之间，一身齐胸大红罗裙，银锞子塞得不容推辞。乱起时换丫鬟衣、双环髻——颜色一褪，人便从故事里消失。</span></div>
+    </div>
+
+    <div class="row">
+      <div class="idx">04</div>
+      <div class="who"><div class="name">苏青璃</div><div class="alias">白裙少女 · 白蛇</div></div>
+      <div class="sw"><div class="stack"><div class="big" style="background:#5f9187"></div><div class="dots"><i style="background:#f2ece0"></i><i style="background:#c9a24a"></i></div></div></div>
+      <div class="words"><b>素白、湖水绿、金</b>
+        <span>素衣白裙，乌发用白丝帕束起；绿边白缘、湖水色劲装、白靴。白是本体，绿是名字，金步摇是她的明亮。信里总夹着干花。</span></div>
+    </div>
+
+    <div class="row">
+      <div class="idx">05</div>
+      <div class="who"><div class="name">郑朱曦</div><div class="alias">师姐 · 陶问书之女</div></div>
+      <div class="sw"><div class="stack"><div class="big" style="background:#b4513a"></div><div class="dots"><i style="background:#7f9a7a"></i><i style="background:#f2ece0"></i></div></div></div>
+      <div class="words"><b>朱砂、绿、白</b>
+        <span>名字是朱，性子像朝霞，却偏爱清新娇柔的绿裙；职守是黑劲装上的银星与烛火，最后是一身素白孝服。</span></div>
+    </div>
+
+    <div class="row" style="border-bottom:none;padding-bottom:8px">
+      <div class="idx">06</div>
+      <div class="who"><div class="name">丁松言</div><div class="alias">主角 · 说书人 · 烛</div></div>
+      <div class="sw"><div class="stack"><div class="big" style="background:#2b2721"></div><div class="dots"><i style="background:#dfd8c8"></i><i style="background:#d9a441"></i></div></div></div>
+      <div class="words"><b>月白、墨、烛黄</b>
+        <span>出场是月白襕衫、蓝布束发；后来黑劲装、袖口银星与橘黄烛火。夜战里，他整个人散发着“温暖偏黄的光芒”。</span></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>
+      <div class="key">
+        <span><i style="background:#c49a45"></i>春衫</span>
+        <span><i style="background:#b05063"></i>人间</span>
+        <span><i style="background:#5f9187"></i>江湖</span>
+        <span><i style="background:#b4513a"></i>血与节庆</span>
+        <span><i style="background:#f2ece0;box-shadow:inset 0 0 0 1px #d8cdbb"></i>雪与孝</span>
+      </div>
+      <div class="tiny">色块为墨色；面积层用淡纸色，并在层内渐变。</div>
+    </div>
+    <div class="quote">“一片素白，清冷如玉。”</div>
+  </div>
+</div>
+</body>
+</html>

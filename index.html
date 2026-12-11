@@ -31,14 +31,10 @@
   .volmeta b{color:var(--ink);font-size:13.2px;font-weight:600}
   .volmeta .sep{width:1px;height:11px;background:var(--line)}
   .volmeta .dim{color:#a3988a}
-
-  .bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0 14px;
-    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
-  .bar label{font-size:12.5px;color:var(--muted)}
-  .bar input[type=range]{flex:1;min-width:180px;accent-color:#a8456b}
-  .bar b{font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
-  .chips{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}
-  .chip{font-size:11.5px;padding:3px 9px;border-radius:999px;background:#f6f1e7;border:1px solid #e8dfcd;color:#6b6155}
+  .navlinks{margin-left:auto;align-self:center;display:flex;flex-wrap:wrap;gap:14px}
+  .netlink{margin-left:0;align-self:center;font-size:12.5px;color:#a8456b;text-decoration:none;
+    border-bottom:1px dashed #e2c6d2;padding:2px 0}
+  .netlink:hover{color:#8d3457}
 
   .panel{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;
     box-shadow:0 10px 30px rgba(90,72,42,.07);padding:14px 16px 10px}
@@ -51,17 +47,23 @@
   .legend a .go{font-size:10.5px;color:#b3a89a}
   .legend a.on .go{color:#e8dcc8}
 
-  .chart-scroll{width:100%}
-  #chart{width:100%;height:auto;display:block;margin-top:2px;touch-action:manipulation}
+  .chart-scroll{width:100%;scrollbar-width:none}
+  .chart-scroll::-webkit-scrollbar{height:0;display:none}
+  .chart-stage{position:relative;width:100%;aspect-ratio:1240/560}
+  .chart-stage>.chart-axis,.chart-stage>canvas,.chart-stage>.chart-overlay{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .chart-axis{z-index:0}
+  #chart{z-index:1;touch-action:manipulation}
+  .chart-overlay{z-index:2;pointer-events:none}
+  .chart-note{position:absolute;left:0;right:0;top:44%;text-align:center;font-size:12.5px;color:#b3a89a;
+    pointer-events:none;transition:opacity .35s;padding:0 24px}
+  .chart-note.gone{opacity:0}
+  .chart-note.err{color:#a8456b}
   .swipe{display:none;text-align:center;font-size:11.5px;color:#b3a89a;padding:4px 0 2px}
   .grid{stroke:#f4ecdd;stroke-width:1}
   .vline{stroke:#cdbda5;stroke-width:1;stroke-dasharray:4 5;opacity:.85}
   .vlab{font-size:10.5px;fill:#8a7f72;letter-spacing:.08em}
   .ylab{font-size:10.5px;fill:#b3a89a}
   .xlab{font-size:10.5px;fill:#b3a89a}
-  .band{transition:opacity .18s}
-  .band.dim{opacity:.18}
-  .evdot{pointer-events:none}
   .guide{stroke:#c8b9a4;stroke-width:1;stroke-dasharray:3 4;opacity:0;transition:opacity .12s}
   .guide.on{opacity:1}
 
@@ -107,9 +109,8 @@
     .wrap{padding:22px 14px 40px}
     h1{font-size:25px}
     .src{text-align:left;border-left:none;padding-left:0}
-    .chips{margin-left:0}
     .chart-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-    #chart{min-width:900px}
+    .chart-stage{min-width:900px}
     .swipe{display:block}
     .who dl{grid-template-columns:1fr}
     .tip{max-width:240px}
@@ -136,22 +137,25 @@
     <button type="button" data-view="1">第一卷<small>60 章</small></button>
     <button type="button" data-view="2">第二卷<small>117 章</small></button>
     <button type="button" data-view="all">两卷合看<small>178 章位</small></button>
+    <div class="navlinks">
+      <a class="netlink" href="network.html">人物关系网 →</a>
+      <a class="netlink" href="设定/色卡.html">人物色卡 →</a>
+    </div>
   </div>
   <div class="volmeta" id="volmeta"></div>
 
-  <div class="bar">
-    <label for="spoil">看到</label>
-    <input id="spoil" type="range" min="1" max="178" value="178">
-    <b><span id="spoilv">—</span> 章</b>
-    <div class="chips">
-      <span class="chip" id="evchip">每层厚度＝该人在这一章的冷热</span>
-      <span class="chip">悬停图例看个人节点</span>
-    </div>
-  </div>
-
   <section class="panel" id="panel">
     <div class="legend" id="legend"></div>
-    <div class="chart-scroll"><svg id="chart" viewBox="0 0 1240 560" role="img" aria-label="五位女性与丁松言的关系温度堆叠面积图"></svg></div>
+    <div class="chart-scroll">
+      <div class="chart-stage" id="stage">
+        <svg class="chart-axis" id="chartAxis" viewBox="0 0 1240 560" aria-hidden="true"></svg>
+        <canvas id="chart" role="img" aria-label="五位女性与丁松言的关系温度堆叠面积图"></canvas>
+        <svg class="chart-overlay" id="chartOverlay" viewBox="0 0 1240 560" aria-hidden="true">
+          <line class="guide" id="guide" y1="38" y2="506"></line>
+        </svg>
+        <div class="chart-note" id="chartNote">正在加载关系图…</div>
+      </div>
+    </div>
     <div class="swipe">← 左右滑动看完整章轴 →</div>
     <div class="tip" id="tip" aria-live="polite"></div>
   </section>
@@ -166,18 +170,18 @@
 
   <footer>
     本页为静态单文件（数据来自 <code>data.js</code>），不含小说正文；事件依据正文归纳。<br>
-    每层高度是把「相遇/亲近/书信/揭示/决裂/相助/退场」折算成 0–5 的温度后逐章保持的结果，属于示意，不是原文数据。<br>
+    每层高度是把「相遇/亲近/书信/揭示/决裂/相助/退场」折算成 0–5 的温度后逐章保持的结果，属于示意，不是原文数据。面积层用同色相的淡纸色，图例与事件点用墨色。<br>
     第二卷第 108、109 章为两更合一，章轴按章号保留 109 的位置；「两卷合看」的横轴是连续章位，点提示里会标出卷次。
   </footer>
 </div>
 
 <script src="data.js"></script>
+<script src="chart3d.js"></script>
 <script>
 (function(){
   "use strict";
-  const {VOLS, EVENTS, WHOS, IDENT, CAST} = window.STORY_DATA;
+  const {VOLS, EVENTS, WHOS, WASH, IDENT, CAST} = window.STORY_DATA;
   const ORDER = ["qy","mu","nuan","qing","zheng"];
-  const VIVID = {qy:"#e0567d", mu:"#cf8a45", nuan:"#c0326a", qing:"#7c6bd0", zheng:"#2f8fa3"};
   const SCORE = {meet:3, close:4.2, help:4, letter:2.4, reveal:2.4, break:1.5, loss:1};
   const KIND = {meet:"初识", close:"亲近", help:"相助", letter:"书信", reveal:"揭示", break:"决裂", loss:"退场"};
   const VOL_BY = Object.fromEntries(VOLS.map(v => [v.id, v]));
@@ -185,25 +189,23 @@
 
   const W = 1240, H = 560, L = 54, R = 28, T = 38, B = 54;
   const chart = document.getElementById("chart");
+  const axis = document.getElementById("chartAxis");
+  const overlay = document.getElementById("chartOverlay");
+  const note = document.getElementById("chartNote");
   const legend = document.getElementById("legend");
   const tip = document.getElementById("tip");
   const panel = document.getElementById("panel");
-  const spoil = document.getElementById("spoil");
-  const spoilv = document.getElementById("spoilv");
   const volbar = document.getElementById("volbar");
   const volmeta = document.getElementById("volmeta");
   const volcards = document.getElementById("volcards");
   const castEl = document.getElementById("cast");
-  const evchip = document.getElementById("evchip");
   const nEvents = document.getElementById("nEvents");
   const nChapters = document.getElementById("nChapters");
 
   let view = "all";
-  let maxCh = ALL_TOTAL;
   let focused = null;
   let cur = null;
-  let revealRect = null, revealShown = 0, revealRaf = 0;
-  const seen = {1:60, 2:118, all:ALL_TOTAL};
+  let chart3d = null;
 
   nEvents.textContent = EVENTS.length;
   nChapters.textContent = VOLS.reduce((s, v) => s + actualChapters(v), 0);
@@ -292,66 +294,15 @@
     return Math.max(10, Math.ceil(peak / 5) * 5);
   }
 
-  /* 单调三次样条，只用于把阶跃画成柔和曲线 */
-  function smoothPts(pts){
-    const n = pts.length;
-    if(n < 2) return pts;
-    const dx = [], sl = [];
-    for(let i = 0; i < n-1; i++){
-      dx[i] = pts[i+1][0] - pts[i][0];
-      sl[i] = dx[i] ? (pts[i+1][1] - pts[i][1]) / dx[i] : 0;
-    }
-    const m = new Array(n);
-    m[0] = sl[0]; m[n-1] = sl[n-2];
-    for(let i = 1; i < n-1; i++) m[i] = (sl[i-1]*sl[i] <= 0) ? 0 : (sl[i-1]+sl[i])/2;
-    for(let i = 0; i < n-1; i++){
-      if(sl[i] === 0){ m[i] = 0; m[i+1] = 0; continue; }
-      const a = m[i]/sl[i], b = m[i+1]/sl[i], s = a*a+b*b;
-      if(s > 9){ const t = 3/Math.sqrt(s); m[i] = t*a*sl[i]; m[i+1] = t*b*sl[i]; }
-    }
-    let d = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
-    for(let i = 0; i < n-1; i++){
-      const c1x = pts[i][0] + dx[i]/3, c1y = pts[i][1] + m[i]*dx[i]/3;
-      const c2x = pts[i+1][0] - dx[i]/3, c2y = pts[i+1][1] - m[i+1]*dx[i]/3;
-      d += "C" + c1x.toFixed(1) + " " + c1y.toFixed(1) + " " +
-           c2x.toFixed(1) + " " + c2y.toFixed(1) + " " +
-           pts[i+1][0].toFixed(1) + " " + pts[i+1][1].toFixed(1);
-    }
-    return d;
-  }
-
   function xTicks(total){
     if(view === "all") return [1,20,40,60,80,100,120,140,160,total];
     if(total <= 60) return [1,11,21,31,41,51,60];
     return [1,21,41,61,81,101,118];
   }
 
-  function revealWidth(pos){
-    if(!cur) return 0;
-    if(pos <= 1) return 2;
-    return Math.max(2, cur.x(Math.min(pos, cur.total)) - L);
-  }
-
-  function draw(){
-    cancelAnimationFrame(revealRaf); revealRaf = 0;
-    const total = viewTotal();
-    const vals = series(view);
-    const cum = stack(vals, total);
-    const yMax = yMaxFor(cum, total);
-    const x = p => L + (total === 1 ? 0 : (p - 1) / (total - 1) * (W - L - R));
-    const y = v => H - B - (v / yMax) * (H - T - B);
-    cur = {vals, cum, total, yMax, x, y, evs:viewEvents(view), view};
-
+  /* 网格、轴、卷分隔线仍用 SVG：文字最清晰，还能被读屏念出来 */
+  function axisSvg(total, yMax, x, y){
     const parts = [];
-    parts.push('<defs>' + ORDER.map(k => {
-      const c = VIVID[k];
-      return '<linearGradient id="b-' + k + '" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0%" stop-color="' + c + '"/>' +
-        '<stop offset="100%" stop-color="' + c + '" stop-opacity=".72"/></linearGradient>';
-    }).join("") +
-      '<clipPath id="revealClip"><rect id="revealRect" x="' + L + '" y="' + T +
-      '" width="' + revealWidth(maxCh).toFixed(1) + '" height="' + (H - T - B) + '"/></clipPath></defs>');
-
     for(let v = 0; v <= yMax; v += 5){
       parts.push('<line class="grid" x1="' + L + '" y1="' + y(v).toFixed(1) + '" x2="' + (W-R) + '" y2="' + y(v).toFixed(1) + '"/>');
       parts.push('<text class="ylab" x="' + (L-8) + '" y="' + (y(v)+4).toFixed(1) + '" text-anchor="end">' + v + '</text>');
@@ -370,74 +321,53 @@
       parts.push('<text class="vlab" x="' + x((1 + VOLS[0].chapters) / 2).toFixed(1) + '" y="18" text-anchor="middle">' + VOLS[0].name + ' · ' + actualChapters(VOLS[0]) + ' 章</text>');
       parts.push('<text class="vlab" x="' + x((VOLS[0].chapters + 1 + total) / 2).toFixed(1) + '" y="18" text-anchor="middle">' + VOLS[1].name + ' · ' + actualChapters(VOLS[1]) + ' 章</text>');
     }
+    return parts.join("");
+  }
 
-    // 先画完整图层，再用 clip 控制揭开长度；拖滑杆只改 clip，不重算路径
-    const bandParts = [];
-    for(let idx = ORDER.length - 1; idx >= 0; idx--){
-      const k = ORDER[idx];
-      const topPts = [], botPts = [];
-      for(let p = 1; p <= total; p++){
-        topPts.push([x(p), y(cum[idx][p-1])]);
-        botPts.push([x(p), y(idx ? cum[idx-1][p-1] : 0)]);
-      }
-      const dTop = smoothPts(topPts);
-      const botRev = botPts.slice().reverse();
-      const dBot = smoothPts(botRev);
-      const d = dTop + "L" + botRev[0][0].toFixed(1) + " " + botRev[0][1].toFixed(1) +
-        dBot.replace(/^M[^C]*/, "") + "Z";
-      const dim = focused && focused !== k ? " dim" : "";
-      bandParts.push('<path class="band' + dim + '" data-who="' + k + '" d="' + d +
-        '" fill="url(#b-' + k + ')" fill-opacity="1" stroke="none"/>');
+  /* 交给 Three.js 的五层纸片；y 一律是「设计坐标」（向下为正） */
+  function layersFor(cum, total, x, y){
+    return ORDER.map((k, idx) => ({
+      id: k,
+      color: WASH[k],
+      ink: WHOS[k][1],
+      x0: x(1),
+      x1: x(total),
+      top: cum[idx].map(v => y(v)),
+      bottom: (idx ? cum[idx-1] : cum[idx].map(() => 0)).map(v => y(v))
+    }));
+  }
+
+  function dotsFor(){
+    if(!focused || !cur) return [];
+    const idx = ORDER.indexOf(focused);
+    return (cur.evs || []).filter(e => e.who === focused).sort(byPos).map(e => {
+      const p = eventPos(e, view);
+      return {x: cur.x(p), y: cur.y(cur.cum[idx][p-1]), color: WHOS[focused][1]};
+    });
+  }
+
+  function draw(){
+    const total = viewTotal();
+    const vals = series(view);
+    const cum = stack(vals, total);
+    const yMax = yMaxFor(cum, total);
+    const x = p => L + (total === 1 ? 0 : (p - 1) / (total - 1) * (W - L - R));
+    const y = v => H - B - (v / yMax) * (H - T - B);
+    cur = {vals, cum, total, yMax, x, y, evs:viewEvents(view), view};
+
+    axis.innerHTML = axisSvg(total, yMax, x, y);
+
+    if(chart3d){
+      chart3d.setLayers(layersFor(cum, total, x, y));
+      chart3d.setFocus(focused);
+      chart3d.setDots(dotsFor());
     }
-
-    if(focused){
-      const idx = ORDER.indexOf(focused);
-      const evs = (cur.evs || []).filter(e => e.who === focused).sort(byPos);
-      evs.forEach(e => {
-        const p = eventPos(e, view);
-        bandParts.push('<circle class="evdot" cx="' + x(p).toFixed(1) + '" cy="' + y(cum[idx][p-1]).toFixed(1) +
-          '" r="3.4" fill="#fff" stroke="' + VIVID[focused] + '" stroke-width="1.8"/>');
-      });
-    }
-
-    parts.push('<g clip-path="url(#revealClip)">' + bandParts.join("") + '</g>');
-    parts.push('<line class="guide" id="guide" y1="' + T + '" y2="' + (H-B) + '"/>');
-    chart.innerHTML = parts.join("");
-    revealRect = document.getElementById("revealRect");
-    revealShown = revealWidth(maxCh);
-    if(revealRect) revealRect.setAttribute("width", revealShown.toFixed(1));
     updateAria();
   }
 
   function updateAria(){
     chart.setAttribute("aria-label",
-      (view === "all" ? "两卷合看" : volName(view)) + "，五位女性与丁松言的关系温度堆叠面积图，看到" +
-      (view === "all" ? "第 " + maxCh + " 个章位" : "第 " + maxCh + " 章"));
-  }
-
-  function updateReveal(animate = true){
-    if(!cur || !revealRect) return;
-    const target = revealWidth(maxCh);
-    cancelAnimationFrame(revealRaf);
-    revealRaf = 0;
-    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if(!animate || reduce || Math.abs(target - revealShown) < 0.5){
-      revealShown = target;
-      revealRect.setAttribute("width", target.toFixed(1));
-      return;
-    }
-    const start = revealShown;
-    const t0 = performance.now();
-    const dur = 140;
-    function step(now){
-      const k = Math.max(0, Math.min(1, (now - t0) / dur));
-      const e = 1 - Math.pow(1 - k, 3);
-      revealShown = start + (target - start) * e;
-      revealRect.setAttribute("width", revealShown.toFixed(1));
-      if(k < 1){ revealRaf = requestAnimationFrame(step); }
-      else { revealRaf = 0; }
-    }
-    revealRaf = requestAnimationFrame(step);
+      (view === "all" ? "两卷合看" : volName(view)) + "，五位女性与丁松言的关系温度堆叠面积图");
   }
 
   /* ---- 图例 ---- */
@@ -445,7 +375,7 @@
     const a = document.createElement("a");
     a.href = "story.html?who=" + k;
     a.title = WHOS[k][0] + " · 点开看完整时间线";
-    a.innerHTML = '<i style="background:' + VIVID[k] + '"></i>' + WHOS[k][0] + '<span class="go">→</span>';
+    a.innerHTML = '<i style="background:' + WHOS[k][1] + '"></i>' + WHOS[k][0] + '<span class="go">→</span>';
     a.addEventListener("pointerenter", () => highlight(k));
     a.addEventListener("pointerleave", () => highlight(null));
     legend.appendChild(a);
@@ -456,7 +386,10 @@
     hideTip();
     document.querySelectorAll("#legend a").forEach((a, i) =>
       a.classList.toggle("on", !!k && ORDER[i] === k));
-    draw();
+    if(chart3d){
+      chart3d.setFocus(k);
+      chart3d.setDots(dotsFor());
+    }
   }
 
   /* ---- 最近的节点 ---- */
@@ -475,7 +408,6 @@
     const px = (clientX - r.left) / r.width * W;
     let p = Math.round((px - L) / (W - L - R) * (cur.total - 1) + 1);
     p = clamp(p, 1, cur.total);
-    if(p > maxCh) p = maxCh;
 
     const g = document.getElementById("guide");
     if(g){ g.setAttribute("x1", cur.x(p)); g.setAttribute("x2", cur.x(p)); g.classList.add("on"); }
@@ -499,7 +431,7 @@
           detail = ev.title + "（" + chapLabel(ev) + "）";
         }
       }
-      return '<div><i style="background:' + VIVID[k] + '"></i><b>' + shortName(k) + '</b><span>' +
+      return '<div><i style="background:' + WHOS[k][1] + '"></i><b>' + shortName(k) + '</b><span>' +
         state + (detail ? " · " + detail : "") + '</span></div>';
     }).join("");
     tip.innerHTML = '<h4>' + chapLabelAt(p) + '</h4>' + rows;
@@ -528,7 +460,7 @@
     if(!panel.contains(ev.target) && !legend.contains(ev.target)) hideTip();
   }, true);
 
-  /* ---- 卷 / 防剧透 ---- */
+  /* ---- 卷 ---- */
   function mergedNote(v){
     return (v.merged || []).map(r => '第 ' + r[0] + '、' + r[1] + ' 章两更合一').join('；');
   }
@@ -546,7 +478,6 @@
         '<span class="sep"></span><span>' + n + ' 个转折</span>' +
         ((v.merged || []).length ? '<span class="dim">' + mergedNote(v) + '</span>' : '');
     }
-    evchip.textContent = (view === "all" ? "两卷" : volName(view)) + ' · ' + n + ' 个转折';
   }
 
   function updateCards(){
@@ -561,26 +492,11 @@
     });
   }
 
-  function apply(animate = true){
-    maxCh = clamp(+spoil.value, 1, viewTotal());
-    seen[view] = maxCh;
-    spoilv.textContent = view === "all"
-      ? (maxCh <= VOLS[0].chapters ? "卷一 " + chapterText(1, maxCh) : "卷二 " + chapterText(2, maxCh - VOLS[0].chapters))
-      : chapterText(+view, maxCh);
-    if(!cur || cur.view !== view) draw();
-    else updateAria();
-    updateReveal(animate);
-  }
-
-  function setView(v, ch){
+  function setView(v){
     view = v;
-    const total = viewTotal();
-    spoil.max = total;
-    if(ch != null) seen[v] = clamp(ch, 1, total);
-    spoil.value = seen[v] ?? total;
     updateMeta();
     updateCards();
-    apply(false);
+    draw();
   }
 
   VOLS.forEach(v => {
@@ -612,14 +528,26 @@
     const btn = ev.target.closest("button[data-view]");
     if(btn) setView(btn.dataset.view);
   });
-  spoil.addEventListener("input", apply);
   window.addEventListener("resize", hideTip);
 
   const qs = new URLSearchParams(location.search);
   let start = qs.get("vol");
-  if(!["1","2","all"].includes(start)) start = qs.get("ch") ? "1" : "all";
-  const ch = qs.get("ch") ? +qs.get("ch") : null;
-  setView(start, ch);
+  if(!["1","2","all"].includes(start)) start = "all";
+  setView(start);
+
+  /* ---- 面积层交给 Three.js；轴已经先画出来了，加载失败就只丢图 ---- */
+  Chart3D.mount(chart, {width: W, height: H}).then(engine => {
+    chart3d = engine;
+    note.textContent = "";
+    note.setAttribute("aria-hidden", "true");
+    note.classList.add("gone");
+    draw();
+  }).catch(err => {
+    console.warn("关系图未能加载：", err);
+    [chart, axis, overlay].forEach(el => { el.style.display = "none"; });
+    note.classList.add("err");
+    note.textContent = "关系图需要联网加载 Three.js，且浏览器要支持 WebGL。";
+  });
 })();
 </script>
 </body>

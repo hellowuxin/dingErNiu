@@ -91,25 +91,30 @@ window.STORY_DATA = (function(){
   ];
 
   const WHOS = {
-    qy:["丁轻烟 → 季寒衣", "#c2708c"],
-    mu:["刘玉藻 → 齐潇湘", "#b08a6b"],
-    nuan:["秦暖笙", "#a8456b"],
-    qing:["白裙少女 → 苏青璃", "#8a7fb0"],
-    zheng:["郑朱曦", "#4a7a8c"]
+    qy:["丁轻烟 → 季寒衣", "#c49a45"],
+    mu:["刘玉藻 → 齐潇湘", "#4a5f6e"],
+    nuan:["秦暖笙", "#b05063"],
+    qing:["白裙少女 → 苏青璃", "#5f9187"],
+    zheng:["郑朱曦", "#b4513a"]
+  };
+
+  /* 面积层的“纸色”：同色相、大面积用的淡色。小面积仍用 WHOS 的墨色。 */
+  const WASH = {
+    qy:"#e6d1a4", mu:"#b7c7ce", nuan:"#e0b8bd", qing:"#b9d6ce", zheng:"#e3b7a8"
   };
 
   const CHAR = {
-    hero:{name:"丁松言", color:"#b0372b",
+    hero:{name:"丁松言", color:"#2b2721",
           bio:"现代创业者，穿越后记忆全空。靠说书在市集立身，拜入宵明宗，吞浑沌、补宝经，两卷末尾独守平湖山雪院。"},
-    qy:{name:"丁轻烟", color:"#c2708c",
+    qy:{name:"丁轻烟", color:"#c49a45",
         bio:"破庙里认下“二哥”的少女，出门必戴帷帽。第 51 章被点破是绝圣道季寒衣；第二卷只在书信与手抄秘籍里出现。"},
-    mu:{name:"刘玉藻", color:"#b08a6b",
+    mu:{name:"刘玉藻", color:"#4a5f6e",
         bio:"掌家的母亲，娴静清冷，帷帽不离身。第 50 章揭出真名齐潇湘；第二卷由陶问书查出刘家满门皆绝圣道。"},
-    nuan:{name:"秦暖笙", color:"#a8456b",
+    nuan:{name:"秦暖笙", color:"#b05063",
           bio:"甄府二爷的妾室，丁松言的表姐，也是他在甄府唯一的靠山。第二卷揭出她是绝圣道美人计的一环，此后下落不明。"},
-    qing:{name:"白裙少女", color:"#8a7fb0",
+    qing:{name:"白裙少女", color:"#5f9187",
           bio:"白裙不遮面的听书客，出手阔绰。第 15 章现蛇尾，第 46 章露名苏青璃；第二卷随二叔离城，靠书信往来。"},
-    zheng:{name:"郑朱曦", color:"#4a7a8c",
+    zheng:{name:"郑朱曦", color:"#b4513a",
            bio:"宵明宗巡防领头，人称郑女侠，宗主陶问书之女。第二卷与丁松言同行办案，母亲死后回常华守孝。"}
   };
 
@@ -143,5 +148,71 @@ window.STORY_DATA = (function(){
     {name:"丁松言", vol:1, text:"主角。现代创业者穿越，记忆全无；两卷末尾独守平湖山雪院。"}
   ];
 
-  return {VOLS, EVENTS, WHOS, CHAR, IDENT, CAST};
+
+  /* 人物关系网：nodes 是点，links 是关系。
+     vol 表示这条关系在读者这里“成立/揭晓”的卷；scope 过滤时按它显示。
+     a/b 用 nodes 的 id，kind 决定线的样式：kin 亲缘 / mentor 师徒 / peer 同门 /
+     bond 恩义 / foe 敌对 / scheme 幕后。note 是详情面板里的一句话依据。 */
+  const NET = {
+    nodes: [
+      {id:"hero", name:"丁松言", group:"hero", tag:"主角"},
+      {id:"qy", name:"丁轻烟", group:"woman", tag:"季寒衣"},
+      {id:"mu", name:"刘玉藻", group:"woman", tag:"齐潇湘"},
+      {id:"nuan", name:"秦暖笙", group:"woman", tag:"表姐"},
+      {id:"qing", name:"苏青璃", group:"woman", tag:"白裙少女"},
+      {id:"zheng", name:"郑朱曦", group:"woman", tag:"师姐"},
+      {id:"yan", name:"严长青", group:"foe", tag:"术数"},
+      {id:"zhen", name:"甄千帆", group:"foe", tag:"甄家老太爷"},
+      {id:"quan", name:"甄全望", group:"kin", tag:"甄家嫡子", desc:"甄家嫡子，秦暖笙的丈夫，一向畏惧父亲甄千帆。"},
+      {id:"ren", name:"任右阳", group:"ally", tag:"真灵宗"},
+      {id:"tao", name:"陶问书", group:"sect", tag:"宵明宗宗主"},
+      {id:"zhengzi", name:"郑子明", group:"sect", tag:"门下省侍中"},
+      {id:"su", name:"苏重霄", group:"ally", tag:"天女派"},
+      {id:"bai", name:"白照临", group:"foe", tag:"风影刀"},
+      {id:"wei", name:"韦先生", group:"shadow", tag:"两面族"},
+      {id:"qin", name:"覃观蝉", group:"shadow", tag:"积恶道道主"},
+      {id:"jiang", name:"姜成", group:"foe", tag:"帝女宗叛徒"},
+      {id:"chen", name:"陈羽亮", group:"foe", tag:"小船帮幡主"},
+      {id:"ma", name:"马寒江", group:"foe", tag:"小船帮帮主"},
+      {id:"dai", name:"戴蜃", group:"foe", tag:"覆舟派"},
+      {id:"xie", name:"谢风潮", group:"ally", tag:"炎京谢氏"},
+      {id:"yi", name:"羿秦苍", group:"ally", tag:"临江县县尉"},
+      {id:"pan", name:"潘云舟", group:"sect", tag:"东原潘家"}
+    ],
+    links: [
+      {a:"hero", b:"mu", kind:"kin", label:"母子", vol:1, note:"破庙相认；第 50 章揭出真名齐潇湘。"},
+      {a:"mu", b:"qy", kind:"kin", label:"母女", vol:1, note:"丁家母女，一同在破庙里等他醒来。"},
+      {a:"hero", b:"qy", kind:"kin", label:"兄妹", vol:1, note:"破庙认亲；第 51 章点破是季寒衣，此后断缘。"},
+      {a:"hero", b:"nuan", kind:"kin", label:"表姐弟", vol:1, note:"“暖笙表姐”，甄府里唯一肯掏钱出力的人。"},
+      {a:"nuan", b:"quan", kind:"kin", label:"夫妻", vol:1, note:"嫁给甄家嫡子甄全望，为甄府妾室，两年多无子。"},
+      {a:"quan", b:"zhen", kind:"kin", label:"父子", vol:1, note:"甄全望是甄千帆的儿子，一向畏惧父亲。"},
+      {a:"tao", b:"zheng", kind:"kin", label:"母女", vol:1, note:"陶问书是郑朱曦之母，也是宵明宗宗主。"},
+      {a:"tao", b:"zhengzi", kind:"kin", label:"夫妻", vol:2, note:"郑子明是陶问书的丈夫、郑朱曦的父亲。"},
+      {a:"zhengzi", b:"zheng", kind:"kin", label:"父女", vol:2, note:"第 79 章领他回家见父亲，席间替他圆场。"},
+      {a:"qing", b:"su", kind:"kin", label:"叔侄", vol:2, note:"苏重霄是苏青璃二叔，第二卷带她离城。"},
+      {a:"yan", b:"qy", kind:"mentor", label:"师徒", vol:1, note:"第 50 章季寒衣冲他唤一声“师父”。"},
+      {a:"hero", b:"yan", kind:"mentor", label:"传法", vol:1, note:"地牢里传他秘法，第一卷末被阴雷反杀。"},
+      {a:"hero", b:"tao", kind:"mentor", label:"师徒", vol:1, note:"第 56 章收他为徒；第二卷湖心岛战死。"},
+      {a:"hero", b:"zheng", kind:"peer", label:"师姐弟", vol:2, note:"第 4 章认师弟；此后一路同行办案。"},
+      {a:"hero", b:"pan", kind:"peer", label:"同门", vol:2, note:"同投宵明宗，后装脏“青龙”。"},
+      {a:"hero", b:"ren", kind:"bond", label:"相护", vol:1, note:"屡次相护，最后为救他而死，“死而为神”。"},
+      {a:"hero", b:"qing", kind:"bond", label:"知己", vol:1, note:"白裙听书客，出手阔绰；第二卷随二叔离城，靠书信往来。"},
+      {a:"hero", b:"xie", kind:"bond", label:"同船", vol:2, note:"第二卷与二人同船渡江。"},
+      {a:"hero", b:"yi", kind:"bond", label:"递消息", vol:2, note:"临江县县尉，多次给丁松言递消息。"},
+      {a:"tao", b:"mu", kind:"bond", label:"查案", vol:2, note:"陶问书查出刘家满门皆绝圣道，母亲化名只是清白身份。"},
+      {a:"chen", b:"ma", kind:"peer", label:"同帮", vol:1, note:"小船帮的幡主与帮主。"},
+      {a:"hero", b:"chen", kind:"foe", label:"旧案", vol:1, note:"前身之死与《秘传山海经》旧案的幕后。"},
+      {a:"hero", b:"dai", kind:"foe", label:"被诛", vol:1, note:"覆舟派邪道，第 59 章被诛。"},
+      {a:"yan", b:"zhen", kind:"foe", label:"囚禁", vol:1, note:"甄千帆把严长青囚在府中地牢。"},
+      {a:"ma", b:"zhen", kind:"foe", label:"夜袭", vol:1, note:"第 49 章随覆舟派夜袭甄府。"},
+      {a:"bai", b:"tao", kind:"foe", label:"仇杀", vol:2, note:"为父报仇上湖心岛，以《天地有灾》杀陶问书。"},
+      {a:"hero", b:"bai", kind:"foe", label:"仇杀", vol:2, note:"三日后被丁松言提首级归来。"},
+      {a:"hero", b:"jiang", kind:"foe", label:"夺舍", vol:2, note:"夺舍丁二郎的元凶——丁二郎正是他穿来的这具身体。"},
+      {a:"hero", b:"wei", kind:"scheme", label:"幕后", vol:2, note:"两面族，蛇身三眼，在甘国暗中转化同族。"},
+      {a:"wei", b:"qin", kind:"scheme", label:"魔种", vol:2, note:"覃观蝉以魔种造两面族，韦先生是这条线的爪牙。"},
+      {a:"hero", b:"qin", kind:"scheme", label:"幕后", vol:2, note:"积恶道道主“魔君”，第二卷的真正目标。"}
+    ]
+  };
+
+  return {VOLS, EVENTS, WHOS, WASH, CHAR, IDENT, CAST, NET};
 })();

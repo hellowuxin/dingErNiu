@@ -15,6 +15,8 @@
   .back{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#857b70;text-decoration:none;
     border:1px solid #e2d8c8;border-radius:999px;padding:5px 12px;margin-bottom:14px}
   .back:hover{color:#2b2721;border-color:#c9b79a}
+  .navrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .navrow .back{margin-bottom:0}
   .kicker{font-size:12.5px;letter-spacing:.2em;color:var(--muted);margin-bottom:8px}
   h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:32px;margin:0;font-weight:700;
     display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
@@ -44,16 +46,22 @@
   .curve-note{display:block;margin-top:1px;color:#a3988a;font-size:11px;font-weight:400}
   .curve-wrap{width:100%;scrollbar-width:none}
   .curve-wrap::-webkit-scrollbar{height:0;display:none}
-  .curve{width:100%;height:auto;display:block}
+  .curve-stage{position:relative;width:100%;aspect-ratio:900/300}
+  .curve-stage>svg,.curve-stage>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .curve-axis{z-index:0}
+  #curve{z-index:1;touch-action:manipulation}
+  .curve-overlay{z-index:2;pointer-events:none}
+  .curve-loading{position:absolute;left:0;right:0;top:44%;text-align:center;font-size:11.5px;color:#b3a89a;
+    pointer-events:none;transition:opacity .35s;padding:0 20px}
+  .curve-loading.gone{opacity:0}
+  .curve-loading.err{color:#a8456b}
   .curve-hint{display:none;text-align:center;font-size:11px;color:#b3a89a;padding-top:4px}
-  .curve .grid{stroke:#efe7d9;stroke-width:1}
-  .curve .vline{stroke:#cdbda5;stroke-width:1;stroke-dasharray:3 4}
-  .curve .vlab{font-size:10px;fill:#8a7f72;letter-spacing:.08em}
-  .curve .band{transition:opacity .18s}
-  .curve .evdot{pointer-events:none}
-  .curve .guide{stroke:#b9a98f;stroke-width:1;stroke-dasharray:3 4;opacity:0;transition:opacity .12s}
-  .curve .guide.on{opacity:1}
-  .curve text{font-size:10px;fill:#b3a89a}
+  .curve-axis .grid{stroke:#efe7d9;stroke-width:1}
+  .curve-axis .vline{stroke:#cdbda5;stroke-width:1;stroke-dasharray:3 4}
+  .curve-axis .vlab{font-size:10px;fill:#8a7f72;letter-spacing:.08em}
+  .curve-overlay .guide{stroke:#b9a98f;stroke-width:1;stroke-dasharray:3 4;opacity:0;transition:opacity .12s}
+  .curve-overlay .guide.on{opacity:1}
+  .curve-axis text{font-size:10px;fill:#b3a89a}
   .curve-tip{position:absolute;pointer-events:none;background:#fffdfa;border:1px solid var(--line);
     border-radius:12px;box-shadow:0 10px 26px rgba(70,55,30,.14);padding:9px 11px;font-size:12px;
     min-width:190px;max-width:270px;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;z-index:20}
@@ -71,7 +79,7 @@
   .tl li{position:relative;padding:0 0 18px 22px}
   .tl li:last-child{padding-bottom:0}
   .tl .dot{position:absolute;left:-19px;top:6px;width:11px;height:11px;border-radius:50%;
-    background:var(--c,#c2708c);border:2px solid var(--c,#c2708c)}
+    background:var(--c,#c49a45);border:2px solid var(--c,#c49a45)}
   .tl li[data-k=reveal] .dot{background:#fff;border-width:3px}
   .tl li[data-k=break] .dot{border-radius:2px;transform:rotate(45deg)}
   .tl li[data-k=loss] .dot{background:#fff;border-color:#bdb2a3}
@@ -93,14 +101,18 @@
     h1{font-size:24px}
     .when{flex-direction:column;gap:4px}
     .curve-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-    #curve{min-width:900px}
+    .curve-stage{min-width:900px}
     .curve-hint{display:block}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="index.html">← 返回事件图</a>
+  <div class="navrow">
+    <a class="back" href="index.html">← 返回事件图</a>
+    <a class="back" href="network.html">人物关系网 →</a>
+    <a class="back" href="设定/色卡.html">人物色卡 →</a>
+  </div>
   <div class="kicker">《剑烛大荒》· 爱潜水的乌贼</div>
   <h1 id="h1">—</h1>
   <p class="lead" id="lead"></p>
@@ -113,8 +125,17 @@
 
   <section class="panel" id="curvePanel">
     <h2>疏密起伏（数值仅示意）</h2>
-    <p class="curve-caption">同首页的渐变面积：<b>只展示当前人物</b>，高度＝她的温度。<span class="curve-note">第二卷第 108、109 章为两更合一，章轴按章号保留 109 的位置。</span></p>
-    <div class="curve-wrap"><svg class="curve" id="curve" viewBox="0 0 900 300" role="img" aria-label="当前人物关系温度面积图"></svg></div>
+    <p class="curve-caption">同首页的纸片叠层：<b>只展示当前人物</b>，高度＝她的温度。<span class="curve-note">第二卷第 108、109 章为两更合一，章轴按章号保留 109 的位置。</span></p>
+    <div class="curve-wrap">
+      <div class="curve-stage">
+        <svg class="curve-axis" id="curveAxis" viewBox="0 0 900 300" aria-hidden="true"></svg>
+        <canvas id="curve" role="img" aria-label="当前人物关系温度面积图"></canvas>
+        <svg class="curve-overlay" id="curveOverlay" viewBox="0 0 900 300" aria-hidden="true">
+          <line class="guide" id="curveGuide" y1="30" y2="258"></line>
+        </svg>
+        <div class="curve-loading" id="curveLoading">正在加载…</div>
+      </div>
+    </div>
     <div class="curve-tip" id="curveTip" aria-live="polite"></div>
     <div class="curve-hint">← 左右滑动看完整面积图 →</div>
   </section>
@@ -126,20 +147,20 @@
 
   <footer>
     本页为静态单文件（数据来自 <code>data.js</code>），不含小说正文；事件依据正文归纳，身份按揭晓章节切换。<br>
-    面积图与首页同画法：只画当前人物，把「相遇/亲近/书信/揭示/决裂/相助/退场」折算成 0–5 的温度后逐章保持；不是原文数据。<br>
+    面积图与首页同画法：只画当前人物，把「相遇/亲近/书信/揭示/决裂/相助/退场」折算成 0–5 的温度后逐章保持；不是原文数据。面积层用淡纸色，事件点用墨色。<br>
     第二卷第 108、109 章为两更合一，章轴按章号保留 109 的位置。
   </footer>
 </div>
 
 <script src="data.js"></script>
+<script src="chart3d.js"></script>
 <script>
 (function(){
   "use strict";
-  const {VOLS, EVENTS, WHOS, CHAR, IDENT} = window.STORY_DATA;
+  const {VOLS, EVENTS, WHOS, WASH, CHAR, IDENT} = window.STORY_DATA;
   const ORDER = ["qy","mu","nuan","qing","zheng"];
   const KIND_NAME = {meet:"相遇", close:"亲近", help:"相助", letter:"书信", reveal:"揭示", break:"决裂", loss:"退场"};
   const SCORE = {meet:3, close:4, help:4, letter:2.4, reveal:2.4, break:1.4, loss:1};
-  const VIVID = {qy:"#e0567d", mu:"#cf8a45", nuan:"#c0326a", qing:"#7c6bd0", zheng:"#2f8fa3"};
   const TOTAL = VOLS.reduce((s, v) => s + v.chapters, 0);
 
   const qs = new URLSearchParams(location.search);
@@ -185,7 +206,7 @@
     const a = document.createElement("a");
     a.href = "story.html?who=" + k;
     a.className = k === who ? "on" : "";
-    a.innerHTML = '<i style="background:' + VIVID[k] + '"></i>' + WHOS[k][0];
+    a.innerHTML = '<i style="background:' + WHOS[k][1] + '"></i>' + WHOS[k][0];
     sw.appendChild(a);
   });
 
@@ -200,8 +221,11 @@
     strip.appendChild(s);
   });
 
-  // 与首页同画法的渐变面积：只画当前人物
-  const svg = document.getElementById("curve");
+  // 与首页同画法的面积：只画当前人物，面积层交给 Three.js
+  const canvas = document.getElementById("curve");
+  const axisEl = document.getElementById("curveAxis");
+  const curveOverlay = document.getElementById("curveOverlay");
+  const curveNote = document.getElementById("curveLoading");
   const curvePanel = document.getElementById("curvePanel");
   const curveTip = document.getElementById("curveTip");
   const VW = 900, VH = 300, VL = 46, VR = 24, VT = 30, VB = 42;
@@ -209,7 +233,7 @@
   const YMAX = 5;
   const vx = p => VL + (p - 1) / (TOTAL - 1) * (VW - VL - VR);
   const vy = v => VH - VB - (v / YMAX) * (VH - VT - VB);
-  const r1 = n => n.toFixed(1);
+  let chart3d = null;
 
   function byPosEv(a, b){ return (a.vol - b.vol) || (a.ch - b.ch); }
 
@@ -228,84 +252,51 @@
     });
   }
 
-  function smoothPts(pts){
-    const n = pts.length;
-    if(n < 2) return pts;
-    const dx = [], sl = [];
-    for(let i = 0; i < n-1; i++){
-      dx[i] = pts[i+1][0] - pts[i][0];
-      sl[i] = dx[i] ? (pts[i+1][1] - pts[i][1]) / dx[i] : 0;
-    }
-    const m = new Array(n);
-    m[0] = sl[0]; m[n-1] = sl[n-2];
-    for(let i = 1; i < n-1; i++) m[i] = (sl[i-1]*sl[i] <= 0) ? 0 : (sl[i-1]+sl[i])/2;
-    for(let i = 0; i < n-1; i++){
-      if(sl[i] === 0){ m[i] = 0; m[i+1] = 0; continue; }
-      const a = m[i]/sl[i], b = m[i+1]/sl[i], s = a*a+b*b;
-      if(s > 9){ const t = 3/Math.sqrt(s); m[i] = t*a*sl[i]; m[i+1] = t*b*sl[i]; }
-    }
-    let d = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
-    for(let i = 0; i < n-1; i++){
-      const c1x = pts[i][0] + dx[i]/3, c1y = pts[i][1] + m[i]*dx[i]/3;
-      const c2x = pts[i+1][0] - dx[i]/3, c2y = pts[i+1][1] - m[i+1]*dx[i]/3;
-      d += "C" + c1x.toFixed(1) + " " + c1y.toFixed(1) + " " +
-           c2x.toFixed(1) + " " + c2y.toFixed(1) + " " +
-           pts[i+1][0].toFixed(1) + " " + pts[i+1][1].toFixed(1);
-    }
-    return d;
-  }
-
   function labelAt(p){
     return p <= VOLS[0].chapters ? "卷一 · " + chapterLabel(1, p) : "卷二 · " + chapterLabel(2, p - VOLS[0].chapters);
   }
 
-  function drawCurve(){
+  function drawAxis(){
     const parts = [];
-    parts.push('<defs><linearGradient id="c-' + who + '" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0%" stop-color="' + VIVID[who] + '"/>' +
-      '<stop offset="100%" stop-color="' + VIVID[who] + '" stop-opacity=".72"/></linearGradient></defs>');
-
     for(let v = 0; v <= YMAX; v += 1){
-      parts.push('<line class="grid" x1="' + VL + '" y1="' + r1(vy(v)) + '" x2="' + (VW-VR) + '" y2="' + r1(vy(v)) + '"/>');
-      parts.push('<text x="' + (VL-8) + '" y="' + r1(vy(v)+4) + '" text-anchor="end">' + v + '</text>');
+      parts.push('<line class="grid" x1="' + VL + '" y1="' + vy(v).toFixed(1) + '" x2="' + (VW-VR) + '" y2="' + vy(v).toFixed(1) + '"/>');
+      parts.push('<text x="' + (VL-8) + '" y="' + (vy(v)+4).toFixed(1) + '" text-anchor="end">' + v + '</text>');
     }
     parts.push('<text x="' + VL + '" y="' + (VT-12) + '">关系温度</text>');
 
     [1,20,40,60,80,100,120,140,160,TOTAL].forEach(p => {
       const anchor = p === 1 ? "start" : (p === TOTAL ? "end" : "middle");
-      parts.push('<text x="' + r1(vx(p)) + '" y="' + (VH-16) + '" text-anchor="' + anchor + '">' + p + '</text>');
+      parts.push('<text x="' + vx(p).toFixed(1) + '" y="' + (VH-16) + '" text-anchor="' + anchor + '">' + p + '</text>');
     });
     parts.push('<text x="' + (VW-VR) + '" y="' + (VH-2) + '" text-anchor="end">连续章位</text>');
 
     const bx = vx(VOLS[0].chapters + 0.5);
-    parts.push('<line class="vline" x1="' + r1(bx) + '" y1="' + (VT-6) + '" x2="' + r1(bx) + '" y2="' + r1(vy(0)) + '"/>');
-    parts.push('<text class="vlab" x="' + r1(vx((1 + VOLS[0].chapters) / 2)) + '" y="16" text-anchor="middle">' +
+    parts.push('<line class="vline" x1="' + bx.toFixed(1) + '" y1="' + (VT-6) + '" x2="' + bx.toFixed(1) + '" y2="' + vy(0).toFixed(1) + '"/>');
+    parts.push('<text class="vlab" x="' + vx((1 + VOLS[0].chapters) / 2).toFixed(1) + '" y="16" text-anchor="middle">' +
       VOLS[0].name + ' · ' + VOLS[0].chapters + ' 章</text>');
-    parts.push('<text class="vlab" x="' + r1(vx((VOLS[0].chapters + 1 + TOTAL) / 2)) + '" y="16" text-anchor="middle">' +
+    parts.push('<text class="vlab" x="' + vx((VOLS[0].chapters + 1 + TOTAL) / 2).toFixed(1) + '" y="16" text-anchor="middle">' +
       VOLS[1].name + ' · ' + actualChapters(VOLS[1]) + ' 章</text>');
+    return parts.join("");
+  }
 
-    const top = [], bot = [];
-    for(let p = 1; p <= TOTAL; p++){
-      top.push([vx(p), vy(VALS[p-1])]);
-      bot.push([vx(p), vy(0)]);
+  function drawCurve(){
+    axisEl.innerHTML = drawAxis();
+    if(chart3d){
+      chart3d.setLayers([{
+        id: who,
+        color: WASH[who],
+        ink: WHOS[who][1],
+        x0: vx(1),
+        x1: vx(TOTAL),
+        top: VALS.map(v => vy(v)),
+        bottom: VALS.map(() => vy(0))
+      }]);
+      chart3d.setDots(evs.map(e => {
+        const p = posOf(e);
+        return {x: vx(p), y: vy(VALS[p-1]), color: WHOS[who][1]};
+      }));
     }
-    const dTop = smoothPts(top);
-    const botRev = bot.slice().reverse();
-    const dBot = smoothPts(botRev);
-    const d = dTop + "L" + r1(botRev[0][0]) + " " + r1(botRev[0][1]) +
-      dBot.replace(/^M[^C]*/, "") + "Z";
-    parts.push('<path class="band" data-who="' + who + '" d="' + d + '" fill="url(#c-' + who +
-      ')" fill-opacity="1" stroke="none"/>');
-
-    evs.forEach(e => {
-      const p = posOf(e);
-      parts.push('<circle class="evdot" cx="' + r1(vx(p)) + '" cy="' + r1(vy(VALS[p-1])) +
-        '" r="3.2" fill="#fff" stroke="' + VIVID[who] + '" stroke-width="1.8"/>');
-    });
-
-    parts.push('<line class="guide" id="curveGuide" y1="' + VT + '" y2="' + r1(vy(0)) + '"/>');
-    svg.innerHTML = parts.join("");
-    svg.setAttribute("aria-label", name + "的关系温度面积图，只展示当前人物；横轴为两卷连续章位");
+    canvas.setAttribute("aria-label", name + "的关系温度面积图，只展示当前人物；横轴为两卷连续章位");
   }
 
   function lastFor(p){
@@ -313,13 +304,13 @@
   }
 
   function showCurveTip(clientX, clientY){
-    const r = svg.getBoundingClientRect();
+    const r = canvas.getBoundingClientRect();
     const raw = (clientX - r.left) / r.width * VW;
     let p = Math.round((raw - VL) / (VW - VL - VR) * (TOTAL - 1) + 1);
     p = Math.max(1, Math.min(TOTAL, p));
 
     const g = document.getElementById("curveGuide");
-    if(g){ g.setAttribute("x1", r1(vx(p))); g.setAttribute("x2", r1(vx(p))); g.classList.add("on"); }
+    if(g){ g.setAttribute("x1", vx(p).toFixed(1)); g.setAttribute("x2", vx(p).toFixed(1)); g.classList.add("on"); }
 
     const ev = lastFor(p);
     let state = "尚未出场", detail = "";
@@ -330,7 +321,7 @@
     }
     const val = VALS[p-1];
     curveTip.innerHTML = '<h4>' + labelAt(p) + '</h4>' +
-      '<div><i style="background:' + VIVID[who] + '"></i><b>' + name + '</b><span>' + state +
+      '<div><i style="background:' + WHOS[who][1] + '"></i><b>' + name + '</b><span>' + state +
       (detail ? " · " + detail : "") + '</span></div>' +
       '<div class="sum"><span>她的温度</span><b>' + val.toFixed(1) + '</b></div>';
     curveTip.classList.add("on");
@@ -352,12 +343,25 @@
     if(g) g.classList.remove("on");
   }
 
-  svg.addEventListener("pointermove", ev => showCurveTip(ev.clientX, ev.clientY));
-  svg.addEventListener("pointerdown", ev => showCurveTip(ev.clientX, ev.clientY));
-  svg.addEventListener("pointerleave", ev => { if(ev.pointerType !== "touch") hideCurveTip(); });
+  canvas.addEventListener("pointermove", ev => showCurveTip(ev.clientX, ev.clientY));
+  canvas.addEventListener("pointerdown", ev => showCurveTip(ev.clientX, ev.clientY));
+  canvas.addEventListener("pointerleave", ev => { if(ev.pointerType !== "touch") hideCurveTip(); });
   document.addEventListener("pointerdown", ev => { if(!curvePanel.contains(ev.target)) hideCurveTip(); }, true);
 
   drawCurve();
+
+  Chart3D.mount(canvas, {width: VW, height: VH}).then(engine => {
+    chart3d = engine;
+    curveNote.textContent = "";
+    curveNote.setAttribute("aria-hidden", "true");
+    curveNote.classList.add("gone");
+    drawCurve();
+  }).catch(err => {
+    console.warn("面积图未能加载：", err);
+    [canvas, axisEl, curveOverlay].forEach(el => { el.style.display = "none"; });
+    curveNote.classList.add("err");
+    curveNote.textContent = "面积图需要联网加载 Three.js，且浏览器要支持 WebGL。";
+  });
 
   // 时间线
   const tl = document.getElementById("tl");
@@ -387,7 +391,7 @@
   });
 
   function kindColor(k){
-    return {meet:"#c2708c", close:"#c2708c", letter:"#8a7fb0", reveal:"#8a7fb0", break:"#b0372b", help:"#4a8c7a", loss:"#bdb2a3"}[k] || "#c2708c";
+    return {meet:"#c49a45", close:"#b05063", letter:"#5f9187", reveal:"#6f5a7a", break:"#b4513a", help:"#4a8c7a", loss:"#bdb2a3"}[k] || "#c49a45";
   }
 })();
 </script>
