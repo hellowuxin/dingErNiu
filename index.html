@@ -19,11 +19,24 @@
   .src{font-size:12.5px;color:var(--muted);text-align:right;line-height:1.9;border-left:2px solid var(--line);padding-left:14px}
   .src a{color:#a8456b;text-decoration:none;border-bottom:1px dashed #e2c6d2}
 
+  .volbar{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:10px 0 8px}
+  .volbar button{font:inherit;font-size:12.8px;color:#5b5347;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:7px 14px;cursor:pointer;display:inline-flex;align-items:baseline;gap:8px;transition:.18s}
+  .volbar button:hover{border-color:#c9b79a;color:#2b2721}
+  .volbar button small{font-size:10.5px;color:#a3988a;letter-spacing:.02em}
+  .volbar button.on{background:var(--ink);border-color:var(--ink);color:#fdf8ef}
+  .volbar button.on small{color:#d8cbb5}
+  .volmeta{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:12.4px;color:var(--muted);
+    min-height:24px;margin:0 0 14px}
+  .volmeta b{color:var(--ink);font-size:13.2px;font-weight:600}
+  .volmeta .sep{width:1px;height:11px;background:var(--line)}
+  .volmeta .dim{color:#a3988a}
+
   .bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0 14px;
     background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
   .bar label{font-size:12.5px;color:var(--muted)}
   .bar input[type=range]{flex:1;min-width:180px;accent-color:#a8456b}
-  .bar b{font-variant-numeric:tabular-nums;color:var(--ink)}
+  .bar b{font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
   .chips{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}
   .chip{font-size:11.5px;padding:3px 9px;border-radius:999px;background:#f6f1e7;border:1px solid #e8dfcd;color:#6b6155}
 
@@ -42,41 +55,64 @@
   #chart{width:100%;height:auto;display:block;margin-top:2px;touch-action:manipulation}
   .swipe{display:none;text-align:center;font-size:11.5px;color:#b3a89a;padding:4px 0 2px}
   .grid{stroke:#f4ecdd;stroke-width:1}
+  .vline{stroke:#cdbda5;stroke-width:1;stroke-dasharray:4 5;opacity:.85}
+  .vlab{font-size:10.5px;fill:#8a7f72;letter-spacing:.08em}
   .ylab{font-size:10.5px;fill:#b3a89a}
   .xlab{font-size:10.5px;fill:#b3a89a}
   .band{transition:opacity .18s}
   .band.dim{opacity:.18}
+  .evdot{pointer-events:none}
   .guide{stroke:#c8b9a4;stroke-width:1;stroke-dasharray:3 4;opacity:0;transition:opacity .12s}
   .guide.on{opacity:1}
 
   .tip{position:absolute;pointer-events:none;background:#fffdfa;border:1px solid var(--line);
     border-radius:12px;box-shadow:0 10px 26px rgba(70,55,30,.14);padding:10px 12px;font-size:12.4px;
-    min-width:190px;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;z-index:20}
+    min-width:210px;max-width:300px;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;z-index:20}
   .tip.on{opacity:1;transform:none}
   .tip h4{margin:0 0 6px;font-size:12.5px;color:#a8456b;font-weight:600}
-  .tip div{display:flex;gap:7px;align-items:baseline;margin:2px 0;color:#4a443c}
+  .tip div{display:flex;gap:7px;align-items:baseline;margin:3px 0;color:#4a443c;line-height:1.5}
   .tip i{width:7px;height:7px;border-radius:50%;flex:none;margin-top:5px}
-  .tip b{font-weight:600;color:#2b2721}
+  .tip b{font-weight:600;color:#2b2721;white-space:nowrap}
   .tip span{color:#8a7f72;font-size:11.5px}
+
+  .volcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+  .volcard{text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;padding:16px 19px 15px;box-shadow:0 8px 24px rgba(90,72,42,.05);cursor:pointer;transition:.18s}
+  .volcard:hover{border-color:#c9b79a;transform:translateY(-1px)}
+  .volcard:focus-visible{outline:2px solid #a8456b;outline-offset:2px}
+  .volcard.on{border-color:#c9a98a;box-shadow:0 10px 28px rgba(90,72,42,.1)}
+  .volcard .tag{font-size:10.5px;letter-spacing:.16em;color:#a8456b;margin-bottom:2px}
+  .volcard h3{font-family:"Songti SC","STSong",serif;font-size:18px;margin:0 0 5px;font-weight:600}
+  .volcard p{margin:0;font-size:12.8px;color:#6b6155;line-height:1.75}
+  .volcard .stats{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:#a3988a;
+    border-top:1px dashed #f0e8db;margin-top:10px;padding-top:8px}
+  .volcard .stats b{color:#5b5347;font-weight:600}
 
   .who{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;
     box-shadow:0 8px 24px rgba(90,72,42,.06)}
   .who h2{font-family:"Songti SC","STSong",serif;font-size:19px;margin:0 0 2px}
   .who-sub{font-size:12.5px;color:var(--muted);margin:0 0 12px}
-  .who dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px 24px;margin:0}
+  .who dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px 24px;margin:0}
   .who dl>div{display:flex;gap:10px;font-size:12.8px;line-height:1.65;border-top:1px dashed #f0e8db;padding-top:8px}
   .who dt{font-weight:600;color:#2b2721;white-space:nowrap;min-width:52px}
+  .who dt .vtag{display:inline-block;font-size:9.5px;font-weight:400;letter-spacing:.04em;color:#a3988a;
+    border:1px solid #e8dfcd;border-radius:999px;padding:0 5px;margin-left:5px;vertical-align:1px}
   .who dd{margin:0;color:#5b5347}
   footer{margin-top:22px;font-size:12px;color:#a3988a;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}
 
+  @media (max-width:860px){
+    .volcards{grid-template-columns:1fr}
+  }
   @media (max-width:760px){
     .wrap{padding:22px 14px 40px}
     h1{font-size:25px}
     .src{text-align:left;border-left:none;padding-left:0}
     .chips{margin-left:0}
     .chart-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-    #chart{min-width:820px}
+    #chart{min-width:900px}
     .swipe{display:block}
+    .who dl{grid-template-columns:1fr}
+    .tip{max-width:240px}
   }
 </style>
 </head>
@@ -86,50 +122,52 @@
     <div>
       <div class="kicker">《剑烛大荒》· 爱潜水的乌贼</div>
       <h1>美人线 · 关系温度
-        <small>丁松言与五位女性 · 第一至六十章 · 43 个转折</small>
+        <small>丁松言与五位女性 · 两卷 <span id="nChapters">—</span> 章 · <span id="nEvents">—</span> 个转折</small>
       </h1>
     </div>
     <div class="src">
       <b>读法</b>　横轴是章；每层颜色＝一个人的“温度”<br>
       <b>高度</b>　叠起来是这一章的情感总量<br>
-      <b>鼠标移入</b>　看这一章五个人的状态
+      <b>悬停 / 轻点</b>　看这一章五个人的状态
     </div>
   </div>
+
+  <div class="volbar" id="volbar" role="group" aria-label="选择卷">
+    <button type="button" data-view="1">第一卷<small>60 章</small></button>
+    <button type="button" data-view="2">第二卷<small>117 章</small></button>
+    <button type="button" data-view="all">两卷合看<small>178 章位</small></button>
+  </div>
+  <div class="volmeta" id="volmeta"></div>
 
   <div class="bar">
-    <label for="spoil">看到第</label>
-    <input id="spoil" type="range" min="1" max="60" value="60">
-    <b><span id="spoilv">60</span> 章</b>
+    <label for="spoil">看到</label>
+    <input id="spoil" type="range" min="1" max="178" value="178">
+    <b><span id="spoilv">—</span> 章</b>
     <div class="chips">
-      <span class="chip">每层厚度＝该人在这一章的冷热</span>
+      <span class="chip" id="evchip">每层厚度＝该人在这一章的冷热</span>
+      <span class="chip">悬停图例看个人节点</span>
     </div>
   </div>
 
-  <section class="panel">
+  <section class="panel" id="panel">
     <div class="legend" id="legend"></div>
-    <div class="chart-scroll"><svg id="chart" viewBox="0 0 1240 520"></svg></div>
-    <div class="swipe">← 左右滑动看完整 60 章 →</div>
-    <div class="tip" id="tip"></div>
+    <div class="chart-scroll"><svg id="chart" viewBox="0 0 1240 560" role="img" aria-label="五位女性与丁松言的关系温度堆叠面积图"></svg></div>
+    <div class="swipe">← 左右滑动看完整章轴 →</div>
+    <div class="tip" id="tip" aria-live="polite"></div>
   </section>
+
+  <section class="volcards" id="volcards"></section>
 
   <section class="who">
     <h2>他们是谁</h2>
-    <p class="who-sub">这五位身边反复出现、但不在图上的人，按出场先后排。</p>
-    <dl>
-      <div><dt>严长青</dt><dd>甄府地牢里的“贵客”，擅术数，传丁松言秘法，末章被反杀。</dd></div>
-      <div><dt>甄千帆</dt><dd>甄家老太爷，法境宗师，囚严长青，第 59 章自尽。</dd></div>
-      <div><dt>任右阳</dt><dd>真灵宗真传，屡次相护，为救他而死，“死而为神”。</dd></div>
-      <div><dt>陶问书</dt><dd>宵明宗宗主，一品宗师，郑朱曦之母，第 56 章收他为徒。</dd></div>
-      <div><dt>陈羽亮</dt><dd>小船帮幡主，前身之死与《秘传山海经》旧案的幕后。</dd></div>
-      <div><dt>马寒江</dt><dd>小船帮帮主，第 49 章随覆舟派夜袭甄府。</dd></div>
-      <div><dt>戴蜃</dt><dd>覆舟派邪道，九狱榜恶神，第 59 章被诛。</dd></div>
-      <div><dt>丁松言</dt><dd>主角。现代创业者穿越，记忆全无，最后服下浑沌、六足四翼。</dd></div>
-    </dl>
+    <p class="who-sub">这五位身边反复出现、但不在图上的人，按出场先后排；卷标表示第一次成为关键人物的位置。</p>
+    <dl id="cast"></dl>
   </section>
 
   <footer>
     本页为静态单文件（数据来自 <code>data.js</code>），不含小说正文；事件依据正文归纳。<br>
-    每层高度是把「相遇/亲近/揭示/决裂/退场」折算成 0–5 的温度后逐章保持的结果，属于示意，不是原文数据。
+    每层高度是把「相遇/亲近/书信/揭示/决裂/相助/退场」折算成 0–5 的温度后逐章保持的结果，属于示意，不是原文数据。<br>
+    第二卷第 108、109 章为两更合一，章轴按章号保留 109 的位置；「两卷合看」的横轴是连续章位，点提示里会标出卷次。
   </footer>
 </div>
 
@@ -137,44 +175,122 @@
 <script>
 (function(){
   "use strict";
-  const {EVENTS, WHOS} = window.STORY_DATA;
+  const {VOLS, EVENTS, WHOS, IDENT, CAST} = window.STORY_DATA;
   const ORDER = ["qy","mu","nuan","qing","zheng"];
   const VIVID = {qy:"#e0567d", mu:"#cf8a45", nuan:"#c0326a", qing:"#7c6bd0", zheng:"#2f8fa3"};
-  const SCORE = {meet:3, close:4.2, help:4, reveal:2.4, break:1.5, loss:1};
+  const SCORE = {meet:3, close:4.2, help:4, letter:2.4, reveal:2.4, break:1.5, loss:1};
+  const KIND = {meet:"初识", close:"亲近", help:"相助", letter:"书信", reveal:"揭示", break:"决裂", loss:"退场"};
+  const VOL_BY = Object.fromEntries(VOLS.map(v => [v.id, v]));
+  const ALL_TOTAL = VOLS.reduce((s, v) => s + v.chapters, 0);
 
-  const W = 1240, H = 520, L = 46, R = 24, T = 26, B = 40;
+  const W = 1240, H = 560, L = 54, R = 28, T = 38, B = 54;
   const chart = document.getElementById("chart");
   const legend = document.getElementById("legend");
   const tip = document.getElementById("tip");
+  const panel = document.getElementById("panel");
   const spoil = document.getElementById("spoil");
   const spoilv = document.getElementById("spoilv");
-  let focused = null, maxCh = 60;
+  const volbar = document.getElementById("volbar");
+  const volmeta = document.getElementById("volmeta");
+  const volcards = document.getElementById("volcards");
+  const castEl = document.getElementById("cast");
+  const evchip = document.getElementById("evchip");
+  const nEvents = document.getElementById("nEvents");
+  const nChapters = document.getElementById("nChapters");
 
-  const x = ch => L + (ch - 1) / 59 * (W - L - R);
-  const y = v => H - B - (v / 19) * (H - T - B);
+  let view = "all";
+  let maxCh = ALL_TOTAL;
+  let focused = null;
+  let cur = null;
+  let revealRect = null, revealShown = 0, revealRaf = 0;
+  const seen = {1:60, 2:118, all:ALL_TOTAL};
 
-  /* ---- 每章的温度：沿用上一条事件的分值 ---- */
-  function series(){
+  nEvents.textContent = EVENTS.length;
+  nChapters.textContent = VOLS.reduce((s, v) => s + actualChapters(v), 0);
+
+  function byPos(a, b){ return (a.vol - b.vol) || (a.ch - b.ch); }
+  function viewTotal(v = view){ return v === "all" ? ALL_TOTAL : VOL_BY[+v].chapters; }
+  function viewEvents(v = view){ return v === "all" ? EVENTS : EVENTS.filter(e => e.vol === +v); }
+  function posOf(e){ return e.vol === 1 ? e.ch : VOLS[0].chapters + e.ch; }
+  function eventPos(e, v){ return v === "all" ? posOf(e) : e.ch; }
+  function clamp(n, a, b){ return Math.min(b, Math.max(a, n)); }
+  function volName(v){ return VOL_BY[+v].name; }
+  function mergedAt(vol, ch){
+    return (VOL_BY[vol].merged || []).find(r => ch >= r[0] && ch <= r[1]) || null;
+  }
+  function actualChapters(v){
+    return v.chapters - (v.merged || []).reduce((n, r) => n + (r[1] - r[0]), 0);
+  }
+  function chapterText(vol, ch){
+    const m = mergedAt(vol, ch);
+    return (m && ch === m[1]) ? m[0] + "–" + m[1] : String(ch);
+  }
+  function chapterLabel(vol, ch){
+    const m = mergedAt(vol, ch);
+    return (m && ch === m[1]) ? "第 " + m[0] + "–" + m[1] + " 章（两更合一）" : "第 " + ch + " 章";
+  }
+  function chapLabel(e){
+    if(view === "all" || e.vol !== +view) return (e.vol === 1 ? "卷一" : "卷二") + "·" + chapterText(e.vol, e.ch);
+    return chapterLabel(e.vol, e.ch);
+  }
+  function chapLabelAt(p){
+    if(view === "all"){
+      return p <= VOLS[0].chapters ? "卷一 · " + chapterLabel(1, p) : "卷二 · " + chapterLabel(2, p - VOLS[0].chapters);
+    }
+    return chapterLabel(+view, p);
+  }
+  function shortName(k){ return WHOS[k][0].split(" → ")[0]; }
+  function identOf(id, vol, ch){
+    const list = IDENT[id] || [];
+    const hit = list.find(r => r[0] === vol && ch >= r[1] && ch <= r[2]);
+    return hit ? hit[3] : (list[0] ? list[0][3] : "");
+  }
+
+  /* ---- 每章温度：本卷内沿用上一条事件；跨卷时从上一卷末值接着走 ---- */
+  function series(v){
+    const total = viewTotal(v);
+    const evs = viewEvents(v);
     const out = {};
     ORDER.forEach(k => {
-      const evs = EVENTS.filter(e => e.who === k).sort((a,b) => a.ch - b.ch);
-      const raw = new Array(60).fill(0);
-      let v = 0;
-      for(let i = 0; i < 60; i++){
-        const ch = i + 1;
-        evs.forEach(e => { if(e.ch === ch) v = SCORE[e.kind]; });
-        raw[i] = v;
+      const raw = new Array(total).fill(0);
+      let val = 0;
+      if(v !== "all"){
+        const prev = EVENTS.filter(e => e.who === k && e.vol < +v).sort(byPos).pop();
+        if(prev) val = SCORE[prev.kind];
+      }
+      const own = evs.filter(e => e.who === k).sort(byPos);
+      let j = 0;
+      for(let i = 0; i < total; i++){
+        const pos = i + 1;
+        while(j < own.length && eventPos(own[j], v) === pos){
+          val = SCORE[own[j].kind];
+          j++;
+        }
+        raw[i] = val;
       }
       // [1,2,1] 平滑一次：台阶变成缓坡，跨章过渡更自然
-      const arr = raw.map((_, i) => {
+      out[k] = raw.map((_, i) => {
         const a = raw[i-1] ?? raw[i], b = raw[i], c = raw[i+1] ?? raw[i];
         return (a + 2*b + c) / 4;
       });
-      out[k] = {vals: arr, evs};
     });
     return out;
   }
-  const DATA = series();
+
+  function stack(vals, total){
+    const cum = ORDER.map(() => new Array(total).fill(0));
+    const running = new Array(total).fill(0);
+    ORDER.forEach((k, idx) => {
+      for(let i = 0; i < total; i++){ running[i] += vals[k][i]; cum[idx][i] = running[i]; }
+    });
+    return cum;
+  }
+
+  function yMaxFor(cum, total){
+    let peak = 0;
+    for(let i = 0; i < total; i++) peak = Math.max(peak, cum[cum.length - 1][i]);
+    return Math.max(10, Math.ceil(peak / 5) * 5);
+  }
 
   /* 单调三次样条，只用于把阶跃画成柔和曲线 */
   function smoothPts(pts){
@@ -204,124 +320,306 @@
     return d;
   }
 
-  function build(){
-    // 逐章累积（平滑后的值再累加，保证每层不为负）
-    const cum = ORDER.map(() => new Array(60).fill(0));
-    let running = new Array(60).fill(0);
-    ORDER.forEach((k, idx) => {
-      for(let i = 0; i < 60; i++){ running[i] += DATA[k].vals[i]; cum[idx][i] = running[i]; }
-    });
-    return cum;
+  function xTicks(total){
+    if(view === "all") return [1,20,40,60,80,100,120,140,160,total];
+    if(total <= 60) return [1,11,21,31,41,51,60];
+    return [1,21,41,61,81,101,118];
   }
-  const CUM = build();
+
+  function revealWidth(pos){
+    if(!cur) return 0;
+    if(pos <= 1) return 2;
+    return Math.max(2, cur.x(Math.min(pos, cur.total)) - L);
+  }
 
   function draw(){
+    cancelAnimationFrame(revealRaf); revealRaf = 0;
+    const total = viewTotal();
+    const vals = series(view);
+    const cum = stack(vals, total);
+    const yMax = yMaxFor(cum, total);
+    const x = p => L + (total === 1 ? 0 : (p - 1) / (total - 1) * (W - L - R));
+    const y = v => H - B - (v / yMax) * (H - T - B);
+    cur = {vals, cum, total, yMax, x, y, evs:viewEvents(view), view};
+
     const parts = [];
     parts.push('<defs>' + ORDER.map(k => {
       const c = VIVID[k];
       return '<linearGradient id="b-' + k + '" x1="0" y1="0" x2="0" y2="1">' +
         '<stop offset="0%" stop-color="' + c + '"/>' +
         '<stop offset="100%" stop-color="' + c + '" stop-opacity=".72"/></linearGradient>';
-    }).join("") + '</defs>');
+    }).join("") +
+      '<clipPath id="revealClip"><rect id="revealRect" x="' + L + '" y="' + T +
+      '" width="' + revealWidth(maxCh).toFixed(1) + '" height="' + (H - T - B) + '"/></clipPath></defs>');
 
-    // 网格
-    for(let v = 0; v <= 15; v += 5){
+    for(let v = 0; v <= yMax; v += 5){
       parts.push('<line class="grid" x1="' + L + '" y1="' + y(v).toFixed(1) + '" x2="' + (W-R) + '" y2="' + y(v).toFixed(1) + '"/>');
       parts.push('<text class="ylab" x="' + (L-8) + '" y="' + (y(v)+4).toFixed(1) + '" text-anchor="end">' + v + '</text>');
     }
-    for(let ch = 1; ch <= 60; ch += 10){
-      parts.push('<text class="xlab" x="' + x(ch).toFixed(1) + '" y="' + (H-16) + '" text-anchor="middle">' + ch + '</text>');
-    }
-    parts.push('<text class="xlab" x="' + (W-R) + '" y="' + (H-2) + '" text-anchor="end">章</text>');
+    parts.push('<text class="ylab" x="' + L + '" y="' + (T-12) + '">关系温度</text>');
 
-    // 从最上层往下画：每层 = 上边界到自身边界
-    const upto = Math.max(1, maxCh);
+    xTicks(total).forEach(p => {
+      const anchor = p === 1 ? "start" : (p === total ? "end" : "middle");
+      parts.push('<text class="xlab" x="' + x(p).toFixed(1) + '" y="' + (H-20) + '" text-anchor="' + anchor + '">' + p + '</text>');
+    });
+    parts.push('<text class="xlab" x="' + (W-R) + '" y="' + (H-2) + '" text-anchor="end">' + (view === "all" ? "连续章位" : "章") + '</text>');
+
+    if(view === "all"){
+      const bx = x(VOLS[0].chapters + 0.5).toFixed(1);
+      parts.push('<line class="vline" x1="' + bx + '" y1="' + (T-6) + '" x2="' + bx + '" y2="' + (H-B) + '"/>');
+      parts.push('<text class="vlab" x="' + x((1 + VOLS[0].chapters) / 2).toFixed(1) + '" y="18" text-anchor="middle">' + VOLS[0].name + ' · ' + actualChapters(VOLS[0]) + ' 章</text>');
+      parts.push('<text class="vlab" x="' + x((VOLS[0].chapters + 1 + total) / 2).toFixed(1) + '" y="18" text-anchor="middle">' + VOLS[1].name + ' · ' + actualChapters(VOLS[1]) + ' 章</text>');
+    }
+
+    // 先画完整图层，再用 clip 控制揭开长度；拖滑杆只改 clip，不重算路径
+    const bandParts = [];
     for(let idx = ORDER.length - 1; idx >= 0; idx--){
       const k = ORDER[idx];
       const topPts = [], botPts = [];
-      for(let ch = 1; ch <= upto; ch++){
-        topPts.push([x(ch), y(CUM[idx][ch-1])]);
-        botPts.push([x(ch), y(idx ? CUM[idx-1][ch-1] : 0)]);
+      for(let p = 1; p <= total; p++){
+        topPts.push([x(p), y(cum[idx][p-1])]);
+        botPts.push([x(p), y(idx ? cum[idx-1][p-1] : 0)]);
       }
-      if(topPts.length < 2) continue;
       const dTop = smoothPts(topPts);
-      const dBot = smoothPts(botPts.slice().reverse());
-      // 用直线连接底部（反向）形成闭合面
-      const d = dTop + "L" + botPts[botPts.length-1][0].toFixed(1) + " " +
-        y(idx ? CUM[idx-1][upto-1] : 0).toFixed(1) + " " + dBot.replace(/^M[^C]*/, "") +
-        "Z";
-      parts.push('<path class="band" data-who="' + k + '" d="' + d +
+      const botRev = botPts.slice().reverse();
+      const dBot = smoothPts(botRev);
+      const d = dTop + "L" + botRev[0][0].toFixed(1) + " " + botRev[0][1].toFixed(1) +
+        dBot.replace(/^M[^C]*/, "") + "Z";
+      const dim = focused && focused !== k ? " dim" : "";
+      bandParts.push('<path class="band' + dim + '" data-who="' + k + '" d="' + d +
         '" fill="url(#b-' + k + ')" fill-opacity="1" stroke="none"/>');
     }
 
-    // 悬停竖线
+    if(focused){
+      const idx = ORDER.indexOf(focused);
+      const evs = (cur.evs || []).filter(e => e.who === focused).sort(byPos);
+      evs.forEach(e => {
+        const p = eventPos(e, view);
+        bandParts.push('<circle class="evdot" cx="' + x(p).toFixed(1) + '" cy="' + y(cum[idx][p-1]).toFixed(1) +
+          '" r="3.4" fill="#fff" stroke="' + VIVID[focused] + '" stroke-width="1.8"/>');
+      });
+    }
+
+    parts.push('<g clip-path="url(#revealClip)">' + bandParts.join("") + '</g>');
     parts.push('<line class="guide" id="guide" y1="' + T + '" y2="' + (H-B) + '"/>');
     chart.innerHTML = parts.join("");
+    revealRect = document.getElementById("revealRect");
+    revealShown = revealWidth(maxCh);
+    if(revealRect) revealRect.setAttribute("width", revealShown.toFixed(1));
+    updateAria();
+  }
+
+  function updateAria(){
+    chart.setAttribute("aria-label",
+      (view === "all" ? "两卷合看" : volName(view)) + "，五位女性与丁松言的关系温度堆叠面积图，看到" +
+      (view === "all" ? "第 " + maxCh + " 个章位" : "第 " + maxCh + " 章"));
+  }
+
+  function updateReveal(animate = true){
+    if(!cur || !revealRect) return;
+    const target = revealWidth(maxCh);
+    cancelAnimationFrame(revealRaf);
+    revealRaf = 0;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(!animate || reduce || Math.abs(target - revealShown) < 0.5){
+      revealShown = target;
+      revealRect.setAttribute("width", target.toFixed(1));
+      return;
+    }
+    const start = revealShown;
+    const t0 = performance.now();
+    const dur = 140;
+    function step(now){
+      const k = Math.max(0, Math.min(1, (now - t0) / dur));
+      const e = 1 - Math.pow(1 - k, 3);
+      revealShown = start + (target - start) * e;
+      revealRect.setAttribute("width", revealShown.toFixed(1));
+      if(k < 1){ revealRaf = requestAnimationFrame(step); }
+      else { revealRaf = 0; }
+    }
+    revealRaf = requestAnimationFrame(step);
   }
 
   /* ---- 图例 ---- */
   ORDER.forEach(k => {
     const a = document.createElement("a");
     a.href = "story.html?who=" + k;
+    a.title = WHOS[k][0] + " · 点开看完整时间线";
     a.innerHTML = '<i style="background:' + VIVID[k] + '"></i>' + WHOS[k][0] + '<span class="go">→</span>';
     a.addEventListener("pointerenter", () => highlight(k));
     a.addEventListener("pointerleave", () => highlight(null));
     legend.appendChild(a);
   });
+
   function highlight(k){
-    document.querySelectorAll("#chart .band").forEach(b =>
-      b.classList.toggle("dim", !!k && b.dataset.who !== k));
+    focused = k;
+    hideTip();
     document.querySelectorAll("#legend a").forEach((a, i) =>
       a.classList.toggle("on", !!k && ORDER[i] === k));
+    draw();
+  }
+
+  /* ---- 最近的节点 ---- */
+  function lastEvent(k, p){
+    const all = EVENTS.filter(e => e.who === k).sort(byPos);
+    if(view === "all") return all.filter(e => posOf(e) <= p).pop() || null;
+    const inVol = all.filter(e => e.vol === +view && e.ch <= p).pop();
+    if(inVol) return inVol;
+    return all.filter(e => e.vol < +view).pop() || null;
   }
 
   /* ---- 悬停提示 ---- */
-  const panel = document.querySelector(".panel");
-  chart.addEventListener("mousemove", ev => {
+  function showTip(clientX, clientY){
+    if(!cur) return;
     const r = chart.getBoundingClientRect();
-    const px = (ev.clientX - r.left) / r.width * W;
-    let ch = Math.round((px - L) / (W - L - R) * 59 + 1);
-    ch = Math.min(60, Math.max(1, ch));
-    if(ch > maxCh) ch = maxCh;
+    const px = (clientX - r.left) / r.width * W;
+    let p = Math.round((px - L) / (W - L - R) * (cur.total - 1) + 1);
+    p = clamp(p, 1, cur.total);
+    if(p > maxCh) p = maxCh;
 
     const g = document.getElementById("guide");
-    if(g){ g.setAttribute("x1", x(ch)); g.setAttribute("x2", x(ch)); g.classList.add("on"); }
+    if(g){ g.setAttribute("x1", cur.x(p)); g.setAttribute("x2", cur.x(p)); g.classList.add("on"); }
 
     const rows = ORDER.map(k => {
-      const ev = DATA[k].evs.filter(e => e.ch <= ch).pop();
-      const v = DATA[k].vals[ch-1];
-      return '<div><i style="background:' + VIVID[k] + '"></i><b>' +
-        WHOS[k][0].split(" → ")[0] + '</b><span>' +
-        (ev ? (v >= 3.6 ? "亲近" : v >= 2.8 ? "相识" : v >= 1.8 ? "疏离" : "冷淡") +
-          " · " + ev.title + "（第" + ev.ch + "章）" : "尚未出场") +
-        '</span></div>';
+      const ev = lastEvent(k, p);
+      const val = cur.vals[k][p-1];
+      let state, detail = "";
+      if(!ev){
+        state = "尚未出场";
+      } else if(view !== "all" && ev.vol !== +view){
+        state = "本卷未出场";
+        detail = "上次 " + chapLabel(ev) + " · " + ev.title;
+      } else {
+        const gap = p - (view === "all" ? posOf(ev) : ev.ch);
+        if(gap > 15){
+          state = "久未出场";
+          detail = "上次 " + chapLabel(ev) + " · " + ev.title;
+        } else {
+          state = KIND[ev.kind];
+          detail = ev.title + "（" + chapLabel(ev) + "）";
+        }
+      }
+      return '<div><i style="background:' + VIVID[k] + '"></i><b>' + shortName(k) + '</b><span>' +
+        state + (detail ? " · " + detail : "") + '</span></div>';
     }).join("");
-    tip.innerHTML = '<h4>第 ' + ch + ' 章</h4>' + rows;
+    tip.innerHTML = '<h4>' + chapLabelAt(p) + '</h4>' + rows;
     tip.classList.add("on");
 
     const pr = panel.getBoundingClientRect();
-    let left = ev.clientX - pr.left + 16;
-    if(left + 210 > pr.width) left = ev.clientX - pr.left - 226;
-    tip.style.left = Math.max(8, left) + "px";
-    tip.style.top = (ev.clientY - pr.top + 12) + "px";
-  });
-  chart.addEventListener("mouseleave", () => {
+    let left = clientX - pr.left + 16;
+    if(left + 300 > pr.width) left = clientX - pr.left - 312;
+    left = clamp(left, 8, Math.max(8, pr.width - (tip.offsetWidth || 240) - 8));
+    let top = clientY - pr.top + 14;
+    if(top + (tip.offsetHeight || 160) > pr.height) top = Math.max(8, clientY - pr.top - (tip.offsetHeight || 160) - 12);
+    tip.style.left = left + "px";
+    tip.style.top = top + "px";
+  }
+
+  function hideTip(){
     tip.classList.remove("on");
     const g = document.getElementById("guide");
     if(g) g.classList.remove("on");
+  }
+
+  chart.addEventListener("pointermove", ev => showTip(ev.clientX, ev.clientY));
+  chart.addEventListener("pointerdown", ev => showTip(ev.clientX, ev.clientY));
+  chart.addEventListener("pointerleave", ev => { if(ev.pointerType !== "touch") hideTip(); });
+  document.addEventListener("pointerdown", ev => {
+    if(!panel.contains(ev.target) && !legend.contains(ev.target)) hideTip();
+  }, true);
+
+  /* ---- 卷 / 防剧透 ---- */
+  function mergedNote(v){
+    return (v.merged || []).map(r => '第 ' + r[0] + '、' + r[1] + ' 章两更合一').join('；');
+  }
+
+  function updateMeta(){
+    const n = view === "all" ? EVENTS.length : EVENTS.filter(e => e.vol === +view).length;
+    if(view === "all"){
+      volmeta.innerHTML = '<b>两卷合看</b><span class="sep"></span><span>' + VOLS[0].name + ' ' + actualChapters(VOLS[0]) + ' 章 ＋ ' +
+        VOLS[1].name + ' ' + actualChapters(VOLS[1]) + ' 章</span>' +
+        '<span class="sep"></span><span>' + n + ' 个转折</span>' +
+        '<span class="dim">' + mergedNote(VOLS[1]) + '，章轴按章号保留 109 的位置</span>';
+    } else {
+      const v = VOL_BY[+view];
+      volmeta.innerHTML = '<b>' + v.name + ' · ' + v.title + '</b><span class="sep"></span><span>第 1–' + v.chapters + ' 章</span>' +
+        '<span class="sep"></span><span>' + n + ' 个转折</span>' +
+        ((v.merged || []).length ? '<span class="dim">' + mergedNote(v) + '</span>' : '');
+    }
+    evchip.textContent = (view === "all" ? "两卷" : volName(view)) + ' · ' + n + ' 个转折';
+  }
+
+  function updateCards(){
+    volcards.querySelectorAll(".volcard").forEach(card => {
+      card.classList.toggle("on", card.dataset.view === view);
+      card.setAttribute("aria-pressed", card.dataset.view === view ? "true" : "false");
+    });
+    volbar.querySelectorAll("button").forEach(btn => {
+      const on = btn.dataset.view === view;
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function apply(animate = true){
+    maxCh = clamp(+spoil.value, 1, viewTotal());
+    seen[view] = maxCh;
+    spoilv.textContent = view === "all"
+      ? (maxCh <= VOLS[0].chapters ? "卷一 " + chapterText(1, maxCh) : "卷二 " + chapterText(2, maxCh - VOLS[0].chapters))
+      : chapterText(+view, maxCh);
+    if(!cur || cur.view !== view) draw();
+    else updateAria();
+    updateReveal(animate);
+  }
+
+  function setView(v, ch){
+    view = v;
+    const total = viewTotal();
+    spoil.max = total;
+    if(ch != null) seen[v] = clamp(ch, 1, total);
+    spoil.value = seen[v] ?? total;
+    updateMeta();
+    updateCards();
+    apply(false);
+  }
+
+  VOLS.forEach(v => {
+    const n = EVENTS.filter(e => e.vol === v.id).length;
+    const card = document.createElement("div");
+    card.className = "volcard" + (view === String(v.id) ? " on" : "");
+    card.dataset.view = String(v.id);
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("aria-pressed", view === String(v.id) ? "true" : "false");
+    const mergedTag = (v.merged || []).length ? '<span>' + v.merged[0][0] + '/' + v.merged[0][1] + ' 合一</span>' : '';
+    card.innerHTML = '<div class="tag">' + v.name + ' · 第 1–' + v.chapters + ' 章</div>' +
+      '<h3>' + v.title + '</h3><p>' + v.note + '</p>' +
+      '<div class="stats"><span><b>' + n + '</b> 个转折</span><span>' + (v.id === 1 ? '五条线都还在' : '只剩一条主线') + '</span>' + mergedTag + '</div>';
+    card.addEventListener("click", () => setView(String(v.id)));
+    card.addEventListener("keydown", ev => {
+      if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); setView(String(v.id)); }
+    });
+    volcards.appendChild(card);
   });
 
-  /* ---- 防剧透 ---- */
-  function apply(){
-    maxCh = +spoil.value;
-    spoilv.textContent = maxCh;
-    draw();
-    if(focused) highlight(focused);
-  }
+  CAST.forEach(c => {
+    const div = document.createElement("div");
+    div.innerHTML = '<dt>' + c.name + '<span class="vtag">卷' + c.vol + '</span></dt><dd>' + c.text + '</dd>';
+    castEl.appendChild(div);
+  });
+
+  volbar.addEventListener("click", ev => {
+    const btn = ev.target.closest("button[data-view]");
+    if(btn) setView(btn.dataset.view);
+  });
   spoil.addEventListener("input", apply);
+  window.addEventListener("resize", hideTip);
+
   const qs = new URLSearchParams(location.search);
-  if(qs.get("ch")) spoil.value = Math.min(60, Math.max(1, +qs.get("ch")));
-  apply();
+  let start = qs.get("vol");
+  if(!["1","2","all"].includes(start)) start = qs.get("ch") ? "1" : "all";
+  const ch = qs.get("ch") ? +qs.get("ch") : null;
+  setView(start, ch);
 })();
 </script>
 </body>
