@@ -37,9 +37,8 @@ scripts/     fetch_qidian.py（抓取）、index_chapters.py（重建章节目�
 | 常量 | 内容 |
 | --- | --- |
 | `VOLS` | 三卷元信息：`id`、`name`、`title`、`chapters`、`merged`、`note`；两页的时间轴与章序都从它算 |
-| `EVENTS` | 96 件批注：`who`（qy/qing/zheng/luo）、`vol`、`ch`（卷内章号）、`kind`、`aff`（她这一章之后的位置，0–100）、`title`（≤4 字）、`text`（一句话） |
-| `HIM` | 「他」这一端，按 `"卷-章"` 索引，与 `aff` 一一对应；目前只有 `qy` 的 24 件，是初稿 |
-| `LINES` | 长评正文：`epithet`、`hook`、`verdict`（判词）、`opening`、`stages[]`（`vol/from/to/title/text[]`）、`aftercare[]`；没写完的只有 `epithet/hook/status` |
+| `EVENTS` | 96 件批注：`who`（qy/qing/zheng/luo）、`vol`、`ch`（卷内章号）、`kind`、`aff`（她这一章之后的位置，0–100）、`him`（同一章他那一边，0–100）、`title`（≤4 字）、`text`（一句话） |
+| `LINES` | 长评正文：`epithet`、`hook`、`verdict`（判词）、`opening`、`stages[]`（`vol/from/to`，跨卷时加 `toVol`；`title`、`text[]`）、`aftercare[]`；未写完时只留 `epithet/hook/status`（现在四条都完成了） |
 | `WHOS` | 四人的显示名与墨色；首页对比条、长评曲线、色卡都用它 |
 | `CHAR` | 五个人物的小传（主角 + 四位） |
 | `ALIAS` | 称呼区间：`qing:[[1,1,15,"白裙少女"],[1,16,45,"小青"],[1,46,60,"苏青璃"]]`，揭底那章就换名 |
@@ -48,7 +47,7 @@ scripts/     fetch_qidian.py（抓取）、index_chapters.py（重建章节目�
 
 ## 四、改一处之前要知道的
 
-1. **双向温度是成对的**：`EVENTS.aff` 是她，`HIM[who]["卷-章"]` 是他。只给一边，页面就只画一条线（现在的 qing/zheng/luo 就是这种状态）。给分是逐件判断，不按 `kind` 折算；不同人之间不可比。
+1. **双向温度是成对的**：`EVENTS` 每条都有 `aff`（她）与 `him`（他）。只给一边，页面就只画一条线。给分是逐件判断，不按 `kind` 折算；不同人之间不可比，也不排序。
 2. **判词 ≤20 字，只写判断不写情节**；四条判词不并列展示，避免变成比较。
 3. **结局、死亡、身份揭底只写在 `aftercare`**（页面上折叠）。`hook`、`opening`、`stages`、`epithet` 里不点破。
 4. **称呼区间与事件同章**：揭底那一章就是新区间的起点（如 qy 1·51）；`ALIAS` 决定长评开场的称呼条，也决定首页对比条旁的小字。
@@ -58,9 +57,8 @@ scripts/     fetch_qidian.py（抓取）、index_chapters.py（重建章节目�
 
 ## 五、提交前必做
 
-- 打开 `index.html`：四行是否在同一根轴上对齐、点行能进对应长评、卡片「读完 / 还在写」状态正确、判词与「卷末他身边有谁」无事实冲突、**控制台无报错**；
-- 打开 `line.html?who=qy`：称呼条（丁轻烟 → 季寒衣，区间对）、两条线（实线她 / 虚线他）、五个阶段、判词、后事能展开且只在这里写明结局、小图文字不压线；
-- 打开 `line.html?who=luo`：占位页正常，不白屏；
+- 打开 `index.html`：四行是否在同一根轴上对齐、点行与四张卡片都能进对应长评、判词与「卷末他身边有谁」无事实冲突、**控制台无报错**；
+- 依次打开 `line.html?who=qy|qing|zheng|luo`：称呼条区间对、两条线不出现 NaN（同一章两件批注会被合并）、阶段标题与章号对得上、判词、后事能展开且只在这里写明结局、小图文字不压线；
 - 色卡页可开，导航能回两页；
 - 1440 与 390 宽下：SVG 文字可读（窄屏用 `NARROW` 分支的 viewBox）、无整页横向溢出、卡片不挤压；
 - `git status` 确认没有 `原文/`、`scripts/`、`tmp/` 混进来。

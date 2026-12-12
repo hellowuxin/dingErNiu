@@ -129,15 +129,19 @@
   function renderChart(k){
     const color = D.WHOS[k][1];
     const evs = D.EVENTS.filter(e => e.who === k).sort((a,b) => xOf(a.vol,a.ch) - xOf(b.vol,b.ch));
-    const him = D.HIM[k] || {};
     const herPts = [], himPts = [], dots = [];
+    function push(arr, x, y){
+      const last = arr[arr.length - 1];
+      if(last && last.x === x) last.y = y;   /* 同一章有两件批注：取后一件，别画成竖直的 NaN */
+      else arr.push({x:x, y:y});
+    }
     evs.forEach(e => {
       const x = sx(xOf(e.vol, e.ch));
-      herPts.push({x:x, y:sy(e.aff)});
+      push(herPts, x, sy(e.aff));
       dots.push({x:x, y:sy(e.aff), c:color, t:"第 " + e.vol + " 卷 第 " + e.ch + " 章 · " + e.title});
-      const hv = him[e.vol + "-" + e.ch];
+      const hv = e.him;
       if(typeof hv === "number"){
-        himPts.push({x:x, y:sy(hv)});
+        push(himPts, x, sy(hv));
         dots.push({x:x, y:sy(hv), c:"#2b2721", o:.5, t:"第 " + e.vol + " 卷 第 " + e.ch + " 章 · " + e.title + "（他）"});
       }
     });
@@ -198,7 +202,9 @@
 
   function renderStages(line){
     return line.stages.map(s => {
-      const r = vname(s.vol) + " · " + s.from + "–" + s.to + " 章";
+      const r = (s.toVol && s.toVol !== s.vol)
+        ? (vname(s.vol) + " " + s.from + " 章 – " + vname(s.toVol) + " " + s.to + " 章")
+        : (vname(s.vol) + " · " + s.from + "–" + s.to + " 章");
       return '<section class="stage"><h3>' + esc(s.title) + '</h3><div class="r">' + r + '</div>' +
         s.text.map(p => '<p>' + esc(p) + '</p>').join("") + '</section>';
     }).join("");
@@ -217,7 +223,7 @@
     const gw = 380, gh = 330, cx = gw/2, cy = 152, R = 116, RY = 98;
     const pos = {};
     pos[k] = {x:cx, y:cy};
-    pos["hero"] = {x:cx, y:gh - 32};
+    pos["hero"] = {x:cx + 64, y:gh - 34};
     nb.forEach((n, i) => {
       const step = Math.PI * 2 / Math.max(1, nb.length);
       const a = -Math.PI/2 + step/2 + i * step;   /* 错开半格，避免有人正好压在「她—丁松言」那条竖线上 */
