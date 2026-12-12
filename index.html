@@ -46,7 +46,7 @@
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line)}
   .present-in{max-width:1200px;margin:0 auto;padding:6px 26px 7px;display:flex;align-items:baseline;gap:16px}
   .present-lab{font-size:10px;letter-spacing:.2em;color:var(--dim);flex:none}
-  .present-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px 10px;flex:1;min-width:0}
+  .present-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 10px;flex:1;min-width:0}
   .p-cell{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;overflow:hidden;
     padding:2px 6px;border-radius:6px;transition:background .2s}
   .p-name{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:#2b2721;
@@ -183,8 +183,8 @@
   <div class="meta">
     <span><b id="nCh">—</b> 章位</span>
     <span><b id="nEv">—</b> 件批注</span>
-    <span><b>5</b> 个人</span>
-    <span>卷一 <a href="#vol1">60</a> · 卷二 <a href="#vol2">117</a>（第 108、109 章两更合一，只占一格）</span>
+    <span><b>4</b> 个人</span>
+    <span>卷一 <a href="#vol1">60</a> · 卷二 <a href="#vol2">117</a> · 卷三 <a href="#vol3">128</a>（第 108、109 章两更合一，只占一格）</span>
   </div>
 
   <div class="legendrow">
@@ -194,17 +194,17 @@
 
   <ol class="tl" id="tl" aria-label="章目长卷"></ol>
 
-  <div class="fin">两卷终。雪院里只剩<b>一盏灯</b>。</div>
+  <div class="fin">三卷至此。她站在康王府门前，说要找<b>丁二郎</b>。</div>
 
   <section class="who">
     <h2>他们是谁</h2>
-    <p class="who-sub">这五位身边反复出现、但不在长卷上的人，按出场先后排；卷标表示第一次成为关键人物的位置。</p>
+    <p class="who-sub">这几条线身边反复出现、但不在长卷上的人，按出场先后排；卷标表示第一次成为关键人物的位置。</p>
     <dl id="cast"></dl>
   </section>
 
   <footer>
     本页为静态页面（数据来自 <code>data.js</code>），不含小说正文；事件依据正文归纳。<br>
-    章轴按章号等距：一卷 60 格、二卷 117 格。<b>没有批注的章照样占一格——那是没记，不是没发生。</b><br>
+    章轴按章号等距：一卷 60 格、二卷 117 格、三卷 128 格。<b>没有批注的章照样占一格——那是没记，不是没发生。</b><br>
     只看一个人时，没有她的章连同空行一起收起，章号会跳号——间隔就是间隔。<br>
     称呼按章切换（如白裙少女 → 小青 → 苏青璃），取 <code>data.js</code> 的 <code>ALIAS</code>；揭底的那一章就换名。<br>
     底部「此刻」条的好感度<b>不写数字，只用颜色深浅</b>——底纹越深、线越实，就是越近；分数打在 <code>data.js</code> 的 <code>aff</code> 上（0–100），是逐件手给的读法，不是原文数据。曲线用单调三次平滑，不过冲，且只画到当前章，不画未来。
@@ -227,9 +227,17 @@
 (function(){
   "use strict";
   const {VOLS, EVENTS, WHOS, ALIAS, CAST} = window.STORY_DATA;
-  const ORDER = ["qy","mu","nuan","qing","zheng"];
+  const ORDER = ["qy","qing","zheng","luo"];
   const KIND = {meet:"初识", close:"亲近", help:"相助", letter:"书信", reveal:"揭示", break:"决裂", loss:"退场"};
   const CN = ["零","一","二","三","四","五","六","七","八","九","十"];
+
+  /* 三卷的连续章位：每卷的长度扣掉两更合一的那一格 */
+  const VOL_START = {};
+  let TOTAL_POS = 0;
+  VOLS.forEach(v => {
+    VOL_START[v.id] = TOTAL_POS;
+    TOTAL_POS += v.chapters - ((v.merged || [])[0] ? 1 : 0);
+  });
 
   function shortName(k){ return WHOS[k][0].split(" → ")[0]; }
   function nameAt(k, vol, ch){
@@ -267,7 +275,7 @@
       const total = v.chapters - ((v.merged || [])[0] ? 1 : 0);
       out.push(
         '<li class="volhead" id="vol' + r.vol + '">' +
-          '<span class="vtag">' + (r.vol === 1 ? "第一卷" : "第二卷") + '</span>' +
+          '<span class="vtag">第' + CN[r.vol] + '卷</span>' +
           '<h2>' + v.title + '</h2>' +
           '<p>' + v.note + '</p>' +
           '<span class="vn" data-vol="' + r.vol + '" data-total="' + n + '" data-end="' + total + '">第 1–' + total + ' 章 · ' + n + ' 件批注</span>' +
@@ -305,7 +313,7 @@
   const castEl = document.getElementById("cast");
   CAST.forEach(c => {
     const div = document.createElement("div");
-    div.innerHTML = '<dt>' + c.name + '<span class="vtag">卷' + c.vol + '</span></dt><dd>' + c.text + '</dd>';
+    div.innerHTML = '<dt>' + c.name + '<span class="vtag">卷' + CN[c.vol] + '</span></dt><dd>' + c.text + '</dd>';
     castEl.appendChild(div);
   });
 
@@ -408,7 +416,10 @@
   const presentToggle = document.getElementById("presentToggle");
   const seq = {};
   ORDER.forEach(k => { seq[k] = EVENTS.filter(e => e.who === k).sort(byPos); });
-  function posOf(e){ return e.vol === 1 ? e.ch : VOLS[0].chapters + e.ch; }
+  function posOf(e){
+    const m = (VOLS[e.vol - 1].merged || [])[0];
+    return VOL_START[e.vol] + e.ch - (m && e.ch >= m[1] ? 1 : 0);
+  }
 
   const presentCells = {};
   ORDER.forEach(k => {
@@ -416,7 +427,7 @@
     cell.className = "p-cell none";
     cell.innerHTML =
       '<span class="p-name"><i style="background:' + WHOS[k][1] + '"></i><span class="p-nm"></span></span>' +
-      '<svg class="p-spark" viewBox="0 0 177 100" preserveAspectRatio="none" aria-hidden="true">' +
+      '<svg class="p-spark" viewBox="0 0 ' + TOTAL_POS + ' 100" preserveAspectRatio="none" aria-hidden="true">' +
         '<path d=""></path></svg>';
     cell.querySelector("path").style.stroke = WHOS[k][1];
     presentIn.appendChild(cell);
@@ -499,7 +510,7 @@
       cell.style.background = inkWash(WHOS[k][1], 0.04 + 0.28 * t);
       path.style.strokeOpacity = (0.4 + 0.6 * t).toFixed(2);
       path.setAttribute("d", sparkFor(k, pos));
-      const pre = last.vol === curVol ? "" : (last.vol === 1 ? "卷一·" : "卷二·");
+      const pre = last.vol === curVol ? "" : ("卷" + CN[last.vol] + "·");
       cell.title = "最后：" + pre + last.ch + " " + last.title + "（" + (KIND[last.kind] || last.kind) + "）· " + last.aff;
     });
   }
