@@ -64,7 +64,7 @@
     <div class="row">
       <div class="idx">01</div>
       <div class="who"><div class="name">丁轻烟 <span style="color:#b9ad9d">/</span> 季寒衣</div><div class="alias">假妹妹 · 绝圣道妖女</div></div>
-      <div class="sw"><div class="stack"><div class="big" style="background:#c49a45"></div><div class="dots"><i style="background:#e8dfcb"></i><i style="background:#b9b3a6"></i></div></div></div>
+      <div class="sw"><div class="stack"><div class="big" style="background:#c49a45" data-who="qy"></div><div class="dots"><i style="background:#e8dfcb"></i><i style="background:#b9b3a6"></i></div></div></div>
       <div class="words"><b>鹅黄、葱白、银</b>
         <span>破庙初见是一身葱白鹅黄；后来这套衣裳成了“妹妹”的戏服。真正厉害的是清濛濛的天心印记——能擦掉记忆的淡青；衣裳只是壳。</span></div>
     </div>
@@ -72,7 +72,7 @@
     <div class="row">
       <div class="idx">02</div>
       <div class="who"><div class="name">苏青璃</div><div class="alias">白裙少女 · 天狐（假作白蛇）</div></div>
-      <div class="sw"><div class="stack"><div class="big" style="background:#5f9187"></div><div class="dots"><i style="background:#f2ece0"></i><i style="background:#c9a24a"></i></div></div></div>
+      <div class="sw"><div class="stack"><div class="big" style="background:#5f9187" data-who="qing"></div><div class="dots"><i style="background:#f2ece0"></i><i style="background:#c9a24a"></i></div></div></div>
       <div class="words"><b>素白、湖水绿、金</b>
         <span>素衣白裙，乌发用白丝帕束起；绿边白缘、湖水色劲装、白靴。白是本体，绿是名字，金步摇是她的明亮；本名涂山青，蛇尾只是变化，她不是白蛇。信里总夹着干花。</span></div>
     </div>
@@ -80,7 +80,7 @@
     <div class="row">
       <div class="idx">03</div>
       <div class="who"><div class="name">郑朱曦</div><div class="alias">师姐 · 陶问书之女</div></div>
-      <div class="sw"><div class="stack"><div class="big" style="background:#b4513a"></div><div class="dots"><i style="background:#7f9a7a"></i><i style="background:#f2ece0"></i></div></div></div>
+      <div class="sw"><div class="stack"><div class="big" style="background:#b4513a" data-who="zheng"></div><div class="dots"><i style="background:#7f9a7a"></i><i style="background:#f2ece0"></i></div></div></div>
       <div class="words"><b>朱砂、绿、白</b>
         <span>名字是朱，性子像朝霞，却偏爱清新娇柔的绿裙；职守是黑劲装上的银星与烛火，最后是一身素白孝服。</span></div>
     </div>
@@ -88,7 +88,7 @@
     <div class="row">
       <div class="idx">04</div>
       <div class="who"><div class="name">罗十二娘</div><div class="alias">酒垆掌柜 · 大宗师</div></div>
-      <div class="sw"><div class="stack"><div class="big" style="background:#7d5a72"></div><div class="dots"><i style="background:#4f6b7a"></i><i style="background:#7a3f3f"></i></div></div></div>
+      <div class="sw"><div class="stack"><div class="big" style="background:#7d5a72" data-who="luo"></div><div class="dots"><i style="background:#4f6b7a"></i><i style="background:#7a3f3f"></i></div></div></div>
       <div class="words"><b>青蓝、暗红</b>
         <span>青蓝短衫、暗红马面裙、松松的坠马髻；她把自己藏在市井烟火里，连名字都是借的。第 70 章季寒衣退走时自语“风亦宁”，她当时不在场；第 73 章才承认被识出。</span></div>
     </div>
@@ -96,7 +96,7 @@
     <div class="row" style="border-bottom:none;padding-bottom:8px">
       <div class="idx">05</div>
       <div class="who"><div class="name">丁松言</div><div class="alias">主角 · 说书人 · 烛</div></div>
-      <div class="sw"><div class="stack"><div class="big" style="background:#2b2721"></div><div class="dots"><i style="background:#dfd8c8"></i><i style="background:#d9a441"></i></div></div></div>
+      <div class="sw"><div class="stack"><div class="big" style="background:#2b2721" data-who="hero"></div><div class="dots"><i style="background:#dfd8c8"></i><i style="background:#d9a441"></i></div></div></div>
       <div class="words"><b>月白、墨、烛黄</b>
         <span>出场是月白襕衫、蓝布束发；后来黑劲装、袖口银星与橘黄烛火。夜战里，他整个人散发着“温暖偏黄的光芒”。</span></div>
     </div>
@@ -121,5 +121,17 @@
     这四位的墨色在 <code>data.js</code> 的 <code>WHOS</code> 里，首页的对比条、长评的曲线与判词都用它；主角用墨色。
   </footer>
 </div>
+<script src="../data.js"></script>
+<script>
+(function(){
+  var D = window.STORY_DATA;
+  if(!D) return;
+  var ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#2b2721";
+  document.querySelectorAll(".big[data-who]").forEach(function(el){
+    var k = el.getAttribute("data-who");
+    el.style.background = (k === "hero") ? ink : (D.WHOS[k] ? D.WHOS[k][1] : el.style.background);
+  });
+})();
+</script>
 </body>
 </html>

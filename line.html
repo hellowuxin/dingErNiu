@@ -46,6 +46,22 @@
   details.after .body p{margin:10px 0 0}
   .note{font-size:12.6px;color:var(--dim);line-height:1.9;margin-top:12px}
 
+  .opening{margin-top:14px}
+  .opening p{margin:0 0 13px;font-size:15.2px;line-height:2.05;color:#3d372f}
+
+  details.notes{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 18px}
+  details.notes summary{cursor:pointer;list-style:none;padding:15px 0;font-size:13.4px;color:#6b6256;letter-spacing:.06em}
+  details.notes summary::-webkit-details-marker{display:none}
+  details.notes summary::before{content:"▸ ";color:var(--seal)}
+  details.notes[open] summary::before{content:"▾ "}
+  details.notes ol{list-style:none;margin:0;padding:2px 0 14px;border-top:1px dashed var(--line)}
+  details.notes li{display:grid;grid-template-columns:52px 4.4em 1fr;gap:12px;padding:9px 0;
+    border-bottom:1px dotted #efe6d8;font-size:13.2px;line-height:1.8}
+  details.notes li:last-child{border-bottom:0}
+  details.notes .cp{color:#b9ad9d;font-size:11.4px;letter-spacing:.04em;padding-top:2px}
+  details.notes b{font-weight:600;color:var(--ink)}
+  details.notes .tx{color:#5b5347}
+
   .graph{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
   .graph svg{display:block;width:100%;height:auto}
 
@@ -58,6 +74,10 @@
   .pending b{color:var(--ink)}
 
   @media (max-width:640px){
+    details.notes li{display:block;padding:10px 0}
+    details.notes .cp{display:inline;margin-right:9px}
+    details.notes b{display:inline}
+    details.notes .tx{display:block;margin-top:2px}
     .block{margin-top:34px}
     .stage p{font-size:14.4px;line-height:1.95}
     .verdict{padding:20px;margin-top:36px}
@@ -268,6 +288,16 @@
       '<div class="note">只画从她出发的线；关系写在线旁，不靠线型猜。</div>';
   }
 
+  /* 她这一条线上的全部批注：图上是点，这里是点后面那句话 */
+  function renderNotes(k){
+    const evs = D.EVENTS.filter(e => e.who === k)
+      .sort((a, b) => (a.vol - b.vol) || (a.ch - b.ch));
+    return '<details class="notes"><summary>她这一条线上的全部批注（' + evs.length + ' 件）</summary><ol>' +
+      evs.map(e => '<li><span class="cp">' + e.vol + '·' + e.ch + '</span><b>' + esc(e.title) +
+        '</b><span class="tx">' + esc(e.text) + '</span></li>').join("") +
+      '</ol></details>';
+  }
+
   function renderNav(active){
     return PILLS.map(p => '<a class="pill"' + (p.k === active ? ' aria-current="page"' : '') +
       ' href="' + p.href + '">' + esc(p.n) + '</a>').join("");
@@ -277,7 +307,6 @@
     const k = qs("who") || "qy";
     if(ORDER.indexOf(k) < 0){ location.replace("index.html"); return; }
     const line = D.LINES[k] || {};
-    const ch = D.CHAR[k];
     const name = NAMES[k];
     document.title = name + " · 一条感情线｜《剑烛大荒》";
     document.getElementById("nav").innerHTML = renderNav(k);
@@ -297,6 +326,9 @@
       '<div class="kicker">《剑烛大荒》· 一条感情线</div>' +
       '<h1>' + esc(name) + '<small>' + esc(line.epithet) + '</small></h1>' +
       '<div class="lead">' + esc(line.hook) + '</div>' +
+      ((line.opening && line.opening.length)
+        ? '<div class="opening">' + line.opening.map(p => '<p>' + esc(p) + '</p>').join("") + '</div>'
+        : "") +
       renderAlias(k) +
       '<section class="block"><h2>两条线</h2><div class="sub">她这一条是实线，他这一条是虚线；越往上越近。</div>' +
         renderChart(k) + '</section>' +
@@ -305,6 +337,7 @@
       '<div class="verdict"><div class="lb">判词</div><q>' + esc(line.verdict) + '</q></div>' +
       '<details class="after"><summary>后事（点开有剧透）</summary><div class="body">' +
         line.aftercare.map(p => '<p>' + esc(p) + '</p>').join("") + '</div></details>' +
+      renderNotes(k) +
       '<section class="block"><h2>她的关系</h2><div class="sub">背景板：这些线解释她为什么那样做。</div>' +
         renderGraph(k) + '</section>' +
       '<a class="backlink" href="index.html">← 回到丁松言</a>';

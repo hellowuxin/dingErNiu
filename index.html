@@ -20,6 +20,10 @@
   .board svg{display:block;width:100%;height:auto}
   .board .tip{font-size:11.8px;color:var(--dim);padding:2px 10px 10px;line-height:1.8}
 
+  .hkey{display:flex;gap:16px;flex-wrap:wrap;padding:2px 10px 10px;font-size:12px;color:#6b6256}
+  .hkey span{display:inline-flex;align-items:center}
+  .hkey i{display:inline-block;width:20px;border-top:2px dashed currentColor;margin-right:7px;vertical-align:middle}
+
   .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
   .card{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);
     border-radius:10px;padding:20px 20px 18px;transition:.18s;position:relative;overflow:hidden}
@@ -70,6 +74,13 @@
       <div class="sub">一行一人；点越高越近，越淡越远。同一段里谁在场、谁已经不在，一眼能看出来。</div>
       <div class="board" id="board"></div>
       <div class="tip" id="boardtip"></div>
+    </section>
+
+    <section class="block">
+      <h2>他那一端</h2>
+      <div class="sub">同一根轴：四条虚线是他对四个人。和上面那张点图对照，能看出谁先靠近、谁先退。</div>
+      <div class="board" id="his"></div>
+      <div class="tip">高低别当真：四个人各自为尺，这里只看谁先起、谁先落。</div>
     </section>
 
     <section class="block">
@@ -164,6 +175,65 @@
 
   function vname(v){ const x = D.VOLS.find(x => x.id === v); return x ? x.name : ("第 " + v + " 卷"); }
 
+  /* 单调三次平滑：过每一个点，不过冲 */
+  function smoothPath(pts){
+    if(pts.length === 1) return "M" + pts[0].x + " " + pts[0].y;
+    const n = pts.length, m = [];
+    for(let i = 0; i < n - 1; i++) m[i] = (pts[i+1].y - pts[i].y) / (pts[i+1].x - pts[i].x);
+    const t = new Array(n);
+    t[0] = m[0]; t[n-1] = m[n-2];
+    for(let i = 1; i < n - 1; i++) t[i] = (m[i-1] * m[i] <= 0) ? 0 : (m[i-1] + m[i]) / 2;
+    for(let i = 0; i < n - 1; i++){
+      if(m[i] === 0){ t[i] = 0; t[i+1] = 0; continue; }
+      const a = t[i] / m[i], b = t[i+1] / m[i], s = a*a + b*b;
+      if(s > 9){ const tau = 3 / Math.sqrt(s); t[i] = tau * a * m[i]; t[i+1] = tau * b * m[i]; }
+    }
+    let d = "M" + pts[0].x + " " + pts[0].y;
+    for(let i = 0; i < n - 1; i++){
+      const h = (pts[i+1].x - pts[i].x) / 3;
+      d += " C" + (pts[i].x + h).toFixed(2) + " " + (pts[i].y + t[i]*h).toFixed(2) + " " +
+                 (pts[i+1].x - h).toFixed(2) + " " + (pts[i+1].y - t[i+1]*h).toFixed(2) + " " +
+                 pts[i+1].x + " " + pts[i+1].y;
+    }
+    return d;
+  }
+
+  /* 他那一端：四条虚线，共享一根轴；只画形状，不标数字 */
+  function renderHis(){
+    const W = NARROW ? 430 : 900, H = NARROW ? 330 : 300,
+          PL = NARROW ? 10 : 16, PR = NARROW ? 10 : 16, PT = 20, PB = NARROW ? 36 : 40;
+    const hx = i => PL + (i / (TOTAL - 1)) * (W - PL - PR);
+    const hy = v => PT + (100 - v) / 100 * (H - PT - PB);
+    let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="他对四个人的温度">';
+    [0, 25, 50, 75, 100].forEach(v => {
+      s += '<line x1="' + PL + '" x2="' + (W - PR) + '" y1="' + hy(v) + '" y2="' + hy(v) +
+           '" stroke="#e7ded0" stroke-width="1" stroke-dasharray="' + ((v % 50) ? "3 6" : "0") + '"/>';
+    });
+    D.VOLS.forEach((v, i) => {
+      const x0 = i === 0 ? PL : hx(OFFSET[v.id]);
+      if(i > 0) s += '<line x1="' + x0 + '" x2="' + x0 + '" y1="' + PT + '" y2="' + (H - PB) +
+                    '" stroke="#d9cdba" stroke-width="1" stroke-dasharray="2 6"/>';
+      const xMid = hx(OFFSET[v.id] + v.chapters / 2 - .5);
+      s += '<text x="' + xMid + '" y="' + (H - (NARROW ? 10 : 14)) + '" text-anchor="middle" font-size="' + (NARROW ? 12.5 : 11.5) + '" fill="#a3988a" letter-spacing="1">' +
+           esc(v.name) + '</text>';
+    });
+    ORDER.forEach(k => {
+      const pts = [];
+      D.EVENTS.filter(e => e.who === k).sort((a, b) => xOf(a.vol, a.ch) - xOf(b.vol, b.ch)).forEach(e => {
+        const x = hx(xOf(e.vol, e.ch)), y = hy(e.him);
+        const last = pts[pts.length - 1];
+        if(last && last.x === x) last.y = y;
+        else pts.push({x: x, y: y});
+      });
+      s += '<path d="' + smoothPath(pts) + '" fill="none" stroke="' + D.WHOS[k][1] +
+           '" stroke-width="1.9" stroke-dasharray="6 4" stroke-linecap="round" opacity=".9"/>';
+    });
+    s += '</svg>';
+    s += '<div class="hkey">' + ORDER.map(k =>
+      '<span style="color:' + D.WHOS[k][1] + '"><i></i>' + esc(NAMES[k]) + '</span>').join("") + '</div>';
+    document.getElementById("his").innerHTML = s;
+  }
+
   function renderCards(){
     document.getElementById("cards").innerHTML = ORDER.map(k => {
       const line = D.LINES[k] || {};
@@ -178,6 +248,7 @@
   }
 
   renderBoard();
+  renderHis();
   renderCards();
 })();
 </script>
