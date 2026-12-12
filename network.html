@@ -7,13 +7,6 @@
 <link rel="stylesheet" href="site.css">
 <style>
   .toolbar{display:flex;justify-content:space-between;align-items:flex-start;gap:14px 26px;flex-wrap:wrap;margin:16px 0 14px}
-  .controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .view-count{font-size:11.5px;color:#a3988a;letter-spacing:.02em;margin-left:2px}
-  .seg{display:inline-flex;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px;gap:2px;flex:none}
-  .seg button{font:inherit;font-size:12.5px;border:0;background:transparent;color:#6b6155;padding:5px 13px;
-    border-radius:999px;cursor:pointer;transition:.16s}
-  .seg button:hover{color:#2b2721}
-  .seg button.on{background:var(--ink);color:#fdf8ef}
   .legend{display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:#8a7f72}
   .lg-row{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center}
   .lg-title{font-size:10.5px;letter-spacing:.14em;color:#b3a89a;margin-right:2px}
@@ -28,35 +21,51 @@
   .lg i.ln.foe{border-top-color:#a8456b}
   .lg i.ln.scheme{border-top-style:dotted;border-top-color:#8a7f72}
 
-  .panel{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;
-    box-shadow:0 10px 30px rgba(90,72,42,.06);padding:12px 16px 10px}
-  .net-scroll{width:100%;scrollbar-width:none}
-  .net-scroll::-webkit-scrollbar{height:0;display:none}
-  #net{width:100%;height:auto;display:block}
-  .net-hint{text-align:center;font-size:11.5px;color:#b3a89a;padding:6px 0 2px}
-  .net-hint .swipe{display:none}
+  .clusters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 4px}
+  .cluster{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 8px;
+    box-shadow:0 6px 20px rgba(90,72,42,.05);min-width:0}
+  .cluster-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .cluster h2{font-family:"Songti SC","STSong",serif;font-size:18px;margin:0;font-weight:600;letter-spacing:.02em}
+  .cluster-meta{font-size:10.5px;color:#a3988a;letter-spacing:.03em;white-space:nowrap}
+  .cluster-note{font-size:12px;color:#7a7064;line-height:1.7;margin:5px 0 2px}
+  .cluster-svg{margin-top:2px}
+  .cluster-svg svg{width:100%;height:auto;display:block;overflow:visible}
+  .cluster.cross{display:flex;flex-direction:column;justify-content:flex-start;grid-column:1/-1}
+  .cross-list{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px}
+  .cross-list li{font-size:12px;line-height:1.6;color:#6b6155;border-top:1px dashed #f0e8db;padding-top:6px}
+  .cross-list b{font-weight:600;color:#2b2721}
+  .cross-list i{font-style:normal;color:#a8456b;margin-left:5px}
 
-  #net .edge{fill:none;stroke:#2b2721;stroke-width:1;stroke-linecap:round;opacity:.58;transition:opacity .18s}
-  #net .edge.kin{stroke:#2b2721;stroke-width:1.05}
-  #net .edge.mentor{stroke:#2b2721;stroke-width:1;stroke-dasharray:4 3}
-  #net .edge.peer{stroke:#6b6155;stroke-width:.95}
-  #net .edge.bond{stroke:#6b6155;stroke-width:1;stroke-dasharray:2 3}
-  #net .edge.foe{stroke:#a8456b;stroke-width:1.1;opacity:.68}
-  #net .edge.scheme{stroke:#8a7f72;stroke-width:1;stroke-dasharray:1 3}
-  #net .edge.on{opacity:.95}
-  #net .edge.dim{opacity:.1}
-  #net .node{transition:opacity .18s;cursor:pointer;outline:none}
-  #net .node .nlabel{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:12.5px;
+  .net .edge{fill:none;stroke:#2b2721;stroke-width:1;stroke-linecap:round;opacity:.58;transition:opacity .18s}
+  .net .edge.kin{stroke:#2b2721}
+  .net .edge.mentor{stroke:#2b2721;stroke-dasharray:4 3}
+  .net .edge.peer{stroke:#6b6155}
+  .net .edge.bond{stroke:#6b6155;stroke-dasharray:2 3}
+  .net .edge.foe{stroke:#a8456b;opacity:.68}
+  .net .edge.scheme{stroke:#8a7f72;stroke-dasharray:1 3}
+  .net .edge.on{opacity:.95}
+  .net .edge.dim{opacity:.12}
+  .net .node{transition:opacity .18s;cursor:pointer;outline:none}
+  .net .node .nlabel{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:12.5px;
     fill:#5b5347;paint-order:stroke;stroke:#fffdfa;stroke-width:3px;stroke-linejoin:round}
-  #net .node.lead .nlabel{fill:#2b2721;font-weight:600}
-  #net .node.dim{opacity:.22}
-  #net .node.off{opacity:.13;pointer-events:none}
-  #net .node.active .core{stroke:#a8456b;stroke-width:2.2}
-  #net .node:focus-visible .core{stroke:#a8456b;stroke-width:2.6}
-  #net .node:focus-visible{outline:none}
-  #net .elabel{font-size:10.5px;fill:#8a7f72;text-anchor:middle;paint-order:stroke;stroke:#fffdfa;
+  .net .node.lead .nlabel{fill:#2b2721;font-weight:600}
+  .net .node.dim{opacity:.22}
+  .net .node.active .core{stroke:#a8456b;stroke-width:2.2}
+  .net .node:focus-visible .core{stroke:#a8456b;stroke-width:2.6}
+  .net .node:focus-visible{outline:none}
+  .net .elabel{font-size:10.5px;fill:#8a7f72;text-anchor:middle;paint-order:stroke;stroke:#fffdfa;
     stroke-width:3.5px;stroke-linejoin:round;opacity:0;pointer-events:none;transition:opacity .15s}
-  #net .elabel.on{opacity:1}
+  .net .elabel.on{opacity:1}
+
+  .rel-table{margin-top:18px;border-top:1px solid var(--line);padding-top:12px;font-size:12.5px;color:#5b5347}
+  .rel-table summary{cursor:pointer;font-size:12.5px;color:#8a7f72;letter-spacing:.04em}
+  .rel-table summary:hover{color:#2b2721}
+  .rel-table .rel-table-scroll{overflow-x:auto;margin-top:10px}
+  .rel-table table{width:100%;border-collapse:collapse;min-width:680px}
+  .rel-table th,.rel-table td{text-align:left;vertical-align:top;padding:7px 10px 7px 0;border-top:1px dashed #f0e8db;line-height:1.6}
+  .rel-table th{font-size:10.5px;letter-spacing:.12em;color:#b3a89a;font-weight:400;border-top:none}
+  .rel-table td:first-child{white-space:nowrap;color:#8a7f72}
+  .rel-table b{color:#2b2721;font-weight:600}
 
   .card{position:fixed;right:18px;bottom:18px;z-index:60;width:min(640px,calc(100vw - 36px));
     max-height:min(54vh,540px);overflow:auto;background:var(--card);border:1px solid var(--line);
@@ -64,11 +73,9 @@
     transform:translateY(10px);opacity:0;pointer-events:none;
     transition:opacity .18s ease,transform .18s ease}
   .card.on{opacity:1;transform:none;pointer-events:auto}
-  @media (min-width:761px){ .card.left{right:auto;left:18px} }
   .card-close{position:absolute;top:8px;right:10px;width:30px;height:30px;border-radius:50%;border:0;
     background:transparent;color:#b3a89a;font-size:19px;line-height:1;cursor:pointer;font-family:inherit}
   .card-close:hover{background:#f3ece0;color:#5b5347}
-  .detail-empty{color:#a3988a;font-size:13px;line-height:1.9}
   .detail-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
   .detail-head .dot{width:10px;height:10px;border-radius:50%;flex:none;align-self:center;background:#6b6155}
   .detail-head .dot.hero{background:#2b2721}
@@ -85,6 +92,8 @@
   .detail-rel .ln-kind.bond{border-top-style:dashed;border-top-color:#6b6155}
   .detail-rel .ln-kind.foe{border-top-color:#a8456b}
   .detail-rel .ln-kind.scheme{border-top-style:dotted;border-top-color:#8a7f72}
+  .detail-rel .rel-group{grid-column:1/-1;border-top:none;padding:8px 0 0;font-size:11px;
+    letter-spacing:.14em;color:#8a7f72;font-weight:400}
   .detail-rel b{font-weight:600;color:#2b2721}
   .detail-rel i{font-style:normal;font-size:11px;color:#a8456b;margin-left:6px}
   .detail-rel p{margin:2px 0 0;color:#7a7064;font-size:12px}
@@ -93,10 +102,9 @@
   .roll-link:hover{color:#8d3457}
 
   @media (max-width:760px){
-    .net-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-    #net{min-width:1000px}
-    .net-scroll.main #net{min-width:450px}
-    .net-hint .swipe{display:inline}
+    .clusters{grid-template-columns:1fr}
+    .cross-list{grid-template-columns:1fr}
+    .cluster{padding:13px 14px 8px}
     .detail-rel{grid-template-columns:1fr}
     .card{right:8px;bottom:8px;width:calc(100vw - 16px);max-height:64vh}
   }
@@ -104,42 +112,31 @@
 </head>
 <body>
 <div class="shell">
-  <div class="navrow">
+  <nav class="navrow">
     <a class="pill" href="index.html">长卷</a>
     <a class="pill" href="network.html" aria-current="page">人物关系 · 附录</a>
     <a class="pill" href="设定/色卡.html">人物色卡</a>
-  </div>
+  </nav>
 
   <div class="kicker">《剑烛大荒》· 爱潜水的乌贼</div>
   <h1>人物关系网
     <small>丁松言与他周围的人 · <span id="nNodes">—</span> 人 · <span id="nLinks">—</span> 条关系</small>
   </h1>
-  <p class="lead">这张图答的是「谁和谁有什么关系」，不答「第几章变的」——时间上的变化看长卷。线按关系类型画：亲缘、师徒、同门、恩义、敌对、幕后。默认只显示丁松言与四位主线女性，以及她们之间的直接关系；点「全部人物」展开 24 人。点一个人物只看和他有关的线，再点空白处取消。</p>
+  <p class="lead">这张图答的是「谁和谁有什么关系」，不答「第几章变的」——时间上的变化看长卷。线按关系类型画：亲缘、师徒、同门、恩义、敌对、幕后。最上面是感情主线：丁松言与四位主线女性。下面再按假家、师门、江湖/幕后、旧案/甄府、炎京分五张。每张以丁松言为锚点，只画簇内与到他的线；点人物只在当前这张图里聚焦，卡片仍列出他的全部关系。人物会重复，感情簇里到丁松言的四条线也会在各自簇里重复一次，所以各图条数相加会多于 52；剩余跨簇线单独成一张索引，全部 52 条见下方文字清单。</p>
 
   <div class="toolbar">
-    <div class="controls">
-      <div class="seg" id="scope" role="group" aria-label="按卷显示关系">
-        <button type="button" data-scope="all" class="on" aria-pressed="true">三卷</button>
-        <button type="button" data-scope="1" aria-pressed="false">只看卷一</button>
-      </div>
-      <div class="seg" id="range" role="group" aria-label="显示范围">
-        <button type="button" data-range="main" class="on" aria-pressed="true">只看主线</button>
-        <button type="button" data-range="all" aria-pressed="false">全部人物</button>
-      </div>
-      <span class="view-count" id="viewCount">主线 · 6 人 / 6 条</span>
-    </div>
     <div class="legend">
       <div class="lg-row" id="nodeLegend"></div>
       <div class="lg-row" id="linkLegend"><span class="lg-title">关系</span></div>
     </div>
   </div>
 
-  <section class="panel">
-    <div class="net-scroll main">
-      <svg id="net" viewBox="0 0 1200 780" role="group" aria-label="丁松言与周围人物的关系网；可用 Tab 选中人物，回车查看关系"></svg>
-    </div>
-    <div class="net-hint"><span class="swipe">← 左右滑动看完整关系网 →&nbsp;&nbsp;</span>点人物看关系，空白处取消</div>
-  </section>
+  <div class="clusters" id="clusters"></div>
+
+  <details class="rel-table" id="relTableWrap">
+    <summary id="relTableSummary">文字版关系清单</summary>
+    <div id="relTable"></div>
+  </details>
 
   <aside class="card" id="detailPanel" aria-live="polite">
     <button class="card-close" id="cardClose" type="button" aria-label="收起">×</button>
@@ -148,9 +145,9 @@
 
   <footer>
     关系依据正文归纳，只保留有明确依据的连线；章号取关键转折，不代替原文。<br>
-    节点不按阵营上色：主角与四位主线女性是墨点，她们外有一道自己的色环；其余人物——包括降为配角的齐潇湘、秦暖笙——是较浅的墨点，阵营见人物卡。<br>
-    回 <a href="index.html">长卷</a> 看时间轴；点「在长卷里只看某人」会带 <code>?who=</code> 进长卷，只留她一条线。<br>
-    这张图只收了主要人物；第三卷的其他人物还没并入。
+    节点不按阵营上色：主角与四位主线女性是墨点，她们外有一道自己的色环；齐潇湘、秦暖笙是较浅的墨点，也各有一道细色环；其余人物是浅墨点，阵营见人物卡。<br>
+    六张分簇图（感情主线 + 五簇）+ 一张跨簇线索引：每张以丁松言为锚点，只画簇内与到他的线；人物会重复，跨簇线见索引与文字清单。<br>
+    这张图只收了主要人物；第三卷的炎京人物只收了康王、王舟、章映波、蒋兰亭，其余同僚/消息线仍未并入。
   </footer>
 </div>
 
@@ -160,39 +157,27 @@
   "use strict";
   const {NET, CHAR, CAST, WHOS} = window.STORY_DATA;
   const GROUP = {
-    hero:{name:"主角"},
-    woman:{name:"女性"},
-    sect:{name:"师门"},
-    ally:{name:"同路"},
-    foe:{name:"敌对"},
-    shadow:{name:"幕后"},
-    kin:{name:"亲眷"}
+    hero:{name:"主角"}, woman:{name:"女性"}, sect:{name:"师门"}, ally:{name:"同路"},
+    foe:{name:"敌对"}, shadow:{name:"幕后"}, kin:{name:"亲眷"}, disguise:{name:"假亲"}
   };
   const KIND = {kin:"亲缘", mentor:"师徒", peer:"同门", bond:"恩义", foe:"敌对", scheme:"幕后"};
   const KIND_ORDER = ["kin","mentor","peer","bond","foe","scheme"];
   const NS = "http://www.w3.org/2000/svg";
   const WEIGHT = {kin:1.35, mentor:1.15, peer:1.0, bond:0.95, foe:0.82, scheme:0.82};
-  const W = 1200, H = 840;
+  const CORE = new Set(["hero","qy","qing","zheng","luo"]);
 
-  const svg = document.getElementById("net");
-  const detail = document.getElementById("detail");
-  const detailPanel = document.getElementById("detailPanel");
-  const cardClose = document.getElementById("cardClose");
-  const scroller = document.querySelector(".net-scroll");
   const nNodes = document.getElementById("nNodes");
   const nLinks = document.getElementById("nLinks");
-  const viewCount = document.getElementById("viewCount");
   nNodes.textContent = NET.nodes.length;
   nLinks.textContent = NET.links.length;
 
   const rawLinks = NET.links.map(l => ({a: l.a, b: l.b, raw: l}));
   const degree = id => rawLinks.filter(l => l.a === id || l.b === id).length;
-
   const nodes = NET.nodes.map(n => {
     const deg = degree(n.id);
     const lead = n.group === "hero" || n.group === "woman";
     return Object.assign({}, n, {
-      accent: n.group === "woman" ? WHOS[n.id][1] : null,
+      accent: WHOS[n.id] ? WHOS[n.id][1] : null,
       fill: lead ? "#2b2721" : "#6b6155",
       deg: deg,
       r: 5.2 + Math.sqrt(deg) * 1.4 + (n.group === "hero" ? 2.5 : 0)
@@ -201,7 +186,278 @@
   const nodeMap = new Map(nodes.map(n => [n.id, n]));
   const links = rawLinks.map(l => ({a: nodeMap.get(l.a), b: nodeMap.get(l.b), raw: l.raw}));
 
-  /* 图例 */
+  const PANELS = [
+    {
+      id:"main", title:"感情 · 主线", w:420, h:360, meta:"5 人（主线）· 9 条",
+      note:"丁松言与四位主线女性：认亲、知己、师姐弟、旧怨与相助；四位女性也会在自己的簇里再出现一次。",
+      ids:["hero","qy","qing","zheng","luo"],
+      pos:{hero:[210,320], qy:[80,120], qing:[300,180], zheng:[350,90], luo:[210,240]}
+    },
+    {
+      id:"family", title:"假家", w:400, h:340,
+      note:"季寒衣搭起来的“一家人”；秦暖笙是名义表姐，也连着甄府。",
+      ids:["hero","qy","mu","nuan","qiu","li"],
+      pos:{hero:[200,260], qy:[200,90], mu:[85,170], nuan:[330,150], qiu:[60,220], li:[85,300]}
+    },
+    {
+      id:"sect", title:"师门 · 郑家", w:360, h:300,
+      note:"宵明宗与郑家；丁松言的师门、师姐与郑侍中。",
+      ids:["hero","tao","zheng","zhengzi","pan"],
+      pos:{hero:[180,260], zheng:[160,150], tao:[270,75], zhengzi:[310,165], pan:[80,150]}
+    },
+    {
+      id:"jianghu", title:"江湖 · 幕后", w:380, h:300,
+      note:"苏家与“魔种”线；跨簇的旧怨、相助见文字清单。",
+      ids:["hero","qing","su","wei","qin"],
+      pos:{hero:[170,260], qing:[160,140], su:[270,80], wei:[270,250], qin:[320,170]}
+    },
+    {
+      id:"oldcase", title:"旧案 · 甄府", w:420, h:380,
+      note:"甄府一夜与旧案；白照临、姜成、严长青都在这里。",
+      ids:["hero","zhen","quan","chen","ma","dai","ren","yan","bai","jiang"],
+      pos:{hero:[200,320], zhen:[180,220], quan:[280,200], chen:[70,270], ma:[110,330],
+           dai:[50,200], ren:[130,240], yan:[70,80], bai:[350,110], jiang:[300,330]}
+    },
+    {
+      id:"capital", title:"炎京", w:420, h:380,
+      note:"选妃与魔种；罗十二娘、康王、王舟、章映波、蒋兰亭。",
+      ids:["hero","luo","kang","wang","zhang","jiangting","xie","yi"],
+      pos:{hero:[200,320], luo:[130,220], kang:[230,230], wang:[300,80], zhang:[350,210],
+           jiangting:[280,300], xie:[350,280], yi:[110,340]}
+    }
+  ];
+
+  const detail = document.getElementById("detail");
+  const detailPanel = document.getElementById("detailPanel");
+  const cardClose = document.getElementById("cardClose");
+  const relTableWrap = document.getElementById("relTableWrap");
+  const clusters = document.getElementById("clusters");
+  const nodeEls = new Map();
+  const edgeEls = [];
+  let hover = null;
+  let pinned = null;
+  let activePanel = null;
+
+  function bioOf(n){
+    if(CHAR[n.id]) return CHAR[n.id].bio;
+    if(n.desc) return n.desc;
+    const c = CAST.find(c => c.name === n.name);
+    return c ? c.text : "";
+  }
+
+  function neighborsOf(id){
+    const set = new Set();
+    links.forEach(l => {
+      if(l.a.id === id) set.add(l.b.id);
+      if(l.b.id === id) set.add(l.a.id);
+    });
+    return set;
+  }
+
+  function renderCard(id){
+    detailPanel.classList.toggle("on", !!id);
+    if(!id){
+      detail.innerHTML = "";
+      return;
+    }
+    const n = nodeMap.get(id);
+    const vis = links.filter(l => l.a.id === id || l.b.id === id);
+    const groups = KIND_ORDER.map(k => ({
+      k: k,
+      list: vis.filter(l => l.raw.kind === k).sort((x, y) => x.raw.label > y.raw.label ? 1 : -1)
+    })).filter(g => g.list.length);
+    const rows = groups.map(g =>
+      '<li class="rel-group">' + KIND[g.k] + ' · ' + g.list.length + '</li>' +
+      g.list.map(l => {
+        const other = l.a.id === id ? l.b : l.a;
+        return '<li><span class="ln-kind ' + l.raw.kind + '"></span><b>' + other.name +
+          '</b><i>' + l.raw.label + '</i><p>' + l.raw.note + '</p></li>';
+      }).join("")
+    ).join("");
+
+    const isWoman = ["qy","qing","zheng","luo"].includes(id);
+    const link = isWoman
+      ? '<a class="roll-link" href="index.html?who=' + id + '">在长卷里只看' + n.name + ' →</a>'
+      : (id === "hero" ? '<a class="roll-link" href="index.html">回长卷看时间轴 →</a>' : "");
+    const headDot = n.accent
+      ? '<span class="dot ink" style="--ring:' + n.accent + '"></span>'
+      : (n.group === "hero" ? '<span class="dot hero"></span>' : '<span class="dot"></span>');
+    detail.innerHTML =
+      '<div class="detail-head">' + headDot +
+      '<h3>' + n.name + '</h3><span class="tag">' + GROUP[n.group].name + ' · ' + n.tag + '</span></div>' +
+      '<p class="detail-bio">' + bioOf(n) + '</p>' +
+      (rows ? '<ul class="detail-rel">' + rows + '</ul>' : '<p class="detail-bio">还没有与他人的连线。</p>') +
+      link;
+  }
+
+  function applyState(){
+    let active = pinned || hover;
+    const near = active ? neighborsOf(active) : null;
+    edgeEls.forEach(e => {
+      const inPanel = e.panel === activePanel;
+      const on = !!active && inPanel && (e.link.a.id === active || e.link.b.id === active);
+      e.path.classList.toggle("on", on);
+      e.path.classList.toggle("dim", !!active && inPanel && !on);
+      e.label.classList.toggle("on", on);
+    });
+    nodeEls.forEach((recs, id) => {
+      const on = !!active && (id === active || (near && near.has(id)));
+      recs.forEach(rec => {
+        const inPanel = rec.panel === activePanel;
+        rec.g.classList.toggle("active", !!active && inPanel && id === active);
+        rec.g.classList.toggle("dim", !!active && inPanel && !on);
+      });
+    });
+    renderCard(pinned);
+  }
+
+  function addNode(panel, svg, id){
+    const n = nodeMap.get(id);
+    const p = panel.pos[id];
+    if(!n || !p) return;
+    const g = document.createElementNS(NS, "g");
+    g.setAttribute("class", "node" + (n.group === "hero" || n.group === "woman" ? " lead" : ""));
+    g.setAttribute("data-id", id);
+    g.setAttribute("tabindex", "0");
+    g.setAttribute("role", "button");
+    g.setAttribute("aria-label", n.name + "，" + GROUP[n.group].name + " · " + n.tag);
+
+    const core = document.createElementNS(NS, "circle");
+    core.setAttribute("class", "core");
+    core.setAttribute("r", n.r.toFixed(1));
+    core.setAttribute("cx", p[0]);
+    core.setAttribute("cy", p[1]);
+    core.setAttribute("fill", n.fill);
+    core.setAttribute("stroke", "none");
+
+    const text = document.createElementNS(NS, "text");
+    text.setAttribute("class", "nlabel");
+    text.setAttribute("x", p[0]);
+    text.setAttribute("y", p[1] + n.r + 15);
+    text.setAttribute("text-anchor", "middle");
+    text.textContent = n.name;
+
+    if(n.accent){
+      const ring = document.createElementNS(NS, "circle");
+      ring.setAttribute("r", n.r + 3);
+      ring.setAttribute("fill", "none");
+      ring.setAttribute("stroke", n.accent);
+      ring.setAttribute("stroke-width", "1.5");
+      ring.setAttribute("opacity", ".9");
+      ring.setAttribute("cx", p[0]);
+      ring.setAttribute("cy", p[1]);
+      g.appendChild(ring);
+    }
+    g.append(core, text);
+    svg.appendChild(g);
+    if(!nodeEls.has(id)) nodeEls.set(id, []);
+    nodeEls.get(id).push({g: g, core: core, panel: panel.id});
+
+    g.addEventListener("pointerenter", e => {
+      if(e.pointerType !== "mouse" || pinned) return;
+      hover = id; activePanel = panel.id; applyState();
+    });
+    g.addEventListener("pointerleave", e => {
+      if(e.pointerType !== "mouse") return;
+      if(hover === id){
+        hover = null;
+        if(!pinned) activePanel = null;
+        applyState();
+      }
+    });
+    g.addEventListener("click", e => {
+      e.stopPropagation();
+      pinned = pinned === id ? null : id;
+      hover = null;
+      activePanel = pinned ? panel.id : null;
+      applyState();
+    });
+    g.addEventListener("keydown", e => {
+      if(e.key === "Enter" || e.key === " "){
+        e.preventDefault();
+        pinned = pinned === id ? null : id;
+        hover = null;
+        activePanel = pinned ? panel.id : null;
+        applyState();
+      }
+    });
+  }
+
+  PANELS.forEach(panel => {
+    const panelLinks = links.filter(l => panel.ids.includes(l.a.id) && panel.ids.includes(l.b.id));
+    const sec = document.createElement("section");
+    sec.className = "cluster";
+
+    const head = document.createElement("div");
+    head.className = "cluster-head";
+    head.innerHTML = '<h2>' + panel.title + '</h2><span class="cluster-meta">' +
+      (panel.meta || (panel.ids.length + ' 人（含丁松言）· ' + panelLinks.length + ' 条')) + '</span>';
+    const note = document.createElement("p");
+    note.className = "cluster-note";
+    note.textContent = panel.note;
+
+    const box = document.createElement("div");
+    box.className = "cluster-svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "net");
+    svg.setAttribute("viewBox", "0 0 " + panel.w + " " + panel.h);
+    svg.setAttribute("role", "group");
+    svg.setAttribute("aria-label", panel.title + "的人物关系图");
+
+    panelLinks.forEach(l => {
+      const a = panel.pos[l.a.id], b = panel.pos[l.b.id];
+      if(!a || !b) return;
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      const len = Math.hypot(dx, dy) || 1;
+      const bend = Math.min(18, len * 0.10);
+      const qx = (a[0] + b[0]) / 2 - dy / len * bend;
+      const qy = (a[1] + b[1]) / 2 + dx / len * bend;
+
+      const path = document.createElementNS(NS, "path");
+      path.setAttribute("class", "edge " + l.raw.kind);
+      path.setAttribute("d", "M" + a[0] + " " + a[1] + " Q" + qx.toFixed(1) + " " + qy.toFixed(1) +
+        " " + b[0] + " " + b[1]);
+      const core = CORE.has(l.a.id) && CORE.has(l.b.id);
+      path.style.strokeWidth = (core ? 1.35 : Math.max(.75, WEIGHT[l.raw.kind] * .9)).toFixed(2);
+      svg.appendChild(path);
+
+      const label = document.createElementNS(NS, "text");
+      label.setAttribute("class", "elabel");
+      label.setAttribute("x", (0.25 * a[0] + 0.5 * qx + 0.25 * b[0]).toFixed(1));
+      label.setAttribute("y", (0.25 * a[1] + 0.5 * qy + 0.25 * b[1] - 4).toFixed(1));
+      label.textContent = l.raw.label;
+      svg.appendChild(label);
+
+      edgeEls.push({link: l, path: path, label: label, panel: panel.id});
+    });
+
+    panel.ids.forEach(id => addNode(panel, svg, id));
+
+    svg.addEventListener("click", () => {
+      if(pinned){ pinned = null; activePanel = null; applyState(); }
+    });
+
+    box.appendChild(svg);
+    sec.append(head, note, box);
+    clusters.appendChild(sec);
+  });
+
+  /* ---- 跨簇线索引：所有分簇图之外的线，单独成卡 ---- */
+  const crossLinks = links.filter(l =>
+    !PANELS.some(p => p.ids.includes(l.a.id) && p.ids.includes(l.b.id))
+  );
+  const cross = document.createElement("section");
+  cross.className = "cluster cross";
+  cross.innerHTML = '<div class="cluster-head"><h2>跨簇线</h2><span class="cluster-meta">' +
+    crossLinks.length + ' 条</span></div>' +
+    '<p class="cluster-note">不画进上面的分簇图，避免跨簇长线；全部 52 条见下方文字清单。</p>' +
+    '<ul class="cross-list">' +
+    crossLinks.map(l => '<li><b>' + l.a.name + '</b> — <b>' + l.b.name +
+      '</b><i>' + l.raw.label + '</i></li>').join('') +
+    '</ul>';
+  clusters.appendChild(cross);
+
+  /* ---- 图例 ---- */
   const nodeLegend = document.getElementById("nodeLegend");
   nodeLegend.insertAdjacentHTML("beforeend", '<span class="lg-title">人</span>');
   nodeLegend.insertAdjacentHTML("beforeend", '<span class="lg"><i class="dot hero"></i>丁松言</span>');
@@ -216,301 +472,37 @@
       '<span class="lg"><i class="ln ' + k + '"></i>' + KIND[k] + '</span>');
   });
 
-  /* ---- 布局：手排的谱系坐标。主角在下方，主线女性排成一道弧；
-       其余人物按师门/同路/敌对/幕后/亲眷分区，避免力导向的随机感。 ---- */
-  const POS = {
-    hero:[600, 650],
-    qy:[400, 350], mu:[330, 500], nuan:[870, 520], qing:[710, 430], zheng:[800, 350], luo:[600, 560],
-    yan:[120, 250], ren:[250, 560], dai:[70, 580], chen:[100, 700], ma:[220, 780],
-    zhen:[400, 650], jiang:[600, 790], quan:[720, 550],
-    tao:[1020, 200], zhengzi:[1120, 260], bai:[1120, 420], pan:[1010, 540],
-    su:[900, 250], xie:[1030, 740], yi:[850, 760], wei:[1090, 780], qin:[1160, 660]
-  };
-
-  function layout(){
-    nodes.forEach(n => {
-      const p = POS[n.id] || [W / 2, H / 2];
-      n.x = p[0];
-      n.y = p[1];
-    });
+  /* ---- 文字版关系清单 ---- */
+  const relTable = document.getElementById("relTable");
+  if(relTable){
+    const tableRows = links.slice().sort((x, y) =>
+      KIND_ORDER.indexOf(x.raw.kind) - KIND_ORDER.indexOf(y.raw.kind) ||
+      x.a.name.localeCompare(y.a.name, "zh") ||
+      x.b.name.localeCompare(y.b.name, "zh")
+    );
+    document.getElementById("relTableSummary").textContent =
+      "文字版关系清单（" + nodes.length + " 人 / " + links.length + " 条）";
+    relTable.innerHTML = '<div class="rel-table-scroll"><table><thead><tr><th>关系</th><th>人物</th><th>依据</th></tr></thead><tbody>' +
+      tableRows.map(l =>
+        '<tr><td>' + KIND[l.raw.kind] + ' · ' + l.raw.label + '</td><td><b>' + l.a.name +
+        '</b> — <b>' + l.b.name + '</b></td><td>' + l.raw.note + '</td></tr>'
+      ).join("") +
+      '</tbody></table></div>';
   }
-
-  layout();
-
-  /* ---- 画图 ---- */
-  const edgeG = document.createElementNS(NS, "g");
-  const elabelG = document.createElementNS(NS, "g");
-  const nodeG = document.createElementNS(NS, "g");
-  svg.append(edgeG, elabelG, nodeG);
-
-  const edgeEls = links.map(l => {
-    const a = l.a, b = l.b;
-    const dx = b.x - a.x, dy = b.y - a.y;
-    const len = Math.hypot(dx, dy) || 1;
-    const bend = Math.min(30, len * 0.10);
-    const qx = (a.x + b.x) / 2 - dy / len * bend;
-    const qy = (a.y + b.y) / 2 + dx / len * bend;
-
-    const path = document.createElementNS(NS, "path");
-    path.setAttribute("class", "edge " + l.raw.kind);
-    path.setAttribute("d", "M" + a.x.toFixed(1) + " " + a.y.toFixed(1) +
-      " Q" + qx.toFixed(1) + " " + qy.toFixed(1) + " " + b.x.toFixed(1) + " " + b.y.toFixed(1));
-    edgeG.appendChild(path);
-
-    const label = document.createElementNS(NS, "text");
-    label.setAttribute("class", "elabel");
-    label.setAttribute("x", (0.25 * a.x + 0.5 * qx + 0.25 * b.x).toFixed(1));
-    label.setAttribute("y", (0.25 * a.y + 0.5 * qy + 0.25 * b.y - 4).toFixed(1));
-    label.textContent = l.raw.label;
-    elabelG.appendChild(label);
-
-    return {link: l, path: path, label: label};
-  });
-
-  const nodeEls = new Map();
-  nodes.forEach(n => {
-    const g = document.createElementNS(NS, "g");
-    g.setAttribute("class", "node" + (n.group === "hero" || n.group === "woman" ? " lead" : ""));
-    g.setAttribute("data-id", n.id);
-    g.setAttribute("tabindex", "0");
-    g.setAttribute("role", "button");
-    g.setAttribute("aria-label", n.name + "，" + GROUP[n.group].name + " · " + n.tag);
-
-    const core = document.createElementNS(NS, "circle");
-    core.setAttribute("class", "core");
-    core.setAttribute("r", n.r.toFixed(1));
-    core.setAttribute("cx", n.x.toFixed(1));
-    core.setAttribute("cy", n.y.toFixed(1));
-    core.setAttribute("fill", n.fill);
-    core.setAttribute("stroke", "none");
-
-    const text = document.createElementNS(NS, "text");
-    text.setAttribute("class", "nlabel");
-    text.setAttribute("x", n.x.toFixed(1));
-    text.setAttribute("y", (n.y + n.r + 15).toFixed(1));
-    text.setAttribute("text-anchor", "middle");
-    text.textContent = n.name;
-
-    if(n.accent){
-      const ring = document.createElementNS(NS, "circle");
-      ring.setAttribute("r", (n.r + 3).toFixed(1));
-      ring.setAttribute("fill", "none");
-      ring.setAttribute("stroke", n.accent);
-      ring.setAttribute("stroke-width", "1.5");
-      ring.setAttribute("opacity", ".9");
-      ring.setAttribute("cx", n.x.toFixed(1));
-      ring.setAttribute("cy", n.y.toFixed(1));
-      g.appendChild(ring);
-    }
-    g.append(core, text);
-    nodeG.appendChild(g);
-    nodeEls.set(n.id, {g: g, core: core});
-  });
-
-  /* ---- 状态 ---- */
-  const MAIN = new Set(["hero","qy","qing","zheng","luo"]);
-  const FULL_VIEW = "0 120 1200 720";
-  const MAIN_VIEW = "300 280 600 420";
-  let scope = "all";
-  let rangeMode = "main";
-  let hover = null;
-  let pinned = null;
-
-  function isMainLink(l){
-    return MAIN.has(l.a.id) && MAIN.has(l.b.id);
-  }
-  function visibleLink(l){
-    if(l.raw.vol > (scope === "1" ? 1 : 3)) return false;
-    return rangeMode === "all" || isMainLink(l);
-  }
-
-  function computeVisible(){
-    const deg = new Map(nodes.map(n => [n.id, 0]));
-    links.forEach(l => {
-      if(!visibleLink(l)) return;
-      deg.set(l.a.id, deg.get(l.a.id) + 1);
-      deg.set(l.b.id, deg.get(l.b.id) + 1);
-    });
-    return deg;
-  }
-
-  function bioOf(n){
-    if(CHAR[n.id]) return CHAR[n.id].bio;
-    if(n.desc) return n.desc;
-    const c = CAST.find(c => c.name === n.name);
-    return c ? c.text : "";
-  }
-
-  function renderPanel(id){
-    detailPanel.classList.toggle("on", !!id);
-    if(!id){
-      detail.innerHTML = "";
-      return;
-    }
-    const n = nodeMap.get(id);
-    detailPanel.classList.toggle("left", n.x > W / 2);
-    const vis = links.filter(l => visibleLink(l) && (l.a.id === id || l.b.id === id));
-    const rows = vis.slice().sort((x, y) => {
-      return KIND_ORDER.indexOf(x.raw.kind) - KIND_ORDER.indexOf(y.raw.kind) ||
-        (x.raw.kind === y.raw.kind ? (x.raw.label > y.raw.label ? 1 : -1) : 0);
-    }).map(l => {
-      const other = l.a.id === id ? l.b : l.a;
-      return '<li><span class="ln-kind ' + l.raw.kind + '"></span><b>' + other.name +
-        '</b><i>' + l.raw.label + '</i><p>' + l.raw.note + '</p></li>';
-    }).join("");
-
-    const isWoman = ["qy","qing","zheng","luo"].includes(id);
-    const link = isWoman
-      ? '<a class="roll-link" href="index.html?who=' + id + '">在长卷里只看' + n.name + ' →</a>'
-      : (id === "hero" ? '<a class="roll-link" href="index.html">回长卷看时间轴 →</a>' : "");
-
-    const headDot = n.group === "woman"
-      ? '<span class="dot ink" style="--ring:' + n.accent + '"></span>'
-      : (n.group === "hero" ? '<span class="dot hero"></span>' : '<span class="dot"></span>');
-    detail.innerHTML =
-      '<div class="detail-head">' + headDot +
-      '<h3>' + n.name + '</h3><span class="tag">' + GROUP[n.group].name + ' · ' + n.tag + '</span></div>' +
-      '<p class="detail-bio">' + bioOf(n) + '</p>' +
-      (rows ? '<ul class="detail-rel">' + rows + '</ul>' : '<p class="detail-bio">这一卷里还没有与他人的连线。</p>') +
-      link;
-  }
-
-  function neighborsOf(id, deg){
-    const set = new Set();
-    links.forEach(l => {
-      if(!visibleLink(l)) return;
-      if(l.a.id === id) set.add(l.b.id);
-      if(l.b.id === id) set.add(l.a.id);
-    });
-    return set;
-  }
-
-  function updateViewCount(deg){
-    const shownNodes = nodes.filter(n => deg.get(n.id) > 0).length;
-    const shownLinks = links.filter(visibleLink).length;
-    viewCount.textContent = (rangeMode === "main" ? "主线" : "全部") + " · " +
-      shownNodes + " 人 / " + shownLinks + " 条";
-  }
-
-  function applyState(){
-    const deg = computeVisible();
-    let active = pinned || hover;
-    if(active && deg.get(active) === 0){
-      hover = null; pinned = null; active = null;
-    }
-    const near = active ? neighborsOf(active) : null;
-
-    edgeEls.forEach(e => {
-      const vis = visibleLink(e.link);
-      e.path.style.display = vis ? "" : "none";
-      e.label.style.display = vis ? "" : "none";
-      if(!vis) return;
-      const on = !!active && (e.link.a.id === active || e.link.b.id === active);
-      e.path.classList.toggle("on", on);
-      e.path.classList.toggle("dim", !!active && !on);
-      e.label.classList.toggle("on", on);
-    });
-
-    nodeEls.forEach((rec, id) => {
-      const inRange = rangeMode === "all" || MAIN.has(id);
-      rec.g.style.display = inRange ? "" : "none";
-      if(!inRange) return;
-      const vis = deg.get(id) > 0;
-      rec.g.classList.toggle("off", !vis);
-      rec.g.setAttribute("aria-disabled", vis ? "false" : "true");
-      if(!active){
-        rec.g.classList.remove("dim", "active");
-        return;
-      }
-      rec.g.classList.toggle("active", id === active);
-      rec.g.classList.toggle("dim", !(id === active || near.has(id)));
-    });
-
-    updateViewCount(deg);
-    renderPanel(pinned);
-  }
-
-  /* ---- 交互 ---- */
-  nodes.forEach(n => {
-    const rec = nodeEls.get(n.id);
-    const g = rec.g;
-    g.addEventListener("pointerenter", e => {
-      if(e.pointerType !== "mouse" || pinned) return;
-      hover = n.id;
-      applyState();
-    });
-    g.addEventListener("pointerleave", e => {
-      if(e.pointerType !== "mouse") return;
-      if(hover === n.id){ hover = null; applyState(); }
-    });
-    g.addEventListener("click", e => {
-      e.stopPropagation();
-      pinned = pinned === n.id ? null : n.id;
-      hover = null;
-      applyState();
-    });
-    g.addEventListener("keydown", e => {
-      if(e.key === "Enter" || e.key === " "){
-        e.preventDefault();
-        pinned = pinned === n.id ? null : n.id;
-        hover = null;
-        applyState();
-      }
-    });
-  });
-
-  svg.addEventListener("click", () => {
-    if(pinned){ pinned = null; applyState(); }
-  });
 
   cardClose.addEventListener("click", () => {
-    hover = null;
-    pinned = null;
-    applyState();
+    hover = null; pinned = null; activePanel = null; applyState();
   });
 
-  const scopeBox = document.getElementById("scope");
-  scopeBox.addEventListener("click", e => {
-    const btn = e.target.closest("button[data-scope]");
-    if(!btn) return;
-    scope = btn.dataset.scope;
-    scopeBox.querySelectorAll("button").forEach(b => {
-      const on = b === btn;
-      b.classList.toggle("on", on);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
+  if(relTableWrap){
+    relTableWrap.addEventListener("toggle", () => {
+      if(relTableWrap.open){
+        hover = null; pinned = null; activePanel = null; applyState();
+      }
     });
-    hover = null;
-    pinned = null;
-    applyState();
-  });
-
-  const rangeBox = document.getElementById("range");
-  rangeBox.addEventListener("click", e => {
-    const btn = e.target.closest("button[data-range]");
-    if(!btn) return;
-    rangeMode = btn.dataset.range;
-    rangeBox.querySelectorAll("button").forEach(b => {
-      const on = b === btn;
-      b.classList.toggle("on", on);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-    hover = null;
-    pinned = null;
-    scroller.classList.toggle("main", rangeMode === "main");
-    svg.setAttribute("viewBox", rangeMode === "main" ? MAIN_VIEW : FULL_VIEW);
-    applyState();
-    requestAnimationFrame(centerNet);
-  });
-
-  svg.setAttribute("viewBox", MAIN_VIEW);
-  applyState();
-
-  /* 窄屏：关系图比屏幕宽，先把内容滑到中间 */
-  function centerNet(){
-    if(window.innerWidth >= 760 || !scroller) return;
-    scroller.scrollLeft = Math.max(0, (scroller.scrollWidth - scroller.clientWidth) / 2);
   }
-  centerNet();
+
+  applyState();
 })();
 </script>
 </body>

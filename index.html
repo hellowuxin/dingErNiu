@@ -41,7 +41,7 @@
   .bar{height:2px;background:rgba(231,222,208,.7)}
   .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a98a,#a8456b);transition:width .12s linear}
 
-  /* 此刻：底部常驻状态条，截至当前章五个人各自最后一件批注 */
+  /* 此刻：底部常驻状态条，截至当前章四个人各自最后一件批注 */
   .present{position:fixed;left:0;right:0;bottom:0;z-index:8;background:rgba(246,241,232,.97);
     backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line)}
   .present-in{max-width:1200px;margin:0 auto;padding:6px 26px 7px;display:flex;align-items:baseline;gap:16px}
@@ -184,7 +184,7 @@
     <span><b id="nCh">—</b> 章位</span>
     <span><b id="nEv">—</b> 件批注</span>
     <span><b>4</b> 个人</span>
-    <span>卷一 <a href="#vol1">60</a> · 卷二 <a href="#vol2">117</a> · 卷三 <a href="#vol3">128</a>（第 108、109 章两更合一，只占一格）</span>
+    <span>卷一 <a href="#vol1">60</a> 格 · 卷二 <a href="#vol2">117</a> 格 · 卷三 <a href="#vol3">128</a> 格（第 108、109 章两更合一，只占一格）</span>
   </div>
 
   <div class="legendrow">
@@ -272,7 +272,7 @@
     if(i === 0 || rows[i - 1].vol !== r.vol){
       const v = VOLS[r.vol - 1];
       const n = EVENTS.filter(e => e.vol === r.vol).length;
-      const total = v.chapters - ((v.merged || [])[0] ? 1 : 0);
+      const total = v.chapters;
       out.push(
         '<li class="volhead" id="vol' + r.vol + '">' +
           '<span class="vtag">第' + CN[r.vol] + '卷</span>' +
@@ -410,7 +410,7 @@
     railDots.push(d);
   });
 
-  /* ---- 此刻：截至当前章，五个人各自最后一件批注 ---- */
+  /* ---- 此刻：截至当前章，四个人各自最后一件批注 ---- */
   const present = document.getElementById("present");
   const presentIn = document.getElementById("presentIn");
   const presentToggle = document.getElementById("presentToggle");
