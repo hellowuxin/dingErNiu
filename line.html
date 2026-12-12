@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一条感情线｜《剑烛大荒》</title>
+<link rel="stylesheet" href="site.css">
+<style>
+  /* 这一页只放长评自己的东西：称呼条、曲线、阶段、判词、后事、小图 */
+  .aliascap{font-size:11.6px;color:var(--dim);letter-spacing:.08em;margin-top:20px}
+  .aliasbar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+  .aliasbar .a{display:inline-flex;align-items:center;gap:8px;background:var(--card);
+    border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.4px;color:#5b5347}
+  .aliasbar .a b{font-weight:600;color:var(--ink)}
+  .aliasbar .a span{color:var(--dim);font-size:11.4px;letter-spacing:.03em}
+
+  .block{margin-top:44px}
+  .block > h2{font-family:"Songti SC","STSong",serif;font-size:19px;font-weight:700;margin:0 0 6px;letter-spacing:.04em}
+  .block > .sub{font-size:12.4px;color:var(--dim);margin:0 0 18px}
+
+  .chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 10px 6px}
+  .chart svg{display:block;width:100%;height:auto}
+  .legend{display:flex;gap:18px;align-items:center;font-size:12px;color:#6b6256;padding:8px 8px 4px}
+  .legend i{display:inline-block;width:22px;height:0;vertical-align:middle;margin-right:7px}
+  .legend .her i{border-top:2.2px solid currentColor}
+  .legend .him i{border-top:2px dashed currentColor;opacity:.55}
+  .legend .her{color:#8a6d2f}
+
+  .stage{border-top:1px dashed var(--line);padding:26px 0 4px}
+  .stage:first-of-type{border-top:0}
+  .stage h3{font-family:"Songti SC","STSong",serif;font-size:17.5px;font-weight:700;margin:0 0 4px;letter-spacing:.02em}
+  .stage .r{font-size:11.8px;color:var(--dim);letter-spacing:.08em;margin-bottom:12px}
+  .stage p{margin:0 0 14px;font-size:15px;line-height:2.05;color:#3d372f}
+
+  .verdict{margin-top:46px;padding:26px 28px;background:var(--card);border:1px solid var(--line);
+    border-left:3px solid var(--seal);border-radius:4px}
+  .verdict .lb{font-size:11.6px;letter-spacing:.28em;color:var(--dim);margin-bottom:10px}
+  .verdict q{font-family:"Songti SC","STSong",serif;font-size:24px;line-height:1.7;color:var(--ink);quotes:none;letter-spacing:.03em}
+
+  details.after{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 18px}
+  details.after summary{cursor:pointer;list-style:none;padding:15px 0;font-size:13.4px;color:#6b6256;letter-spacing:.06em}
+  details.after summary::-webkit-details-marker{display:none}
+  details.after summary::before{content:"▸ ";color:var(--seal)}
+  details.after[open] summary::before{content:"▾ "}
+  details.after .body{padding:2px 0 18px;border-top:1px dashed var(--line);font-size:13.6px;line-height:1.95;color:#544b40}
+  details.after .body p{margin:10px 0 0}
+  .note{font-size:12.6px;color:var(--dim);line-height:1.9;margin-top:12px}
+
+  .graph{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+  .graph svg{display:block;width:100%;height:auto}
+
+  .backlink{display:inline-block;margin-top:34px;font-size:13px;color:#5b5347;text-decoration:none;
+    border-bottom:1px dashed #c9b79a}
+  .backlink:hover{color:var(--ink);border-color:#a3988a}
+
+  .pending{margin-top:36px;padding:28px;background:var(--card);border:1px dashed var(--line);border-radius:10px;
+    font-size:14px;color:#5b5347;line-height:2}
+  .pending b{color:var(--ink)}
+
+  @media (max-width:640px){
+    .block{margin-top:34px}
+    .stage p{font-size:14.4px;line-height:1.95}
+    .verdict{padding:20px;margin-top:36px}
+    .verdict q{font-size:20px}
+    .legend{flex-wrap:wrap;gap:10px 14px}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="col">
+    <nav class="navrow" id="nav"></nav>
+    <div id="page"></div>
+    <footer>
+      非官方读者向整理，不收录小说正文；引文仅为指认，版权归原作者与权利人所有。
+      详见 <a href="NOTICE.md">NOTICE</a>。
+    </footer>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  const D = window.STORY_DATA;
+  const ORDER = ["qy","qing","zheng","luo"];
+  const NAMES = {qy:"季寒衣", qing:"苏青璃", zheng:"郑朱曦", luo:"罗十二娘"};
+  const PILLS = [{k:"home", n:"丁松言", href:"index.html"}]
+    .concat(ORDER.map(k => ({k:k, n:NAMES[k], href:"line.html?who=" + k})))
+    .concat([{k:"color", n:"人物色卡", href:"设定/色卡.html"}]);
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+  function qs(k){ const m = location.search.match(new RegExp("[?&]" + k + "=([^&]+)")); return m ? decodeURIComponent(m[1]) : null; }
+
+  /* 全书章序：第一卷 60，第二卷 118，第三卷 128；x 轴按累计章号，不含 y 数字 */
+  const TOTAL = D.VOLS.reduce((s, v) => s + v.chapters, 0);
+  const OFFSET = {}; let acc = 0;
+  D.VOLS.forEach(v => { OFFSET[v.id] = acc; acc += v.chapters; });
+  function xOf(vol, ch){ return OFFSET[vol] + (ch - 1); }
+
+  const NARROW = window.innerWidth < 640;
+  const W = NARROW ? 420 : 820, H = NARROW ? 250 : 300,
+        PL = NARROW ? 14 : 30, PR = NARROW ? 10 : 22, PT = 16, PB = NARROW ? 34 : 40;
+  function sx(i){ return PL + (i / (TOTAL - 1)) * (W - PL - PR); }
+  function sy(v){ return PT + (100 - v) / 100 * (H - PT - PB); }
+
+  /* 单调三次平滑：过每一个点，不过冲 */
+  function smoothPath(pts){
+    if(pts.length === 1) return "M" + pts[0].x + " " + pts[0].y;
+    const n = pts.length, m = [];
+    for(let i = 0; i < n - 1; i++) m[i] = (pts[i+1].y - pts[i].y) / (pts[i+1].x - pts[i].x);
+    const t = new Array(n);
+    t[0] = m[0]; t[n-1] = m[n-2];
+    for(let i = 1; i < n - 1; i++) t[i] = (m[i-1] * m[i] <= 0) ? 0 : (m[i-1] + m[i]) / 2;
+    for(let i = 0; i < n - 1; i++){
+      if(m[i] === 0){ t[i] = 0; t[i+1] = 0; continue; }
+      const a = t[i] / m[i], b = t[i+1] / m[i], s = a*a + b*b;
+      if(s > 9){ const tau = 3 / Math.sqrt(s); t[i] = tau * a * m[i]; t[i+1] = tau * b * m[i]; }
+    }
+    let d = "M" + pts[0].x + " " + pts[0].y;
+    for(let i = 0; i < n - 1; i++){
+      const h = (pts[i+1].x - pts[i].x) / 3;
+      d += " C" + (pts[i].x + h).toFixed(2) + " " + (pts[i].y + t[i]*h).toFixed(2) + " " +
+                 (pts[i+1].x - h).toFixed(2) + " " + (pts[i+1].y - t[i+1]*h).toFixed(2) + " " +
+                 pts[i+1].x + " " + pts[i+1].y;
+    }
+    return d;
+  }
+
+  function renderChart(k){
+    const color = D.WHOS[k][1];
+    const evs = D.EVENTS.filter(e => e.who === k).sort((a,b) => xOf(a.vol,a.ch) - xOf(b.vol,b.ch));
+    const him = D.HIM[k] || {};
+    const herPts = [], himPts = [], dots = [];
+    evs.forEach(e => {
+      const x = sx(xOf(e.vol, e.ch));
+      herPts.push({x:x, y:sy(e.aff)});
+      dots.push({x:x, y:sy(e.aff), c:color, t:"第 " + e.vol + " 卷 第 " + e.ch + " 章 · " + e.title});
+      const hv = him[e.vol + "-" + e.ch];
+      if(typeof hv === "number"){
+        himPts.push({x:x, y:sy(hv)});
+        dots.push({x:x, y:sy(hv), c:"#2b2721", o:.5, t:"第 " + e.vol + " 卷 第 " + e.ch + " 章 · " + e.title + "（他）"});
+      }
+    });
+
+    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(NAMES[k]) + '的感情线">';
+    /* 横线只做高度参考，不标数字 */
+    [0,25,50,75,100].forEach(v => {
+      svg += '<line x1="' + PL + '" x2="' + (W-PR) + '" y1="' + sy(v) + '" y2="' + sy(v) +
+             '" stroke="#e7ded0" stroke-width="1" stroke-dasharray="' + (v===0||v===100?"0":"3 5") + '"/>';
+    });
+    /* 卷界线 */
+    D.VOLS.forEach((v,i) => {
+      const x0 = i === 0 ? PL : sx(OFFSET[v.id]);
+      if(i > 0) svg += '<line x1="' + x0 + '" x2="' + x0 + '" y1="' + PT + '" y2="' + (H-PB) +
+                      '" stroke="#d9cdba" stroke-width="1" stroke-dasharray="2 6"/>';
+      const xMid = sx(OFFSET[v.id] + v.chapters/2 - .5);
+      svg += '<text x="' + xMid + '" y="' + (H-(NARROW?10:14)) + '" text-anchor="middle" font-size="' + (NARROW?13:11.5) + '" fill="#a3988a" letter-spacing="1">' +
+             esc(v.name) + '</text>';
+    });
+    if(himPts.length) svg += '<path d="' + smoothPath(himPts) + '" fill="none" stroke="#2b2721" stroke-width="1.7" stroke-dasharray="5 5" opacity=".45" stroke-linecap="round"/>';
+    svg += '<path d="' + smoothPath(herPts) + '" fill="none" stroke="' + color + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
+    dots.forEach(d => {
+      svg += '<circle cx="' + d.x.toFixed(1) + '" cy="' + d.y.toFixed(1) + '" r="2.6" fill="' + d.c + '" opacity="' + (d.o||.95) + '"><title>' + esc(d.t) + '</title></circle>';
+    });
+    svg += '</svg>';
+
+    return '<div class="chart">' + svg +
+      '<div class="legend" style="color:' + color + '">' +
+        '<span class="her"><i></i>她</span>' +
+        (himPts.length ? '<span class="him" style="color:#2b2721"><i></i>他</span>' : '') +
+        '<span style="color:#a3988a">深浅不写数字；两条线不排序</span>' +
+      '</div></div>';
+  }
+
+  function vname(v){ const x = D.VOLS.find(x => x.id === v); return x ? x.name : ("第 " + v + " 卷"); }
+
+  /* 同一称呼跨卷合并成一段：丁轻烟 1·1–1·50，季寒衣 1·51–3·128 */
+  function renderAlias(k){
+    const rows = D.ALIAS[k] || [];
+    if(!rows.length) return "";
+    const merged = [];
+    rows.forEach(r => {
+      const last = merged[merged.length - 1];
+      if(last && last.name === r[3]){
+        last.eVol = r[0]; last.eCh = r[2];
+      } else {
+        merged.push({name:r[3], sVol:r[0], sCh:r[1], eVol:r[0], eCh:r[2]});
+      }
+    });
+    const chips = merged.map(m => {
+      const range = (m.sVol === m.eVol)
+        ? (m.sVol + "·" + m.sCh + (m.eCh > m.sCh ? "–" + m.eCh : ""))
+        : (m.sVol + "·" + m.sCh + "–" + m.eVol + "·" + m.eCh);
+      return '<span class="a"><b>' + esc(m.name) + '</b><span>' + range + '</span></span>';
+    }).join("");
+    return '<div class="aliascap">她叫过的名字</div><div class="aliasbar">' + chips + '</div>';
+  }
+
+  function renderStages(line){
+    return line.stages.map(s => {
+      const r = vname(s.vol) + " · " + s.from + "–" + s.to + " 章";
+      return '<section class="stage"><h3>' + esc(s.title) + '</h3><div class="r">' + r + '</div>' +
+        s.text.map(p => '<p>' + esc(p) + '</p>').join("") + '</section>';
+    }).join("");
+  }
+
+  /* 只画以她为中心的关系：她、主角、与她直接相连的人；语义写在线上，不靠线型区分 */
+  function renderGraph(k){
+    const nodes = D.NET.nodes, links = D.NET.links;
+    const me = nodes.find(n => n.id === k);
+    const hero = nodes.find(n => n.id === "hero");
+    const nb = [];
+    links.forEach(l => {
+      if(l.a === k && l.b !== "hero") nb.push({id:l.b, l:l});
+      else if(l.b === k && l.a !== "hero") nb.push({id:l.a, l:l});
+    });
+    const gw = 380, gh = 330, cx = gw/2, cy = 152, R = 116, RY = 98;
+    const pos = {};
+    pos[k] = {x:cx, y:cy};
+    pos["hero"] = {x:cx, y:gh - 32};
+    nb.forEach((n, i) => {
+      const step = Math.PI * 2 / Math.max(1, nb.length);
+      const a = -Math.PI/2 + step/2 + i * step;   /* 错开半格，避免有人正好压在「她—丁松言」那条竖线上 */
+      pos[n.id] = {x:cx + Math.cos(a) * R, y:cy + Math.sin(a) * RY};
+    });
+
+    let s = '<svg viewBox="0 0 ' + gw + ' ' + gh + '" role="img" aria-label="' + esc(NAMES[k]) + '的关系">';
+    /* 先画线，后画点 */
+    const edges = [];
+    nb.forEach(n => edges.push({other:n.id, l:n.l}));
+    links.forEach(l => { if((l.a === k && l.b === "hero") || (l.b === k && l.a === "hero")) edges.push({other:"hero", l:l}); });
+
+    edges.forEach((e, i) => {
+      const p1 = pos[k], p2 = pos[e.other];
+      if(!p2) return;
+      const mx = p1.x + (p2.x - p1.x) * .55, my = p1.y + (p2.y - p1.y) * .55;
+      const dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.max(1, Math.hypot(dx, dy));
+      const off = (i % 2 ? 1 : -1) * 7;
+      const lx = mx + (-dy / len) * off, ly = my + (dx / len) * off;
+      s += '<line x1="' + p1.x + '" y1="' + p1.y + '" x2="' + p2.x + '" y2="' + p2.y +
+           '" stroke="#d9cdba" stroke-width="1.1"/>';
+      s += '<text x="' + lx + '" y="' + ly + '" text-anchor="middle" font-size="9.5" fill="#a3988a" ' +
+           'stroke="#fffdfa" stroke-width="3.2" paint-order="stroke">' + esc(e.l.label) + '</text>';
+    });
+
+    const meColor = D.WHOS[k][1];
+    s += '<circle cx="' + pos[k].x + '" cy="' + pos[k].y + '" r="7" fill="' + meColor + '"/>';
+    s += '<text x="' + pos[k].x + '" y="' + (pos[k].y - 15) + '" text-anchor="middle" font-size="12.5" fill="#2b2721" font-weight="600">' + esc(NAMES[k]) + '</text>';
+    s += '<circle cx="' + pos["hero"].x + '" cy="' + pos["hero"].y + '" r="6" fill="#2b2721"/>';
+    s += '<text x="' + (pos["hero"].x + 12) + '" y="' + (pos["hero"].y + 4) + '" text-anchor="start" font-size="11.5" fill="#857b70">丁松言</text>';
+
+    nb.forEach(n => {
+      const p = pos[n.id];
+      const node = nodes.find(x => x.id === n.id);
+      s += '<circle cx="' + p.x + '" cy="' + p.y + '" r="4.6" fill="#fffdfa" stroke="#c9b79a" stroke-width="1.1"/>';
+      const dy = p.y < cy ? -10 : 18;
+      s += '<text x="' + p.x + '" y="' + (p.y + dy) + '" text-anchor="middle" font-size="10.8" fill="#6b6256">' +
+           esc(node ? node.name : "") + '</text>';
+    });
+    s += '</svg>';
+    return '<div class="graph">' + s + '</div>' +
+      '<div class="note">只画从她出发的线；关系写在线旁，不靠线型猜。</div>';
+  }
+
+  function renderNav(active){
+    return PILLS.map(p => '<a class="pill"' + (p.k === active ? ' aria-current="page"' : '') +
+      ' href="' + p.href + '">' + esc(p.n) + '</a>').join("");
+  }
+
+  function render(){
+    const k = qs("who") || "qy";
+    if(ORDER.indexOf(k) < 0){ location.replace("index.html"); return; }
+    const line = D.LINES[k] || {};
+    const ch = D.CHAR[k];
+    const name = NAMES[k];
+    document.title = name + " · 一条感情线｜《剑烛大荒》";
+    document.getElementById("nav").innerHTML = renderNav(k);
+
+    if(!line.stages){
+      document.getElementById("page").innerHTML =
+        '<div class="kicker">《剑烛大荒》· 一条感情线</div>' +
+        '<h1>' + esc(name) + '<small>' + esc(line.epithet || "") + '</small></h1>' +
+        '<div class="lead">' + esc(line.hook || "") + '</div>' +
+        renderAlias(k) +
+        '<div class="pending"><b>这篇还在写。</b><br>四条线里的这一条，长评尚未动笔。先把已有的称呼与事件留着，等写到她时再补。<br>' +
+        '先读 <a href="line.html?who=qy">季寒衣</a>，或回到 <a href="index.html">丁松言</a>。</div>';
+      return;
+    }
+
+    document.getElementById("page").innerHTML =
+      '<div class="kicker">《剑烛大荒》· 一条感情线</div>' +
+      '<h1>' + esc(name) + '<small>' + esc(line.epithet) + '</small></h1>' +
+      '<div class="lead">' + esc(line.hook) + '</div>' +
+      renderAlias(k) +
+      '<section class="block"><h2>两条线</h2><div class="sub">她这一条是实线，他这一条是虚线；越往上越近。</div>' +
+        renderChart(k) + '</section>' +
+      '<section class="block"><h2>她怎么走到这里</h2><div class="sub">不逐章复述，只按关系的样子分段。</div>' +
+        renderStages(line) + '</section>' +
+      '<div class="verdict"><div class="lb">判词</div><q>' + esc(line.verdict) + '</q></div>' +
+      '<details class="after"><summary>后事（点开有剧透）</summary><div class="body">' +
+        line.aftercare.map(p => '<p>' + esc(p) + '</p>').join("") + '</div></details>' +
+      '<section class="block"><h2>她的关系</h2><div class="sub">背景板：这些线解释她为什么那样做。</div>' +
+        renderGraph(k) + '</section>' +
+      '<a class="backlink" href="index.html">← 回到丁松言</a>';
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

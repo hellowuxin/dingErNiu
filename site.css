@@ -1,5 +1,5 @@
-/* 三个页面共用的外壳：纸色 token、导航、页头、页脚、宽度。
-   页面自己的东西（长卷章轴、关系网 SVG、色卡样本行）仍留在各页的 <style> 里。 */
+/* 所有页面共用的外壳：纸色 token、导航、页头、页脚、宽度。
+   页面自己的东西（首页对比条、长评曲线与关系小图、色卡样本行）留在各页的 <style> 里。 */
 
 :root{
   --paper:#f6f1e8;--card:#fffdfa;--ink:#2b2721;--muted:#857b70;--dim:#a3988a;--line:#e7ded0;
@@ -17,7 +17,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opa
   background-image:var(--grain);background-size:180px 180px}
 a{color:inherit}
 
-/* 外壳 1200，阅读列 880：长卷用 .col，关系网与色卡用整壳宽 */
+/* 外壳 1200，阅读列 880：长评用 .col，色卡用整壳宽 */
 .shell{max-width:1200px;margin:0 auto;padding:30px 26px 80px}
 .col{max-width:880px;margin:0 auto}
 
