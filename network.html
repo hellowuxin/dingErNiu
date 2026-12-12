@@ -3,25 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>人物关系网｜《剑烛大荒》</title>
+<title>附录 · 人物关系网｜《剑烛大荒》</title>
+<link rel="stylesheet" href="site.css">
 <style>
-  :root{--paper:#f6f1e8;--card:#fffdfa;--ink:#2b2721;--muted:#857b70;--line:#e7ded0}
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{background:radial-gradient(1100px 600px at 12% -12%,#fffdf8 0%,rgba(255,253,248,0) 62%),var(--paper);
-    color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
-    font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:1180px;margin:0 auto;padding:30px 26px 48px}
-  .navrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#857b70;text-decoration:none;
-    border:1px solid #e2d8c8;border-radius:999px;padding:5px 12px;background:rgba(255,253,250,.6)}
-  .pill:hover{color:#2b2721;border-color:#c9b79a}
-  .pill[aria-current=page]{background:var(--ink);border-color:var(--ink);color:#fdf8ef}
-  .kicker{font-size:12.5px;letter-spacing:.2em;color:var(--muted);margin-bottom:8px}
-  h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:33px;margin:0;font-weight:700;letter-spacing:.02em}
-  h1 small{display:block;font-size:14.5px;font-weight:400;color:var(--muted);letter-spacing:.05em;margin-top:10px}
-  .lead{font-size:13.6px;color:#4a443c;margin:12px 0 4px;max-width:820px}
-
   .toolbar{display:flex;justify-content:space-between;align-items:flex-start;gap:14px 26px;flex-wrap:wrap;margin:16px 0 14px}
   .controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .view-count{font-size:11.5px;color:#a3988a;letter-spacing:.02em;margin-left:2px}
@@ -104,15 +88,11 @@
   .detail-rel b{font-weight:600;color:#2b2721}
   .detail-rel i{font-style:normal;font-size:11px;color:#a8456b;margin-left:6px}
   .detail-rel p{margin:2px 0 0;color:#7a7064;font-size:12px}
-  .story-link{display:inline-block;margin-top:12px;font-size:12.5px;text-decoration:none;color:#a8456b;
+  .roll-link{display:inline-block;margin-top:12px;font-size:12.5px;text-decoration:none;color:#a8456b;
     border-bottom:1px dashed #e2c6d2}
-  .story-link:hover{color:#8d3457}
+  .roll-link:hover{color:#8d3457}
 
-  footer{margin-top:22px;font-size:12px;color:#a3988a;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}
-  footer a{color:#a8456b;text-decoration:none;border-bottom:1px dashed #e2c6d2}
   @media (max-width:760px){
-    .wrap{padding:22px 14px 40px}
-    h1{font-size:25px}
     .net-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
     #net{min-width:1000px}
     .net-scroll.main #net{min-width:450px}
@@ -123,18 +103,18 @@
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="shell">
   <div class="navrow">
-    <a class="pill" href="index.html">← 事件图</a>
-    <a class="pill" href="network.html" aria-current="page">人物关系网</a>
-    <a class="pill" href="设定/色卡.html">人物色卡 →</a>
+    <a class="pill" href="index.html">长卷</a>
+    <a class="pill" href="network.html" aria-current="page">人物关系 · 附录</a>
+    <a class="pill" href="设定/色卡.html">人物色卡</a>
   </div>
 
   <div class="kicker">《剑烛大荒》· 爱潜水的乌贼</div>
   <h1>人物关系网
     <small>丁松言与他周围的人 · <span id="nNodes">—</span> 人 · <span id="nLinks">—</span> 条关系</small>
   </h1>
-  <p class="lead">线是按关系类型画的：亲缘、师徒、同门、恩义、敌对、幕后。默认只显示丁松言、五位女性与她们之间的直接关系；点「全部人物」展开 23 人。点一个人物只看和他有关的线，再点空白处取消。</p>
+  <p class="lead">这张图答的是「谁和谁有什么关系」，不答「第几章变的」——时间上的变化看长卷。线按关系类型画：亲缘、师徒、同门、恩义、敌对、幕后。默认只显示丁松言、五位女性与她们之间的直接关系；点「全部人物」展开 23 人。点一个人物只看和他有关的线，再点空白处取消。</p>
 
   <div class="toolbar">
     <div class="controls">
@@ -169,7 +149,7 @@
   <footer>
     关系依据正文归纳，只保留有明确依据的连线；章号取关键转折，不代替原文。<br>
     节点不按阵营上色：主角与五位女性是墨点，女性节点外有一道自己的色环；其余人物是较浅的墨点，阵营见人物卡。<br>
-    回 <a href="index.html">事件图</a> 看五条温度曲线，或从图例进 <a href="story.html?who=qy">单人剧情页</a>。
+    回 <a href="index.html">长卷</a> 看时间轴；点「在长卷里只看某人」会带 <code>?who=</code> 进长卷，只留她一条线。
   </footer>
 </div>
 
@@ -380,8 +360,8 @@
 
     const isWoman = ["qy","mu","nuan","qing","zheng"].includes(id);
     const link = isWoman
-      ? '<a class="story-link" href="story.html?who=' + id + '">看' + n.name + '的完整时间线 →</a>'
-      : (id === "hero" ? '<a class="story-link" href="index.html">回事件图看五条温度曲线 →</a>' : "");
+      ? '<a class="roll-link" href="index.html?who=' + id + '">在长卷里只看' + n.name + ' →</a>'
+      : (id === "hero" ? '<a class="roll-link" href="index.html">回长卷看时间轴 →</a>' : "");
 
     const headDot = n.group === "woman"
       ? '<span class="dot ink" style="--ring:' + n.accent + '"></span>'

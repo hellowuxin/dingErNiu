@@ -3,551 +3,582 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>美人线 · 关系温度｜《剑烛大荒》</title>
+<title>长卷 · 一百七十七章｜《剑烛大荒》</title>
+<link rel="stylesheet" href="site.css">
 <style>
-  :root{--paper:#f6f1e8;--card:#fffdfa;--ink:#2b2721;--muted:#857b70;--line:#e7ded0}
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{background:radial-gradient(1100px 600px at 12% -12%,#fffdf8 0%,rgba(255,253,248,0) 62%),var(--paper);
-    color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
-    font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:1420px;margin:0 auto;padding:30px 26px 48px}
-  .kicker{font-size:12.5px;letter-spacing:.2em;color:var(--muted);margin-bottom:8px}
-  h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:33px;margin:0;font-weight:700;letter-spacing:.02em}
-  h1 small{display:block;font-size:14.5px;font-weight:400;color:var(--muted);letter-spacing:.05em;margin-top:10px}
-  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:16px}
-  .src{font-size:12.5px;color:var(--muted);text-align:right;line-height:1.9;border-left:2px solid var(--line);padding-left:14px}
-  .src a{color:#a8456b;text-decoration:none;border-bottom:1px dashed #e2c6d2}
+  html{scroll-behavior:smooth}
+  body{padding-bottom:20px}
 
-  .volbar{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:10px 0 8px}
-  .volbar button{font:inherit;font-size:12.8px;color:#5b5347;background:var(--card);border:1px solid var(--line);
-    border-radius:12px;padding:7px 14px;cursor:pointer;display:inline-flex;align-items:baseline;gap:8px;transition:.18s}
-  .volbar button:hover{border-color:#c9b79a;color:#2b2721}
-  .volbar button small{font-size:10.5px;color:#a3988a;letter-spacing:.02em}
-  .volbar button.on{background:var(--ink);border-color:var(--ink);color:#fdf8ef}
-  .volbar button.on small{color:#d8cbb5}
-  .volmeta{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:12.4px;color:var(--muted);
-    min-height:24px;margin:0 0 14px}
-  .volmeta b{color:var(--ink);font-size:13.2px;font-weight:600}
-  .volmeta .sep{width:1px;height:11px;background:var(--line)}
-  .volmeta .dim{color:#a3988a}
-  .navlinks{margin-left:auto;align-self:center;display:flex;flex-wrap:wrap;gap:14px}
-  .netlink{margin-left:0;align-self:center;font-size:12.5px;color:#a8456b;text-decoration:none;
-    border-bottom:1px dashed #e2c6d2;padding:2px 0}
-  .netlink:hover{color:#8d3457}
+  .seal{display:inline-grid;grid-template-columns:1fr 1fr;width:30px;height:30px;
+    border:1.5px solid var(--seal);color:var(--seal);font-family:"Songti SC","STSong",serif;font-size:10px;line-height:1;
+    vertical-align:middle;margin-left:12px;padding:2px;transform:rotate(-3deg);opacity:.86}
+  .seal span{display:flex;align-items:center;justify-content:center}
+  .meta{display:flex;gap:16px;flex-wrap:wrap;font-size:12.4px;color:var(--dim);margin:18px 0 0;
+    border-top:1px solid var(--line);padding-top:14px}
+  .meta b{color:#5b5347;font-weight:600;font-variant-numeric:tabular-nums}
+  .meta a{text-decoration:none;color:var(--dim);border-bottom:1px dashed #d9cdb8;padding-bottom:1px}
+  .meta a:hover{color:var(--seal);border-bottom-color:#e2c6d2}
 
-  .panel{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;
-    box-shadow:0 10px 30px rgba(90,72,42,.07);padding:14px 16px 10px}
-  .legend{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 4px}
-  .legend a{display:inline-flex;align-items:center;gap:7px;font-size:12.6px;text-decoration:none;color:#4a443c;
-    border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#fffdfa;transition:.18s}
-  .legend a i{width:9px;height:9px;border-radius:50%;flex:none}
-  .legend a:hover{border-color:#c9b79a;color:#2b2721}
-  .legend a.on{background:var(--ink);border-color:var(--ink);color:#fdf8ef}
-  .legend a .go{font-size:10.5px;color:#b3a89a}
-  .legend a.on .go{color:#e8dcc8}
+  .legendrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0 0}
+  .legend{display:flex;gap:8px;flex-wrap:wrap}
+  .legend button{font:inherit;display:inline-flex;align-items:center;gap:7px;font-size:12.4px;color:#4a443c;
+    border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:rgba(255,253,250,.7);cursor:pointer;transition:.18s}
+  .legend button:hover{border-color:#c9b79a}
+  .legend button i{width:9px;height:9px;border-radius:50%;flex:none}
+  .legend button.on{background:var(--ink);border-color:var(--ink);color:#fdf8ef}
+  .legend-hint{font-size:11.5px;color:#b3a89a}
+  .legend-hint.on{color:#8a7f72}
 
-  .chart-scroll{width:100%;scrollbar-width:none}
-  .chart-scroll::-webkit-scrollbar{height:0;display:none}
-  .chart-stage{position:relative;width:100%;aspect-ratio:1240/560}
-  .chart-stage>.chart-axis,.chart-stage>canvas,.chart-stage>.chart-overlay{position:absolute;inset:0;width:100%;height:100%;display:block}
-  .chart-axis{z-index:0}
-  #chart{z-index:1;touch-action:manipulation}
-  .chart-overlay{z-index:2;pointer-events:none}
-  .chart-note{position:absolute;left:0;right:0;top:44%;text-align:center;font-size:12.5px;color:#b3a89a;
-    pointer-events:none;transition:opacity .35s;padding:0 24px}
-  .chart-note.gone{opacity:0}
-  .chart-note.err{color:#a8456b}
-  .swipe{display:none;text-align:center;font-size:11.5px;color:#b3a89a;padding:4px 0 2px}
-  .grid{stroke:#f4ecdd;stroke-width:1}
-  .vline{stroke:#cdbda5;stroke-width:1;stroke-dasharray:4 5;opacity:.85}
-  .vlab{font-size:10.5px;fill:#8a7f72;letter-spacing:.08em}
-  .ylab{font-size:10.5px;fill:#b3a89a}
-  .xlab{font-size:10.5px;fill:#b3a89a}
-  .guide{stroke:#c8b9a4;stroke-width:1;stroke-dasharray:3 4;opacity:0;transition:opacity .12s}
-  .guide.on{opacity:1}
+  /* 吸顶读数 */
+  .status{position:sticky;top:0;z-index:8;background:rgba(246,241,232,.97);backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:26px}
+  .status .in{max-width:880px;margin:0 auto;padding:10px 26px 9px;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+  .status .now{font-size:13px;color:#5b5347;font-variant-numeric:tabular-nums}
+  .status .now b{font-family:"Songti SC","STSong",serif;font-size:15px;color:var(--ink);font-weight:600}
+  .status .last{font-size:12px;color:var(--dim);margin-left:auto;font-variant-numeric:tabular-nums;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46%}
+  .status .pct{font-size:11.5px;color:var(--dim);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+  .bar{height:2px;background:rgba(231,222,208,.7)}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a98a,#a8456b);transition:width .12s linear}
 
-  .tip{position:absolute;pointer-events:none;background:#fffdfa;border:1px solid var(--line);
-    border-radius:12px;box-shadow:0 10px 26px rgba(70,55,30,.14);padding:10px 12px;font-size:12.4px;
-    min-width:210px;max-width:300px;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;z-index:20}
-  .tip.on{opacity:1;transform:none}
-  .tip h4{margin:0 0 6px;font-size:12.5px;color:#a8456b;font-weight:600}
-  .tip div{display:flex;gap:7px;align-items:baseline;margin:3px 0;color:#4a443c;line-height:1.5}
-  .tip i{width:7px;height:7px;border-radius:50%;flex:none;margin-top:5px}
-  .tip b{font-weight:600;color:#2b2721;white-space:nowrap}
-  .tip span{color:#8a7f72;font-size:11.5px}
+  /* 此刻：底部常驻状态条，截至当前章五个人各自最后一件批注 */
+  .present{position:fixed;left:0;right:0;bottom:0;z-index:8;background:rgba(246,241,232,.97);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+  .present-in{max-width:1200px;margin:0 auto;padding:6px 26px 7px;display:flex;align-items:baseline;gap:16px}
+  .present-lab{font-size:10px;letter-spacing:.2em;color:var(--dim);flex:none}
+  .present-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px 10px;flex:1;min-width:0}
+  .p-cell{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;overflow:hidden;
+    padding:2px 6px;border-radius:6px;transition:background .2s}
+  .p-name{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:#2b2721;
+    flex:none;width:60px;overflow:hidden}
+  .p-name i{width:6px;height:6px;border-radius:50%;flex:none}
+  .p-spark{flex:1 1 40px;min-width:30px;height:24px;display:block;border-bottom:1px solid rgba(43,39,33,.07)}
+  .p-spark path{fill:none;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+  .p-cell.none{opacity:.5}
+  .present-toggle{font:inherit;font-size:10.5px;color:var(--dim);background:none;border:0;padding:2px 0;
+    cursor:pointer;flex:none;letter-spacing:.06em}
+  .present-toggle:hover{color:var(--seal)}
+  .present-toggle:focus-visible{outline:2px solid #a8456b;outline-offset:2px}
+  .present.collapsed .present-grid{display:none}
+  .present.collapsed{border-top-style:dashed}
 
-  .volcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
-  .volcard{text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);
-    border-radius:18px;padding:16px 19px 15px;box-shadow:0 8px 24px rgba(90,72,42,.05);cursor:pointer;transition:.18s}
-  .volcard:hover{border-color:#c9b79a;transform:translateY(-1px)}
-  .volcard:focus-visible{outline:2px solid #a8456b;outline-offset:2px}
-  .volcard.on{border-color:#c9a98a;box-shadow:0 10px 28px rgba(90,72,42,.1)}
-  .volcard .tag{font-size:10.5px;letter-spacing:.16em;color:#a8456b;margin-bottom:2px}
-  .volcard h3{font-family:"Songti SC","STSong",serif;font-size:18px;margin:0 0 5px;font-weight:600}
-  .volcard p{margin:0;font-size:12.8px;color:#6b6155;line-height:1.75}
-  .volcard .stats{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:#a3988a;
-    border-top:1px dashed #f0e8db;margin-top:10px;padding-top:8px}
-  .volcard .stats b{color:#5b5347;font-weight:600}
+  /* 长卷 */
+  .tl{list-style:none;margin:0;padding:0}
+  .volhead{padding:52px 0 26px;margin-top:8px;scroll-margin-top:56px}
+  .volhead:first-child{padding-top:30px}
+  .vtag{display:inline-block;font-size:11px;letter-spacing:.22em;color:var(--seal);margin-bottom:6px}
+  .volhead h2{font-family:"Songti SC","STSong",serif;font-size:25px;margin:0 0 8px;font-weight:600;letter-spacing:.04em}
+  .volhead p{margin:0;font-size:12.8px;color:#6b6155;line-height:1.85;max-width:34em}
+  .volhead .vn{display:block;margin-top:10px;font-size:11.5px;color:var(--dim);letter-spacing:.06em;font-variant-numeric:tabular-nums}
 
-  .who{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;
+  .row{display:grid;grid-template-columns:66px 1px 1fr;align-items:stretch}
+  .row[hidden]{display:none}
+  .row .no{text-align:right;padding:1px 12px 0 0;font-family:"Songti SC","STSong",serif;font-size:11.5px;
+    color:#c6bcad;font-variant-numeric:tabular-nums;letter-spacing:.02em;user-select:none}
+  .row.t10 .no{color:#8a7f72}
+  .row .spine{background:rgba(43,39,33,.14)}
+  .row .tick{position:relative;min-height:22px}
+  .row .tick::before{content:"";position:absolute;left:0;top:8px;width:6px;height:1px;background:rgba(43,39,33,.24)}
+  .row.t10 .tick::before{width:11px;background:rgba(43,39,33,.34)}
+  .row .body{padding:0 0 3px 22px}
+
+  .ev{position:relative;border-left:2px solid var(--c);padding:2px 0 7px 13px;margin:0 0 2px;max-width:620px}
+  .ev + .ev{margin-top:5px}
+  .ev[hidden]{display:none}
+  .ev-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .nm{font-size:12px;color:var(--c);font-weight:600;letter-spacing:.02em}
+  .ttl{font-family:"Songti SC","STSong",serif;font-size:14.5px;font-weight:600;color:#2b2721;letter-spacing:.03em}
+  .kd{font-size:10px;color:var(--dim);border:1px solid #ece3d4;border-radius:999px;padding:0 6px;
+    letter-spacing:.06em;background:rgba(255,253,250,.7);transform:translateY(-1px)}
+  .tx{margin:2px 0 0;font-size:12.8px;color:#6b6155;line-height:1.72;max-width:36em}
+  .ev:hover{background:linear-gradient(90deg,rgba(255,253,250,.9),rgba(255,253,250,0) 72%)}
+  .ev:hover .tx{color:#4a443c}
+  .legend button:focus-visible,.pill:focus-visible{outline:2px solid #a8456b;outline-offset:2px}
+
+  .fin{margin-top:54px;padding:26px 0 0;border-top:1px solid var(--line);
+    font-family:"Songti SC","STSong",serif;font-size:14px;color:#8a7f72;letter-spacing:.04em}
+  .fin b{color:#5b5347}
+
+  .who{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;
     box-shadow:0 8px 24px rgba(90,72,42,.06)}
   .who h2{font-family:"Songti SC","STSong",serif;font-size:19px;margin:0 0 2px}
   .who-sub{font-size:12.5px;color:var(--muted);margin:0 0 12px}
   .who dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px 24px;margin:0}
   .who dl>div{display:flex;gap:10px;font-size:12.8px;line-height:1.65;border-top:1px dashed #f0e8db;padding-top:8px}
-  .who dt{font-weight:600;color:#2b2721;white-space:nowrap;min-width:52px}
+  .who dt{font-weight:600;color:#2b2721;white-space:nowrap;min-width:52px;flex:none}
   .who dt .vtag{display:inline-block;font-size:9.5px;font-weight:400;letter-spacing:.04em;color:#a3988a;
     border:1px solid #e8dfcd;border-radius:999px;padding:0 5px;margin-left:5px;vertical-align:1px}
   .who dd{margin:0;color:#5b5347}
-  footer{margin-top:22px;font-size:12px;color:#a3988a;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}
 
-  @media (max-width:860px){
-    .volcards{grid-template-columns:1fr}
+  /* 右侧索引轨 */
+  .rail{position:fixed;right:max(16px,calc(50vw - 478px));top:50%;transform:translateY(-50%);height:58vh;width:16px;z-index:7}
+  .rail .stem{position:absolute;inset:0 auto 0 7px;width:2px;background:rgba(43,39,33,.1);cursor:pointer;padding:0}
+  .rail .dot{position:absolute;left:-2px;width:6px;height:6px;border-radius:50%;transform:translateY(-50%);opacity:.85}
+  .rail .dot[hidden]{display:none}
+  .rail .thumb{position:absolute;left:-5px;width:12px;height:2px;background:var(--seal);transform:translateY(-50%);
+    box-shadow:0 0 0 3px rgba(246,241,232,.9)}
+
+  @media (max-width:1023px){
+    .rail{display:none}
   }
-  @media (max-width:760px){
-    .wrap{padding:22px 14px 40px}
-    h1{font-size:25px}
-    .src{text-align:left;border-left:none;padding-left:0}
-    .chart-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-    .chart-stage{min-width:900px}
-    .swipe{display:block}
+  @media (max-width:900px){
+    .status .last{display:none}
+    .status .in{padding:9px 16px 8px;gap:12px}
+    .seal{width:24px;height:24px;font-size:8px}
+    .meta{font-size:11.6px;gap:12px;margin-top:14px;padding-top:12px}
+    .legendrow{margin-top:12px;flex-direction:column;align-items:flex-start;gap:7px}
+    .legend button{font-size:12px;padding:3px 10px}
+    .legend-hint{font-size:11px}
+    body{padding-bottom:80px}
+    .present-in{padding:6px 14px 7px;gap:10px;flex-wrap:wrap}
+    .present-lab{order:1;font-size:9.5px}
+    .present-toggle{order:2;margin-left:auto}
+    .present-grid{order:3;flex-basis:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 14px}
+    .volhead{padding:38px 0 20px}
+    .volhead:first-child{padding-top:24px}
+    .row{grid-template-columns:40px 1px 1fr}
+    .row .no{font-size:10.5px;padding-right:9px}
+    .row .body{padding-left:16px}
+    .volhead h2{font-size:21px}
+    .ev{padding-left:11px}
+    .tx{font-size:12.4px}
     .who dl{grid-template-columns:1fr}
-    .tip{max-width:240px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .bar i,.ev,.rail .dot{transition:none}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="head">
-    <div>
-      <div class="kicker">《剑烛大荒》· 爱潜水的乌贼</div>
-      <h1>美人线 · 关系温度
-        <small>丁松言与五位女性 · 两卷 <span id="nChapters">—</span> 章 · <span id="nEvents">—</span> 个转折</small>
-      </h1>
-    </div>
-    <div class="src">
-      <b>读法</b>　横轴是章；每层颜色＝一个人的“温度”<br>
-      <b>高度</b>　叠起来是这一章的情感总量<br>
-      <b>悬停 / 轻点</b>　看这一章五个人的状态
-    </div>
+
+<div class="status" id="status">
+  <div class="in">
+    <span class="now" id="now"><b>卷首</b></span>
+    <span class="last" id="last"></span>
+    <span class="pct" id="pct">0%</span>
+  </div>
+  <div class="bar"><i id="bar"></i></div>
+</div>
+
+<div class="rail" aria-hidden="true">
+  <div class="stem" id="stem"></div>
+</div>
+
+<div class="shell"><div class="col">
+  <nav class="navrow">
+    <a class="pill" href="index.html" aria-current="page">长卷</a>
+    <a class="pill" href="network.html">人物关系 · 附录</a>
+    <a class="pill" href="设定/色卡.html">人物色卡</a>
+  </nav>
+
+  <div class="kicker">《剑烛大荒》· 爱潜水的乌贼</div>
+  <h1>长卷<span class="seal" aria-hidden="true"><span>长</span><span>卷</span><span>章</span><span>目</span></span></h1>
+
+  <p class="lead">
+    一章一格，往下就是时间。他在场，别人来了又走。<br>
+    没有批注的章，照样占一格——<em>沉默也是时间</em>。
+  </p>
+
+  <div class="meta">
+    <span><b id="nCh">—</b> 章位</span>
+    <span><b id="nEv">—</b> 件批注</span>
+    <span><b>5</b> 个人</span>
+    <span>卷一 <a href="#vol1">60</a> · 卷二 <a href="#vol2">117</a>（第 108、109 章两更合一，只占一格）</span>
   </div>
 
-  <div class="volbar" id="volbar" role="group" aria-label="选择卷">
-    <button type="button" data-view="1">第一卷<small>60 章</small></button>
-    <button type="button" data-view="2">第二卷<small>117 章</small></button>
-    <button type="button" data-view="all">两卷合看<small>178 章位</small></button>
-    <div class="navlinks">
-      <a class="netlink" href="network.html">人物关系网 →</a>
-      <a class="netlink" href="设定/色卡.html">人物色卡 →</a>
-    </div>
+  <div class="legendrow">
+    <div class="legend" id="legend" role="group" aria-label="点名字只看一个人"></div>
+    <span class="legend-hint" id="hint">点图例里的名字，只看她的批注；再点一次看全部</span>
   </div>
-  <div class="volmeta" id="volmeta"></div>
 
-  <section class="panel" id="panel">
-    <div class="legend" id="legend"></div>
-    <div class="chart-scroll">
-      <div class="chart-stage" id="stage">
-        <svg class="chart-axis" id="chartAxis" viewBox="0 0 1240 560" aria-hidden="true"></svg>
-        <canvas id="chart" role="img" aria-label="五位女性与丁松言的关系温度堆叠面积图"></canvas>
-        <svg class="chart-overlay" id="chartOverlay" viewBox="0 0 1240 560" aria-hidden="true">
-          <line class="guide" id="guide" y1="38" y2="506"></line>
-        </svg>
-        <div class="chart-note" id="chartNote">正在加载关系图…</div>
-      </div>
-    </div>
-    <div class="swipe">← 左右滑动看完整章轴 →</div>
-    <div class="tip" id="tip" aria-live="polite"></div>
-  </section>
+  <ol class="tl" id="tl" aria-label="章目长卷"></ol>
 
-  <section class="volcards" id="volcards"></section>
+  <div class="fin">两卷终。雪院里只剩<b>一盏灯</b>。</div>
 
   <section class="who">
     <h2>他们是谁</h2>
-    <p class="who-sub">这五位身边反复出现、但不在图上的人，按出场先后排；卷标表示第一次成为关键人物的位置。</p>
+    <p class="who-sub">这五位身边反复出现、但不在长卷上的人，按出场先后排；卷标表示第一次成为关键人物的位置。</p>
     <dl id="cast"></dl>
   </section>
 
   <footer>
-    本页为静态单文件（数据来自 <code>data.js</code>），不含小说正文；事件依据正文归纳。<br>
-    每层高度是把「相遇/亲近/书信/揭示/决裂/相助/退场」折算成 0–5 的温度后逐章保持的结果，属于示意，不是原文数据。面积层用同色相的淡纸色，图例与事件点用墨色。<br>
-    第二卷第 108、109 章为两更合一，章轴按章号保留 109 的位置；「两卷合看」的横轴是连续章位，点提示里会标出卷次。
+    本页为静态页面（数据来自 <code>data.js</code>），不含小说正文；事件依据正文归纳。<br>
+    章轴按章号等距：一卷 60 格、二卷 117 格。<b>没有批注的章照样占一格——那是没记，不是没发生。</b><br>
+    只看一个人时，没有她的章连同空行一起收起，章号会跳号——间隔就是间隔。<br>
+    称呼按章切换（如白裙少女 → 小青 → 苏青璃），取 <code>data.js</code> 的 <code>ALIAS</code>；揭底的那一章就换名。<br>
+    底部「此刻」条的好感度<b>不写数字，只用颜色深浅</b>——底纹越深、线越实，就是越近；分数打在 <code>data.js</code> 的 <code>aff</code> 上（0–100），是逐件手给的读法，不是原文数据。曲线用单调三次平滑，不过冲，且只画到当前章，不画未来。
   </footer>
 </div>
+</div>
+
+<div class="present collapsed" id="present">
+  <div class="present-in">
+    <span class="present-lab" title="截至当前章，各人最后一件批注">此刻</span>
+    <div class="present-grid" id="presentIn"></div>
+    <button class="present-toggle" id="presentToggle" type="button" aria-expanded="false" aria-controls="presentIn">展开</button>
+  </div>
+</div>
+
+<noscript><p style="text-align:center;padding:40px">长卷需要 JavaScript 才能展开。</p></noscript>
 
 <script src="data.js"></script>
-<script src="chart3d.js"></script>
 <script>
 (function(){
   "use strict";
-  const {VOLS, EVENTS, WHOS, WASH, IDENT, CAST} = window.STORY_DATA;
+  const {VOLS, EVENTS, WHOS, ALIAS, CAST} = window.STORY_DATA;
   const ORDER = ["qy","mu","nuan","qing","zheng"];
-  const SCORE = {meet:3, close:4.2, help:4, letter:2.4, reveal:2.4, break:1.5, loss:1};
   const KIND = {meet:"初识", close:"亲近", help:"相助", letter:"书信", reveal:"揭示", break:"决裂", loss:"退场"};
-  const VOL_BY = Object.fromEntries(VOLS.map(v => [v.id, v]));
-  const ALL_TOTAL = VOLS.reduce((s, v) => s + v.chapters, 0);
+  const CN = ["零","一","二","三","四","五","六","七","八","九","十"];
 
-  const W = 1240, H = 560, L = 54, R = 28, T = 38, B = 54;
-  const chart = document.getElementById("chart");
-  const axis = document.getElementById("chartAxis");
-  const overlay = document.getElementById("chartOverlay");
-  const note = document.getElementById("chartNote");
-  const legend = document.getElementById("legend");
-  const tip = document.getElementById("tip");
-  const panel = document.getElementById("panel");
-  const volbar = document.getElementById("volbar");
-  const volmeta = document.getElementById("volmeta");
-  const volcards = document.getElementById("volcards");
-  const castEl = document.getElementById("cast");
-  const nEvents = document.getElementById("nEvents");
-  const nChapters = document.getElementById("nChapters");
-
-  let view = "all";
-  let focused = null;
-  let cur = null;
-  let chart3d = null;
-
-  nEvents.textContent = EVENTS.length;
-  nChapters.textContent = VOLS.reduce((s, v) => s + actualChapters(v), 0);
-
-  function byPos(a, b){ return (a.vol - b.vol) || (a.ch - b.ch); }
-  function viewTotal(v = view){ return v === "all" ? ALL_TOTAL : VOL_BY[+v].chapters; }
-  function viewEvents(v = view){ return v === "all" ? EVENTS : EVENTS.filter(e => e.vol === +v); }
-  function posOf(e){ return e.vol === 1 ? e.ch : VOLS[0].chapters + e.ch; }
-  function eventPos(e, v){ return v === "all" ? posOf(e) : e.ch; }
-  function clamp(n, a, b){ return Math.min(b, Math.max(a, n)); }
-  function volName(v){ return VOL_BY[+v].name; }
-  function mergedAt(vol, ch){
-    return (VOL_BY[vol].merged || []).find(r => ch >= r[0] && ch <= r[1]) || null;
-  }
-  function actualChapters(v){
-    return v.chapters - (v.merged || []).reduce((n, r) => n + (r[1] - r[0]), 0);
-  }
-  function chapterText(vol, ch){
-    const m = mergedAt(vol, ch);
-    return (m && ch === m[1]) ? m[0] + "–" + m[1] : String(ch);
-  }
-  function chapterLabel(vol, ch){
-    const m = mergedAt(vol, ch);
-    return (m && ch === m[1]) ? "第 " + m[0] + "–" + m[1] + " 章（两更合一）" : "第 " + ch + " 章";
-  }
-  function chapLabel(e){
-    if(view === "all" || e.vol !== +view) return (e.vol === 1 ? "卷一" : "卷二") + "·" + chapterText(e.vol, e.ch);
-    return chapterLabel(e.vol, e.ch);
-  }
-  function chapLabelAt(p){
-    if(view === "all"){
-      return p <= VOLS[0].chapters ? "卷一 · " + chapterLabel(1, p) : "卷二 · " + chapterLabel(2, p - VOLS[0].chapters);
-    }
-    return chapterLabel(+view, p);
-  }
   function shortName(k){ return WHOS[k][0].split(" → ")[0]; }
-  function identOf(id, vol, ch){
-    const list = IDENT[id] || [];
-    const hit = list.find(r => r[0] === vol && ch >= r[1] && ch <= r[2]);
-    return hit ? hit[3] : (list[0] ? list[0][3] : "");
+  function nameAt(k, vol, ch){
+    const hit = (ALIAS[k] || []).find(r => r[0] === vol && ch >= r[1] && ch <= r[2]);
+    return hit ? hit[3] : shortName(k);
   }
+  function byPos(a, b){ return (a.vol - b.vol) || (a.ch - b.ch); }
 
-  /* ---- 每章温度：本卷内沿用上一条事件；跨卷时从上一卷末值接着走 ---- */
-  function series(v){
-    const total = viewTotal(v);
-    const evs = viewEvents(v);
-    const out = {};
-    ORDER.forEach(k => {
-      const raw = new Array(total).fill(0);
-      let val = 0;
-      if(v !== "all"){
-        const prev = EVENTS.filter(e => e.who === k && e.vol < +v).sort(byPos).pop();
-        if(prev) val = SCORE[prev.kind];
-      }
-      const own = evs.filter(e => e.who === k).sort(byPos);
-      let j = 0;
-      for(let i = 0; i < total; i++){
-        const pos = i + 1;
-        while(j < own.length && eventPos(own[j], v) === pos){
-          val = SCORE[own[j].kind];
-          j++;
-        }
-        raw[i] = val;
-      }
-      // [1,2,1] 平滑一次：台阶变成缓坡，跨章过渡更自然
-      out[k] = raw.map((_, i) => {
-        const a = raw[i-1] ?? raw[i], b = raw[i], c = raw[i+1] ?? raw[i];
-        return (a + 2*b + c) / 4;
-      });
-    });
-    return out;
-  }
-
-  function stack(vals, total){
-    const cum = ORDER.map(() => new Array(total).fill(0));
-    const running = new Array(total).fill(0);
-    ORDER.forEach((k, idx) => {
-      for(let i = 0; i < total; i++){ running[i] += vals[k][i]; cum[idx][i] = running[i]; }
-    });
-    return cum;
-  }
-
-  function yMaxFor(cum, total){
-    let peak = 0;
-    for(let i = 0; i < total; i++) peak = Math.max(peak, cum[cum.length - 1][i]);
-    return Math.max(10, Math.ceil(peak / 5) * 5);
-  }
-
-  function xTicks(total){
-    if(view === "all") return [1,20,40,60,80,100,120,140,160,total];
-    if(total <= 60) return [1,11,21,31,41,51,60];
-    return [1,21,41,61,81,101,118];
-  }
-
-  /* 网格、轴、卷分隔线仍用 SVG：文字最清晰，还能被读屏念出来 */
-  function axisSvg(total, yMax, x, y){
-    const parts = [];
-    for(let v = 0; v <= yMax; v += 5){
-      parts.push('<line class="grid" x1="' + L + '" y1="' + y(v).toFixed(1) + '" x2="' + (W-R) + '" y2="' + y(v).toFixed(1) + '"/>');
-      parts.push('<text class="ylab" x="' + (L-8) + '" y="' + (y(v)+4).toFixed(1) + '" text-anchor="end">' + v + '</text>');
-    }
-    parts.push('<text class="ylab" x="' + L + '" y="' + (T-12) + '">关系温度</text>');
-
-    xTicks(total).forEach(p => {
-      const anchor = p === 1 ? "start" : (p === total ? "end" : "middle");
-      parts.push('<text class="xlab" x="' + x(p).toFixed(1) + '" y="' + (H-20) + '" text-anchor="' + anchor + '">' + p + '</text>');
-    });
-    parts.push('<text class="xlab" x="' + (W-R) + '" y="' + (H-2) + '" text-anchor="end">' + (view === "all" ? "连续章位" : "章") + '</text>');
-
-    if(view === "all"){
-      const bx = x(VOLS[0].chapters + 0.5).toFixed(1);
-      parts.push('<line class="vline" x1="' + bx + '" y1="' + (T-6) + '" x2="' + bx + '" y2="' + (H-B) + '"/>');
-      parts.push('<text class="vlab" x="' + x((1 + VOLS[0].chapters) / 2).toFixed(1) + '" y="18" text-anchor="middle">' + VOLS[0].name + ' · ' + actualChapters(VOLS[0]) + ' 章</text>');
-      parts.push('<text class="vlab" x="' + x((VOLS[0].chapters + 1 + total) / 2).toFixed(1) + '" y="18" text-anchor="middle">' + VOLS[1].name + ' · ' + actualChapters(VOLS[1]) + ' 章</text>');
-    }
-    return parts.join("");
-  }
-
-  /* 交给 Three.js 的五层纸片；y 一律是「设计坐标」（向下为正） */
-  function layersFor(cum, total, x, y){
-    return ORDER.map((k, idx) => ({
-      id: k,
-      color: WASH[k],
-      ink: WHOS[k][1],
-      x0: x(1),
-      x1: x(total),
-      top: cum[idx].map(v => y(v)),
-      bottom: (idx ? cum[idx-1] : cum[idx].map(() => 0)).map(v => y(v))
-    }));
-  }
-
-  function dotsFor(){
-    if(!focused || !cur) return [];
-    const idx = ORDER.indexOf(focused);
-    return (cur.evs || []).filter(e => e.who === focused).sort(byPos).map(e => {
-      const p = eventPos(e, view);
-      return {x: cur.x(p), y: cur.y(cur.cum[idx][p-1]), color: WHOS[focused][1]};
-    });
-  }
-
-  function draw(){
-    const total = viewTotal();
-    const vals = series(view);
-    const cum = stack(vals, total);
-    const yMax = yMaxFor(cum, total);
-    const x = p => L + (total === 1 ? 0 : (p - 1) / (total - 1) * (W - L - R));
-    const y = v => H - B - (v / yMax) * (H - T - B);
-    cur = {vals, cum, total, yMax, x, y, evs:viewEvents(view), view};
-
-    axis.innerHTML = axisSvg(total, yMax, x, y);
-
-    if(chart3d){
-      chart3d.setLayers(layersFor(cum, total, x, y));
-      chart3d.setFocus(focused);
-      chart3d.setDots(dotsFor());
-    }
-    updateAria();
-  }
-
-  function updateAria(){
-    chart.setAttribute("aria-label",
-      (view === "all" ? "两卷合看" : volName(view)) + "，五位女性与丁松言的关系温度堆叠面积图");
-  }
-
-  /* ---- 图例 ---- */
-  ORDER.forEach(k => {
-    const a = document.createElement("a");
-    a.href = "story.html?who=" + k;
-    a.title = WHOS[k][0] + " · 点开看完整时间线";
-    a.innerHTML = '<i style="background:' + WHOS[k][1] + '"></i>' + WHOS[k][0] + '<span class="go">→</span>';
-    a.addEventListener("pointerenter", () => highlight(k));
-    a.addEventListener("pointerleave", () => highlight(null));
-    legend.appendChild(a);
-  });
-
-  function highlight(k){
-    focused = k;
-    hideTip();
-    document.querySelectorAll("#legend a").forEach((a, i) =>
-      a.classList.toggle("on", !!k && ORDER[i] === k));
-    if(chart3d){
-      chart3d.setFocus(k);
-      chart3d.setDots(dotsFor());
-    }
-  }
-
-  /* ---- 最近的节点 ---- */
-  function lastEvent(k, p){
-    const all = EVENTS.filter(e => e.who === k).sort(byPos);
-    if(view === "all") return all.filter(e => posOf(e) <= p).pop() || null;
-    const inVol = all.filter(e => e.vol === +view && e.ch <= p).pop();
-    if(inVol) return inVol;
-    return all.filter(e => e.vol < +view).pop() || null;
-  }
-
-  /* ---- 悬停提示 ---- */
-  function showTip(clientX, clientY){
-    if(!cur) return;
-    const r = chart.getBoundingClientRect();
-    const px = (clientX - r.left) / r.width * W;
-    let p = Math.round((px - L) / (W - L - R) * (cur.total - 1) + 1);
-    p = clamp(p, 1, cur.total);
-
-    const g = document.getElementById("guide");
-    if(g){ g.setAttribute("x1", cur.x(p)); g.setAttribute("x2", cur.x(p)); g.classList.add("on"); }
-
-    const rows = ORDER.map(k => {
-      const ev = lastEvent(k, p);
-      const val = cur.vals[k][p-1];
-      let state, detail = "";
-      if(!ev){
-        state = "尚未出场";
-      } else if(view !== "all" && ev.vol !== +view){
-        state = "本卷未出场";
-        detail = "上次 " + chapLabel(ev) + " · " + ev.title;
-      } else {
-        const gap = p - (view === "all" ? posOf(ev) : ev.ch);
-        if(gap > 15){
-          state = "久未出场";
-          detail = "上次 " + chapLabel(ev) + " · " + ev.title;
-        } else {
-          state = KIND[ev.kind];
-          detail = ev.title + "（" + chapLabel(ev) + "）";
-        }
-      }
-      return '<div><i style="background:' + WHOS[k][1] + '"></i><b>' + shortName(k) + '</b><span>' +
-        state + (detail ? " · " + detail : "") + '</span></div>';
-    }).join("");
-    tip.innerHTML = '<h4>' + chapLabelAt(p) + '</h4>' + rows;
-    tip.classList.add("on");
-
-    const pr = panel.getBoundingClientRect();
-    let left = clientX - pr.left + 16;
-    if(left + 300 > pr.width) left = clientX - pr.left - 312;
-    left = clamp(left, 8, Math.max(8, pr.width - (tip.offsetWidth || 240) - 8));
-    let top = clientY - pr.top + 14;
-    if(top + (tip.offsetHeight || 160) > pr.height) top = Math.max(8, clientY - pr.top - (tip.offsetHeight || 160) - 12);
-    tip.style.left = left + "px";
-    tip.style.top = top + "px";
-  }
-
-  function hideTip(){
-    tip.classList.remove("on");
-    const g = document.getElementById("guide");
-    if(g) g.classList.remove("on");
-  }
-
-  chart.addEventListener("pointermove", ev => showTip(ev.clientX, ev.clientY));
-  chart.addEventListener("pointerdown", ev => showTip(ev.clientX, ev.clientY));
-  chart.addEventListener("pointerleave", ev => { if(ev.pointerType !== "touch") hideTip(); });
-  document.addEventListener("pointerdown", ev => {
-    if(!panel.contains(ev.target) && !legend.contains(ev.target)) hideTip();
-  }, true);
-
-  /* ---- 卷 ---- */
-  function mergedNote(v){
-    return (v.merged || []).map(r => '第 ' + r[0] + '、' + r[1] + ' 章两更合一').join('；');
-  }
-
-  function updateMeta(){
-    const n = view === "all" ? EVENTS.length : EVENTS.filter(e => e.vol === +view).length;
-    if(view === "all"){
-      volmeta.innerHTML = '<b>两卷合看</b><span class="sep"></span><span>' + VOLS[0].name + ' ' + actualChapters(VOLS[0]) + ' 章 ＋ ' +
-        VOLS[1].name + ' ' + actualChapters(VOLS[1]) + ' 章</span>' +
-        '<span class="sep"></span><span>' + n + ' 个转折</span>' +
-        '<span class="dim">' + mergedNote(VOLS[1]) + '，章轴按章号保留 109 的位置</span>';
-    } else {
-      const v = VOL_BY[+view];
-      volmeta.innerHTML = '<b>' + v.name + ' · ' + v.title + '</b><span class="sep"></span><span>第 1–' + v.chapters + ' 章</span>' +
-        '<span class="sep"></span><span>' + n + ' 个转折</span>' +
-        ((v.merged || []).length ? '<span class="dim">' + mergedNote(v) + '</span>' : '');
-    }
-  }
-
-  function updateCards(){
-    volcards.querySelectorAll(".volcard").forEach(card => {
-      card.classList.toggle("on", card.dataset.view === view);
-      card.setAttribute("aria-pressed", card.dataset.view === view ? "true" : "false");
-    });
-    volbar.querySelectorAll("button").forEach(btn => {
-      const on = btn.dataset.view === view;
-      btn.classList.toggle("on", on);
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-  }
-
-  function setView(v){
-    view = v;
-    updateMeta();
-    updateCards();
-    draw();
-  }
-
+  /* 章位：按卷内章号排；两更合一的那一章只占一格，落在那一格上的事件归到同一格 */
+  const rows = [];
+  const slotOf = {};
   VOLS.forEach(v => {
-    const n = EVENTS.filter(e => e.vol === v.id).length;
-    const card = document.createElement("div");
-    card.className = "volcard" + (view === String(v.id) ? " on" : "");
-    card.dataset.view = String(v.id);
-    card.setAttribute("role", "button");
-    card.setAttribute("tabindex", "0");
-    card.setAttribute("aria-pressed", view === String(v.id) ? "true" : "false");
-    const mergedTag = (v.merged || []).length ? '<span>' + v.merged[0][0] + '/' + v.merged[0][1] + ' 合一</span>' : '';
-    card.innerHTML = '<div class="tag">' + v.name + ' · 第 1–' + v.chapters + ' 章</div>' +
-      '<h3>' + v.title + '</h3><p>' + v.note + '</p>' +
-      '<div class="stats"><span><b>' + n + '</b> 个转折</span><span>' + (v.id === 1 ? '五条线都还在' : '只剩一条主线') + '</span>' + mergedTag + '</div>';
-    card.addEventListener("click", () => setView(String(v.id)));
-    card.addEventListener("keydown", ev => {
-      if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); setView(String(v.id)); }
-    });
-    volcards.appendChild(card);
+    const merged = (v.merged || [])[0] || null;
+    const skip = merged ? merged[1] : null;
+    for(let ch = 1; ch <= v.chapters; ch++){
+      slotOf[v.id + ":" + ch] = v.id + ":" + (skip && ch === skip ? merged[0] : ch);
+      if(skip && ch === skip) continue;
+      rows.push({vol:v.id, ch, label:(merged && ch === merged[0]) ? merged[0] + "–" + merged[1] : String(ch)});
+    }
   });
 
+  const byKey = {};
+  EVENTS.forEach(e => {
+    const key = slotOf[e.vol + ":" + e.ch] || (e.vol + ":" + e.ch);
+    (byKey[key] = byKey[key] || []).push(e);
+  });
+
+  /* 渲染长卷 */
+  const tl = document.getElementById("tl");
+  const out = [];
+  rows.forEach((r, i) => {
+    if(i === 0 || rows[i - 1].vol !== r.vol){
+      const v = VOLS[r.vol - 1];
+      const n = EVENTS.filter(e => e.vol === r.vol).length;
+      const total = v.chapters - ((v.merged || [])[0] ? 1 : 0);
+      out.push(
+        '<li class="volhead" id="vol' + r.vol + '">' +
+          '<span class="vtag">' + (r.vol === 1 ? "第一卷" : "第二卷") + '</span>' +
+          '<h2>' + v.title + '</h2>' +
+          '<p>' + v.note + '</p>' +
+          '<span class="vn" data-vol="' + r.vol + '" data-total="' + n + '" data-end="' + total + '">第 1–' + total + ' 章 · ' + n + ' 件批注</span>' +
+        '</li>'
+      );
+    }
+    const evs = byKey[r.vol + ":" + r.ch] || [];
+    out.push(
+      '<li class="row' + (r.ch % 10 === 0 ? " t10" : "") + '" data-vol="' + r.vol + '" data-ch="' + r.ch +
+        '" data-has="' + (evs.length ? 1 : 0) + '">' +
+        '<span class="no">' + r.label + '</span>' +
+        '<span class="spine"></span>' +
+        '<div class="tick"><div class="body">' +
+          evs.map(e =>
+            '<div class="ev" data-who="' + e.who + '" data-vol="' + r.vol + '" data-ch="' + r.ch +
+              '" data-title="' + e.title + '" style="--c:' + WHOS[e.who][1] + '">' +
+              '<div class="ev-top">' +
+                '<span class="nm">' + nameAt(e.who, r.vol, r.ch) + '</span>' +
+                '<span class="ttl">' + e.title + '</span>' +
+                '<span class="kd">' + (KIND[e.kind] || e.kind) + '</span>' +
+              '</div>' +
+              '<p class="tx">' + e.text + '</p>' +
+            '</div>'
+          ).join("") +
+        '</div></div>' +
+      '</li>'
+    );
+  });
+  tl.innerHTML = out.join("");
+
+  document.getElementById("nCh").textContent = rows.length;
+  document.getElementById("nEv").textContent = EVENTS.length;
+  document.title = "长卷 · " + rows.length + " 章位｜《剑烛大荒》";
+
+  const castEl = document.getElementById("cast");
   CAST.forEach(c => {
     const div = document.createElement("div");
     div.innerHTML = '<dt>' + c.name + '<span class="vtag">卷' + c.vol + '</span></dt><dd>' + c.text + '</dd>';
     castEl.appendChild(div);
   });
 
-  volbar.addEventListener("click", ev => {
-    const btn = ev.target.closest("button[data-view]");
-    if(btn) setView(btn.dataset.view);
+  /* ---- 图例：点一个名字只看她 ---- */
+  const legend = document.getElementById("legend");
+  const hint = document.getElementById("hint");
+  ORDER.forEach(k => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.dataset.who = k;
+    b.setAttribute("aria-pressed", "false");
+    b.innerHTML = '<i style="background:' + WHOS[k][1] + '"></i>' + WHOS[k][0];
+    b.addEventListener("click", () => setFocus(focus === k ? null : k));
+    legend.appendChild(b);
   });
-  window.addEventListener("resize", hideTip);
+
+  let focus = null;
+  const evs = Array.prototype.slice.call(tl.querySelectorAll(".ev"));
+  const railDots = [];
+
+  function setFocus(k){
+    /* 收起别人的批注会让上面的行变矮、变少，先把正在读的那一行钉住，别让它跳走 */
+    const line = status.getBoundingClientRect().bottom + 8;
+    let anchorAt = -1, before = 0;
+    if(window.scrollY > 0){
+      for(let i = 0; i < allRows.length; i++){
+        if(allRows[i].hidden) continue;
+        const t = allRows[i].getBoundingClientRect().top;
+        if(t >= line){ anchorAt = i; before = t; break; }
+      }
+    }
+
+    focus = k;
+    legend.querySelectorAll("button").forEach(b => {
+      const on = !!k && b.dataset.who === k;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    evs.forEach(el => { el.hidden = !!k && el.dataset.who !== k; });
+    /* 只留一个人时，连没有她批注的章行一起收掉：看到的就是她自己那条线 */
+    allRows.forEach(r => { r.hidden = !!k && !r.querySelector(".ev:not([hidden])"); });
+    railDots.forEach(d => {
+      const who = d.dataset.who.split(" ");
+      d.hidden = !!k && !who.includes(k);
+      d.style.background = (k && who.includes(k)) ? WHOS[k][1] : d.dataset.color;
+    });
+    tl.querySelectorAll(".vn").forEach(el => {
+      const vol = +el.dataset.vol;
+      const total = +el.dataset.total;
+      const n = k ? EVENTS.filter(e => e.vol === vol && e.who === k).length : total;
+      el.textContent = "第 1–" + el.dataset.end + " 章 · " + (k ? "这条线 " + n + " 件" : total + " 件批注");
+    });
+    hint.classList.toggle("on", !!k);
+    hint.textContent = k ? "只看 " + WHOS[k][0] + "，再点一次看全部" : "点图例里的名字，只看她的批注；再点一次看全部";
+    try {
+      history.replaceState(null, "", k ? "?who=" + k : location.pathname);
+    } catch(e){ /* file:// 下个别浏览器不允许改地址，不影响过滤 */ }
+
+    if(anchorAt >= 0){
+      for(let i = anchorAt; i < allRows.length; i++){
+        if(allRows[i].hidden) continue;
+        const after = allRows[i].getBoundingClientRect().top;
+        window.scrollTo({top: window.scrollY + (after - before), behavior:"instant"});
+        break;
+      }
+    }
+    update();
+  }
+  document.addEventListener("keydown", ev => { if(ev.key === "Escape" && focus) setFocus(null); });
+
+  /* ---- 吸顶读数 ---- */
+  const status = document.getElementById("status");
+  const nowEl = document.getElementById("now");
+  const lastEl = document.getElementById("last");
+  const pctEl = document.getElementById("pct");
+  const barEl = document.getElementById("bar");
+  const allRows = Array.prototype.slice.call(tl.querySelectorAll(".row"));
+
+  const stem = document.getElementById("stem");
+  const thumb = document.createElement("span");
+  thumb.className = "thumb";
+  stem.appendChild(thumb);
+
+  rows.forEach((r, i) => {
+    const list = byKey[r.vol + ":" + r.ch];
+    if(!list || !list.length) return;
+    const d = document.createElement("span");
+    d.className = "dot";
+    d.dataset.who = list.map(e => e.who).join(" ");
+    d.style.top = (((i + 0.5) / rows.length) * 100).toFixed(2) + "%";
+    d.dataset.color = WHOS[list[0].who][1];
+    d.style.background = d.dataset.color;
+    stem.appendChild(d);
+    railDots.push(d);
+  });
+
+  /* ---- 此刻：截至当前章，五个人各自最后一件批注 ---- */
+  const present = document.getElementById("present");
+  const presentIn = document.getElementById("presentIn");
+  const presentToggle = document.getElementById("presentToggle");
+  const seq = {};
+  ORDER.forEach(k => { seq[k] = EVENTS.filter(e => e.who === k).sort(byPos); });
+  function posOf(e){ return e.vol === 1 ? e.ch : VOLS[0].chapters + e.ch; }
+
+  const presentCells = {};
+  ORDER.forEach(k => {
+    const cell = document.createElement("div");
+    cell.className = "p-cell none";
+    cell.innerHTML =
+      '<span class="p-name"><i style="background:' + WHOS[k][1] + '"></i><span class="p-nm"></span></span>' +
+      '<svg class="p-spark" viewBox="0 0 177 100" preserveAspectRatio="none" aria-hidden="true">' +
+        '<path d=""></path></svg>';
+    cell.querySelector("path").style.stroke = WHOS[k][1];
+    presentIn.appendChild(cell);
+    presentCells[k] = cell;
+  });
+
+  /* 分数只用深浅表示：把她的墨色按分数往纸色里调 */
+  const PAPER = [246, 241, 232];
+  function inkChannels(hex){
+    const h = hex.replace("#", "");
+    return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16));
+  }
+  function inkWash(hex, a){
+    return "rgba(" + inkChannels(hex).join(",") + "," + Math.max(0, a).toFixed(3) + ")";
+  }
+
+  /* 单调三次平滑：过每一个点，不过冲（不会凭空冒出峰谷） */
+  function smoothPath(pts){
+    if(pts.length === 1) return "M" + pts[0].x + " " + pts[0].y;
+    const n = pts.length, m = [];
+    for(let i = 0; i < n - 1; i++) m[i] = (pts[i+1].y - pts[i].y) / (pts[i+1].x - pts[i].x);
+    const t = new Array(n);
+    t[0] = m[0];
+    t[n-1] = m[n-2];
+    for(let i = 1; i < n - 1; i++) t[i] = (m[i-1] * m[i] <= 0) ? 0 : (m[i-1] + m[i]) / 2;
+    for(let i = 0; i < n - 1; i++){
+      if(m[i] === 0){ t[i] = 0; t[i+1] = 0; continue; }
+      const a = t[i] / m[i], b = t[i+1] / m[i], s = a*a + b*b;
+      if(s > 9){
+        const tau = 3 / Math.sqrt(s);
+        t[i] = tau * a * m[i];
+        t[i+1] = tau * b * m[i];
+      }
+    }
+    let d = "M" + pts[0].x + " " + pts[0].y;
+    for(let i = 0; i < n - 1; i++){
+      const h = (pts[i+1].x - pts[i].x) / 3;
+      d += " C" + (pts[i].x + h).toFixed(2) + " " + (pts[i].y + t[i]*h).toFixed(2) + " " +
+                 (pts[i+1].x - h).toFixed(2) + " " + (pts[i+1].y - t[i+1]*h).toFixed(2) + " " +
+                 pts[i+1].x + " " + pts[i+1].y;
+    }
+    return d;
+  }
+
+  /* 只画到此刻：不画未来，顺手防了剧透 */
+  function sparkFor(k, pos){
+    const at = {};
+    seq[k].forEach(e => {
+      const x = posOf(e);
+      if(x <= pos) at[x] = 100 - e.aff;   // 同一章多条，取最后一条
+    });
+    const xs = Object.keys(at).map(Number).sort((a, b) => a - b);
+    if(!xs.length) return "";
+    const pts = xs.map(x => ({x, y: at[x]}));
+    if(pos > pts[pts.length-1].x) pts.push({x: pos, y: pts[pts.length-1].y});
+    return smoothPath(pts);
+  }
+
+  function renderPresent(pos, curVol, curCh){
+    ORDER.forEach(k => {
+      const cell = presentCells[k];
+      const last = seq[k].filter(x => posOf(x) <= pos).pop();
+      const nm = cell.querySelector(".p-nm");
+      const dot = cell.querySelector(".p-name i");
+      const path = cell.querySelector("path");
+      if(!last){
+        cell.classList.add("none");
+        nm.textContent = shortName(k);
+        dot.style.background = WHOS[k][1];
+        cell.style.background = "transparent";
+        path.setAttribute("d", "");
+        cell.title = "尚未出场";
+        return;
+      }
+      cell.classList.remove("none");
+      nm.textContent = curVol ? nameAt(k, curVol, curCh) : nameAt(k, last.vol, last.ch);
+      /* 数字换成深浅：底纹越深、线越实，就是越近 */
+      const t = last.aff / 100;
+      dot.style.background = WHOS[k][1];
+      cell.style.background = inkWash(WHOS[k][1], 0.04 + 0.28 * t);
+      path.style.strokeOpacity = (0.4 + 0.6 * t).toFixed(2);
+      path.setAttribute("d", sparkFor(k, pos));
+      const pre = last.vol === curVol ? "" : (last.vol === 1 ? "卷一·" : "卷二·");
+      cell.title = "最后：" + pre + last.ch + " " + last.title + "（" + (KIND[last.kind] || last.kind) + "）· " + last.aff;
+    });
+  }
+
+  let presentOpen = false;
+  let lastPos = -1;
+  function setPresent(open){
+    presentOpen = open;
+    present.classList.toggle("collapsed", !open);
+    presentToggle.setAttribute("aria-expanded", String(open));
+    presentToggle.textContent = open ? "收起" : "展开";
+    lastPos = -1;
+    update();
+  }
+  presentToggle.addEventListener("click", () => setPresent(!presentOpen));
+
+  let ticking = false;
+  function update(){
+    ticking = false;
+    const line = status.getBoundingClientRect().bottom + 6;
+    let cur = null;
+    for(let i = 0; i < allRows.length; i++){
+      if(allRows[i].hidden) continue;
+      if(allRows[i].getBoundingClientRect().top > line) break;
+      cur = allRows[i];
+    }
+    nowEl.innerHTML = cur
+      ? '第' + CN[+cur.dataset.vol] + '卷 · 第 <b>' + cur.dataset.ch + '</b> 章'
+      : '<b>卷首</b>';
+
+    /* 面板跟着当前位置更新，位置没变就不碰 DOM */
+    const pos = cur ? posOf({vol:+cur.dataset.vol, ch:+cur.dataset.ch}) : 0;
+    if(pos !== lastPos){
+      lastPos = pos;
+      renderPresent(pos, cur ? +cur.dataset.vol : 0, cur ? +cur.dataset.ch : 0);
+    }
+
+    /* 「最近」只算还看得见的那条线 */
+    let seen = null;
+    for(let i = 0; i < evs.length; i++){
+      const el = evs[i];
+      if(el.hidden) continue;
+      if(el.getBoundingClientRect().top > line) break;
+      seen = el;
+    }
+    if(seen){
+      lastEl.textContent = "最近：" + nameAt(seen.dataset.who, +seen.dataset.vol, +seen.dataset.ch) +
+        " · " + seen.dataset.title;
+    } else {
+      lastEl.textContent = "";
+    }
+
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    pctEl.textContent = Math.round(p * 100) + "%";
+    barEl.style.width = (p * 100).toFixed(1) + "%";
+    thumb.style.top = (p * 100).toFixed(2) + "%";
+  }
+  function onScroll(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  window.addEventListener("resize", onScroll);
+
+  stem.addEventListener("click", function(ev){
+    const rect = stem.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (ev.clientY - rect.top) / rect.height));
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    window.scrollTo({top: p * max, behavior:"smooth"});
+  });
 
   const qs = new URLSearchParams(location.search);
-  let start = qs.get("vol");
-  if(!["1","2","all"].includes(start)) start = "all";
-  setView(start);
+  const start = qs.get("who");
+  if(start && ORDER.includes(start)) setFocus(start);
 
-  /* ---- 面积层交给 Three.js；轴已经先画出来了，加载失败就只丢图 ---- */
-  Chart3D.mount(chart, {width: W, height: H}).then(engine => {
-    chart3d = engine;
-    note.textContent = "";
-    note.setAttribute("aria-hidden", "true");
-    note.classList.add("gone");
-    draw();
-  }).catch(err => {
-    console.warn("关系图未能加载：", err);
-    [chart, axis, overlay].forEach(el => { el.style.display = "none"; });
-    note.classList.add("err");
-    note.textContent = "关系图需要联网加载 Three.js，且浏览器要支持 WebGL。";
-  });
+  /* 宽屏默认展开「此刻」，窄屏收着；点一次记住到本次会话结束 */
+  setPresent(window.innerWidth > 900);
 })();
 </script>
 </body>

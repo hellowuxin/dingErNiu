@@ -6,88 +6,91 @@ window.STORY_DATA = (function(){
      note:"拜入宵明宗，从定江府一路查到岳江府；旧案翻开，身边的人却一个个走远。"}
   ];
 
+  /* aff 是「这一章之后，她与他的位置」：0–100，逐件手给，只用 5 的倍数。
+     不是按 kind 折算：同一类是「书信」，私信长信与客套回礼可以差一档；
+     揭示类多数不动分（信息变了，感情没变）；退场冻结在原位（人走了，不是不喜欢了）。 */
   const EVENTS = [
-    {who:"qy", vol:1, ch:1, kind:"meet", title:"认亲", text:"破庙里自称“姐姐”试探，又改口“二哥”。"},
-    {who:"qy", vol:1, ch:2, kind:"close", title:"帷帽", text:"出庙即戴帷帽遮面；曲三郎一路“轻烟妹妹”。"},
-    {who:"qy", vol:1, ch:3, kind:"close", title:"报名字", text:"把爹娘兄长的名字一个个报给失忆的二哥。"},
-    {who:"qy", vol:1, ch:4, kind:"close", title:"夜话", text:"隔屏风讲母亲被掳的旧事，末了自嘲一句。"},
-    {who:"qy", vol:1, ch:5, kind:"close", title:"一霸", text:"自封“城余巷一霸”，警告许长安别偷二哥。"},
-    {who:"qy", vol:1, ch:7, kind:"break", title:"被比较", text:"市集闲谈里被拿去与白裙少女比：只差“一点点”。"},
-    {who:"qy", vol:1, ch:10, kind:"break", title:"再比较", text:"哥哥把她的容色与白裙少女并提。"},
-    {who:"qy", vol:1, ch:30, kind:"close", title:"赠钗", text:"赠银钗、为他说书，兄妹情回暖。"},
-    {who:"qy", vol:1, ch:45, kind:"reveal", title:"索誓", text:"噩梦后逼他发誓：去哪都带着她。"},
-    {who:"qy", vol:1, ch:50, kind:"reveal", title:"现身", text:"成年现身秘牢，冲严长青唤一声“师父”。"},
-    {who:"qy", vol:1, ch:51, kind:"break", title:"揭穿", text:"严长青点破：她就是季寒衣。"},
-    {who:"qy", vol:1, ch:55, kind:"break", title:"放生", text:"坦言前身是她所杀，却放他一命。"},
-    {who:"qy", vol:1, ch:60, kind:"loss", title:"吞骸", text:"登船吞食浑沌遗骸，曲终人散。"},
-    {who:"mu", vol:1, ch:1, kind:"meet", title:"无名", text:"只在妹妹口中一句“爹娘都在世”。"},
-    {who:"mu", vol:1, ch:3, kind:"close", title:"现身", text:"先查耳后黑痣，再摸头问“痛吗”。"},
-    {who:"mu", vol:1, ch:4, kind:"reveal", title:"旧事", text:"岳江府美名→被采花大盗掳走数年→生下丁大牛。"},
-    {who:"mu", vol:1, ch:5, kind:"close", title:"塞钱", text:"清早递来二钱碎银，只说“有爱吃的吃些”。"},
-    {who:"mu", vol:1, ch:32, kind:"close", title:"纳鞋", text:"每旬行善为子女祈福，亲手为他纳鞋。"},
-    {who:"mu", vol:1, ch:42, kind:"reveal", title:"破妄", text:"破妄之下，丁胜意现出蛾父之相，夫妻密谈身世。"},
-    {who:"mu", vol:1, ch:49, kind:"break", title:"放火", text:"江波堂混战中放火放烟花，指点秦暖笙撤离。"},
-    {who:"mu", vol:1, ch:50, kind:"reveal", title:"揭晓", text:"她不是刘玉藻，是齐潇湘。"},
-    {who:"mu", vol:1, ch:59, kind:"loss", title:"人去", text:"归家时，已是人去屋空。"},
-    {who:"nuan", vol:1, ch:1, kind:"meet", title:"传闻", text:"“投奔姨母家的秦姐姐，已经有大半年。”"},
-    {who:"nuan", vol:1, ch:3, kind:"meet", title:"有名", text:"从“秦姐姐”变成“暖笙表姐”。"},
-    {who:"nuan", vol:1, ch:4, kind:"close", title:"登场", text:"一句“言哥儿”，请神医、唤供奉、塞银锞子。"},
-    {who:"nuan", vol:1, ch:5, kind:"close", title:"银子", text:"她给的银锞子成了他出门的“本金”。"},
-    {who:"nuan", vol:1, ch:11, kind:"reveal", title:"夫家", text:"甄全望之妻、甄府妾室，两年多无子。"},
-    {who:"nuan", vol:1, ch:49, kind:"loss", title:"撤离", text:"甄府乱起，扮作丫鬟撤离。"},
-    {who:"nuan", vol:1, ch:59, kind:"loss", title:"败落", text:"甄府倾覆，下落未明说。"},
-    {who:"qing", vol:1, ch:7, kind:"meet", title:"掷银", text:"白裙、不遮脸，掷银听书出手阔绰。"},
-    {who:"qing", vol:1, ch:8, kind:"close", title:"留话", text:"住天阳会馆，可找“小青”。"},
-    {who:"qing", vol:1, ch:15, kind:"reveal", title:"蛇尾", text:"夜里现出蛇尾，自承“小青”。"},
-    {who:"qing", vol:1, ch:16, kind:"close", title:"结交", text:"坦承白蛇身份，丁松言决意结交。"},
-    {who:"qing", vol:1, ch:29, kind:"help", title:"易容", text:"易容替他盯梢，点破甄千帆亲自到场。"},
-    {who:"qing", vol:1, ch:39, kind:"help", title:"点破", text:"一句“蛾神宗”，把线头接上。"},
-    {who:"qing", vol:1, ch:43, kind:"reveal", title:"遇袭", text:"遇袭，二叔出手相救。"},
-    {who:"qing", vol:1, ch:46, kind:"reveal", title:"露名", text:"任右阳点破：小青即苏青璃。"},
-    {who:"qing", vol:1, ch:49, kind:"help", title:"救人", text:"提着重伤的任右阳跃上房顶脱险。"},
-    {who:"qing", vol:1, ch:58, kind:"loss", title:"送归", text:"送他归家，然后各自上路。"},
-    {who:"zheng", vol:1, ch:11, kind:"meet", title:"查案", text:"郑女侠查问陈羽亮之死。"},
-    {who:"zheng", vol:1, ch:43, kind:"close", title:"夜访", text:"夜访城余巷，问《秘传山海经》。"},
-    {who:"zheng", vol:1, ch:44, kind:"help", title:"借剑", text:"借剑意护他三日。"},
-    {who:"zheng", vol:1, ch:47, kind:"reveal", title:"母女", text:"母亲陶问书借甄府之局，教她江湖取舍。"},
+    {who:"qy", vol:1, ch:1, kind:"meet", aff:45, title:"认亲", text:"破庙里自称“姐姐”试探，又改口“二哥”。"},
+    {who:"qy", vol:1, ch:2, kind:"close", aff:50, title:"帷帽", text:"出庙即戴帷帽遮面；曲三郎一路“轻烟妹妹”。"},
+    {who:"qy", vol:1, ch:3, kind:"close", aff:50, title:"报名字", text:"把爹娘兄长的名字一个个报给失忆的二哥。"},
+    {who:"qy", vol:1, ch:4, kind:"close", aff:55, title:"夜话", text:"隔屏风讲母亲被掳的旧事，末了自嘲一句。"},
+    {who:"qy", vol:1, ch:5, kind:"close", aff:55, title:"一霸", text:"自封“城余巷一霸”，警告许长安别偷二哥。"},
+    {who:"qy", vol:1, ch:7, kind:"break", aff:45, title:"被比较", text:"市集闲谈里被拿去与白裙少女比：只差“一点点”。"},
+    {who:"qy", vol:1, ch:10, kind:"break", aff:40, title:"再比较", text:"哥哥把她的容色与白裙少女并提。"},
+    {who:"qy", vol:1, ch:30, kind:"close", aff:50, title:"赠钗", text:"赠银钗、为他说书，兄妹情回暖。"},
+    {who:"qy", vol:1, ch:45, kind:"reveal", aff:55, title:"索誓", text:"噩梦后逼他发誓：去哪都带着她。"},
+    {who:"qy", vol:1, ch:50, kind:"reveal", aff:40, title:"现身", text:"成年现身秘牢，冲严长青唤一声“师父”。"},
+    {who:"qy", vol:1, ch:51, kind:"break", aff:15, title:"揭穿", text:"严长青点破：她就是季寒衣。"},
+    {who:"qy", vol:1, ch:55, kind:"break", aff:10, title:"放生", text:"坦言前身是她所杀，却放他一命。"},
+    {who:"qy", vol:1, ch:60, kind:"loss", aff:10, title:"吞骸", text:"登船吞食浑沌遗骸，曲终人散。"},
+    {who:"mu", vol:1, ch:1, kind:"meet", aff:30, title:"无名", text:"只在妹妹口中一句“爹娘都在世”。"},
+    {who:"mu", vol:1, ch:3, kind:"close", aff:45, title:"现身", text:"先查耳后黑痣，再摸头问“痛吗”。"},
+    {who:"mu", vol:1, ch:4, kind:"reveal", aff:45, title:"旧事", text:"岳江府美名→被采花大盗掳走数年→生下丁大牛。"},
+    {who:"mu", vol:1, ch:5, kind:"close", aff:50, title:"塞钱", text:"清早递来二钱碎银，只说“有爱吃的吃些”。"},
+    {who:"mu", vol:1, ch:32, kind:"close", aff:55, title:"纳鞋", text:"每旬行善为子女祈福，亲手为他纳鞋。"},
+    {who:"mu", vol:1, ch:42, kind:"reveal", aff:55, title:"破妄", text:"破妄之下，丁胜意现出蛾父之相，夫妻密谈身世。"},
+    {who:"mu", vol:1, ch:49, kind:"break", aff:40, title:"放火", text:"江波堂混战中放火放烟花，指点秦暖笙撤离。"},
+    {who:"mu", vol:1, ch:50, kind:"reveal", aff:45, title:"揭晓", text:"她不是刘玉藻，是齐潇湘。"},
+    {who:"mu", vol:1, ch:59, kind:"loss", aff:45, title:"人去", text:"归家时，已是人去屋空。"},
+    {who:"nuan", vol:1, ch:1, kind:"meet", aff:30, title:"传闻", text:"“投奔姨母家的秦姐姐，已经有大半年。”"},
+    {who:"nuan", vol:1, ch:3, kind:"meet", aff:35, title:"有名", text:"从“秦姐姐”变成“暖笙表姐”。"},
+    {who:"nuan", vol:1, ch:4, kind:"close", aff:50, title:"登场", text:"一句“言哥儿”，请神医、唤供奉、塞银锞子。"},
+    {who:"nuan", vol:1, ch:5, kind:"close", aff:50, title:"银子", text:"她给的银锞子成了他出门的“本金”。"},
+    {who:"nuan", vol:1, ch:11, kind:"reveal", aff:45, title:"夫家", text:"甄全望之妻、甄府妾室，两年多无子。"},
+    {who:"nuan", vol:1, ch:49, kind:"loss", aff:45, title:"撤离", text:"甄府乱起，扮作丫鬟撤离。"},
+    {who:"nuan", vol:1, ch:59, kind:"loss", aff:45, title:"败落", text:"甄府倾覆，下落未明说。"},
+    {who:"qing", vol:1, ch:7, kind:"meet", aff:20, title:"掷银", text:"白裙、不遮脸，掷银听书出手阔绰。"},
+    {who:"qing", vol:1, ch:8, kind:"close", aff:25, title:"留话", text:"住天阳会馆，可找“小青”。"},
+    {who:"qing", vol:1, ch:15, kind:"reveal", aff:35, title:"蛇尾", text:"夜里现出蛇尾，自承“小青”。"},
+    {who:"qing", vol:1, ch:16, kind:"close", aff:40, title:"结交", text:"坦承白蛇身份，丁松言决意结交。"},
+    {who:"qing", vol:1, ch:29, kind:"help", aff:45, title:"易容", text:"易容替他盯梢，点破甄千帆亲自到场。"},
+    {who:"qing", vol:1, ch:39, kind:"help", aff:50, title:"点破", text:"一句“蛾神宗”，把线头接上。"},
+    {who:"qing", vol:1, ch:43, kind:"reveal", aff:50, title:"遇袭", text:"遇袭，二叔出手相救。"},
+    {who:"qing", vol:1, ch:46, kind:"reveal", aff:50, title:"露名", text:"任右阳点破：小青即苏青璃。"},
+    {who:"qing", vol:1, ch:49, kind:"help", aff:55, title:"救人", text:"提着重伤的任右阳跃上房顶脱险。"},
+    {who:"qing", vol:1, ch:58, kind:"loss", aff:55, title:"送归", text:"送他归家，然后各自上路。"},
+    {who:"zheng", vol:1, ch:11, kind:"meet", aff:15, title:"查案", text:"郑女侠查问陈羽亮之死。"},
+    {who:"zheng", vol:1, ch:43, kind:"close", aff:25, title:"夜访", text:"夜访城余巷，问《秘传山海经》。"},
+    {who:"zheng", vol:1, ch:44, kind:"help", aff:35, title:"借剑", text:"借剑意护他三日。"},
+    {who:"zheng", vol:1, ch:47, kind:"reveal", aff:35, title:"母女", text:"母亲陶问书借甄府之局，教她江湖取舍。"},
 
-    {who:"qing", vol:2, ch:1, kind:"loss", title:"留书", text:"托许长安转交辞行信，二叔催着启程，未能当面告别。"},
-    {who:"qing", vol:2, ch:2, kind:"close", title:"对饮", text:"她爬上楼船顶，隔江举酒应和“他日再聚首”。"},
-    {who:"qy", vol:2, ch:4, kind:"reveal", title:"誊书", text:"箱中手抄《白蛇传》出自季寒衣，末页还附了琴谱。"},
-    {who:"zheng", vol:2, ch:4, kind:"meet", title:"认师弟", text:"随母来城余巷接人，笑说没想过他会成嫡亲师弟。"},
-    {who:"zheng", vol:2, ch:16, kind:"close", title:"系穗", text:"挑朱砂剑穗系上寒影剑，称是师姐的入门之礼。"},
-    {who:"qing", vol:2, ch:16, kind:"letter", title:"桂花信", text:"信中附晒干桂花，报上蒋微尘之名与天阳会馆地址。"},
-    {who:"zheng", vol:2, ch:21, kind:"reveal", title:"天心", text:"醉后凑近盯着他眼睛：“除非你有天心！”"},
-    {who:"zheng", vol:2, ch:29, kind:"help", title:"顶罪", text:"当着县衙众人一句“嗯，我杀的”，把命案揽下。"},
-    {who:"qing", vol:2, ch:37, kind:"letter", title:"长信", text:"天阳会馆转来长信，敬月三杯，许他点心。"},
-    {who:"zheng", vol:2, ch:47, kind:"close", title:"星位", text:"雨中伏在他背上，一声“紫微”便出剑，十步一尸。"},
-    {who:"zheng", vol:2, ch:52, kind:"close", title:"我信你", text:"诈出他能演绎功法，听罢仍笑道“我信你”。"},
-    {who:"zheng", vol:2, ch:56, kind:"help", title:"烛照", text:"九凤残魂勾魂，她及时拔剑，一点烛火照醒他。"},
-    {who:"zheng", vol:2, ch:59, kind:"close", title:"问心", text:"向母亲直言师弟“正人君子、不欺暗室”，换来同行准许。"},
-    {who:"zheng", vol:2, ch:66, kind:"help", title:"梦中拔剑", text:"陈晋东入梦造“魔君”杀局，她仍挺剑向前。"},
-    {who:"qing", vol:2, ch:77, kind:"letter", title:"梅信", text:"寄晒干朱梅与游历见闻，约于道各努力。"},
-    {who:"zheng", vol:2, ch:78, kind:"close", title:"邀年", text:"除夕披白氅到院前：“我娘让你去我家过年节。”"},
-    {who:"zheng", vol:2, ch:79, kind:"close", title:"见父", text:"领他回家见父亲郑子明，席间替他接话圆场。"},
-    {who:"mu", vol:2, ch:81, kind:"reveal", title:"刘家", text:"陶问书查出刘家满门皆绝圣道，母亲化名只是清白身份。"},
-    {who:"nuan", vol:2, ch:81, kind:"reveal", title:"美人计", text:"秦暖笙借刘家身份通过盘查，嫁入甄府做绝圣道内应。"},
-    {who:"zheng", vol:2, ch:82, kind:"close", title:"相戏", text:"赶来质问“怎不等我”，随即改口“适才相戏耳”。"},
-    {who:"qy", vol:2, ch:91, kind:"letter", title:"留书", text:"泥屋墙缝里留下手抄夺舍功法与信，落款“小妹”。"},
-    {who:"qy", vol:2, ch:92, kind:"break", title:"断缘", text:"信中扬言代师断他俗缘，先断陶师父与郑师姐。"},
-    {who:"zheng", vol:2, ch:95, kind:"close", title:"三问", text:"在常华一日三问师弟消息，“关心师弟天经地义”。"},
-    {who:"zheng", vol:2, ch:96, kind:"close", title:"候归", text:"她如约回山，他早候在界碑松树下：“师姐一诺千金”。"},
-    {who:"zheng", vol:2, ch:97, kind:"close", title:"交底", text:"他把妖女密信与秘籍推给她保管，说她的信任才是最好的礼物。"},
-    {who:"zheng", vol:2, ch:98, kind:"help", title:"守榻", text:"装脏“无极”不用麻沸散，她持沙漏守在床边说书分痛。"},
-    {who:"qing", vol:2, ch:98, kind:"letter", title:"修书", text:"他写信向天女派请教帝女宗旧事，附一枝迎春花。"},
-    {who:"zheng", vol:2, ch:103, kind:"close", title:"击掌", text:"他教她“击掌相庆”，说这是“我们两个之间的小秘密”。"},
-    {who:"zheng", vol:2, ch:104, kind:"close", title:"拆法", text:"他为她重拆“小无极法”大衍篇，只须再装一次脏。"},
-    {who:"qing", vol:2, ch:104, kind:"help", title:"问秘", text:"她辗转三月问得帝女宗秘辛，回信劝他别再琢磨。"},
-    {who:"zheng", vol:2, ch:106, kind:"close", title:"托孤", text:"陶问书临终把女儿托付给他，他郑重应下。"},
-    {who:"zheng", vol:2, ch:106, kind:"loss", title:"丧母", text:"湖心岛上母亲被“天地有灾”斩中，她扑过去翻药。"},
-    {who:"zheng", vol:2, ch:110, kind:"close", title:"提头归", text:"清晨她抬头，见师弟提着白照临首级立在殿门。"},
-    {who:"zheng", vol:2, ch:114, kind:"close", title:"谅解", text:"听完三重布置，她只说“你那些顾虑都是对的”。"},
-    {who:"zheng", vol:2, ch:115, kind:"break", title:"守孝", text:"她决定送灵柩回常华守孝一年，说“我会给你写信”。"},
-    {who:"qing", vol:2, ch:116, kind:"letter", title:"谢礼", text:"九月即回信谢两份生辰礼，末了反问他生辰是何时。"},
-    {who:"zheng", vol:2, ch:118, kind:"close", title:"长信", text:"除夕前收到她的长信，信里细数歌楼、除夕、雪夜三处热闹。"}
+    {who:"qing", vol:2, ch:1, kind:"loss", aff:55, title:"留书", text:"托许长安转交辞行信，二叔催着启程，未能当面告别。"},
+    {who:"qing", vol:2, ch:2, kind:"close", aff:60, title:"对饮", text:"她爬上楼船顶，隔江举酒应和“他日再聚首”。"},
+    {who:"qy", vol:2, ch:4, kind:"reveal", aff:10, title:"誊书", text:"箱中手抄《白蛇传》出自季寒衣，末页还附了琴谱。"},
+    {who:"zheng", vol:2, ch:4, kind:"meet", aff:40, title:"认师弟", text:"随母来城余巷接人，笑说没想过他会成嫡亲师弟。"},
+    {who:"zheng", vol:2, ch:16, kind:"close", aff:45, title:"系穗", text:"挑朱砂剑穗系上寒影剑，称是师姐的入门之礼。"},
+    {who:"qing", vol:2, ch:16, kind:"letter", aff:60, title:"桂花信", text:"信中附晒干桂花，报上蒋微尘之名与天阳会馆地址。"},
+    {who:"zheng", vol:2, ch:21, kind:"reveal", aff:45, title:"天心", text:"醉后凑近盯着他眼睛：“除非你有天心！”"},
+    {who:"zheng", vol:2, ch:29, kind:"help", aff:60, title:"顶罪", text:"当着县衙众人一句“嗯，我杀的”，把命案揽下。"},
+    {who:"qing", vol:2, ch:37, kind:"letter", aff:65, title:"长信", text:"天阳会馆转来长信，敬月三杯，许他点心。"},
+    {who:"zheng", vol:2, ch:47, kind:"close", aff:60, title:"星位", text:"雨中伏在他背上，一声“紫微”便出剑，十步一尸。"},
+    {who:"zheng", vol:2, ch:52, kind:"close", aff:70, title:"我信你", text:"诈出他能演绎功法，听罢仍笑道“我信你”。"},
+    {who:"zheng", vol:2, ch:56, kind:"help", aff:70, title:"烛照", text:"九凤残魂勾魂，她及时拔剑，一点烛火照醒他。"},
+    {who:"zheng", vol:2, ch:59, kind:"close", aff:70, title:"问心", text:"向母亲直言师弟“正人君子、不欺暗室”，换来同行准许。"},
+    {who:"zheng", vol:2, ch:66, kind:"help", aff:70, title:"梦中拔剑", text:"陈晋东入梦造“魔君”杀局，她仍挺剑向前。"},
+    {who:"qing", vol:2, ch:77, kind:"letter", aff:65, title:"梅信", text:"寄晒干朱梅与游历见闻，约于道各努力。"},
+    {who:"zheng", vol:2, ch:78, kind:"close", aff:70, title:"邀年", text:"除夕披白氅到院前：“我娘让你去我家过年节。”"},
+    {who:"zheng", vol:2, ch:79, kind:"close", aff:75, title:"见父", text:"领他回家见父亲郑子明，席间替他接话圆场。"},
+    {who:"mu", vol:2, ch:81, kind:"reveal", aff:45, title:"刘家", text:"陶问书查出刘家满门皆绝圣道，母亲化名只是清白身份。"},
+    {who:"nuan", vol:2, ch:81, kind:"reveal", aff:30, title:"美人计", text:"秦暖笙借刘家身份通过盘查，嫁入甄府做绝圣道内应。"},
+    {who:"zheng", vol:2, ch:82, kind:"close", aff:75, title:"相戏", text:"赶来质问“怎不等我”，随即改口“适才相戏耳”。"},
+    {who:"qy", vol:2, ch:91, kind:"letter", aff:15, title:"留书", text:"泥屋墙缝里留下手抄夺舍功法与信，落款“小妹”。"},
+    {who:"qy", vol:2, ch:92, kind:"break", aff:0, title:"断缘", text:"信中扬言代师断他俗缘，先断陶师父与郑师姐。"},
+    {who:"zheng", vol:2, ch:95, kind:"close", aff:75, title:"三问", text:"在常华一日三问师弟消息，“关心师弟天经地义”。"},
+    {who:"zheng", vol:2, ch:96, kind:"close", aff:75, title:"候归", text:"她如约回山，他早候在界碑松树下：“师姐一诺千金”。"},
+    {who:"zheng", vol:2, ch:97, kind:"close", aff:80, title:"交底", text:"他把妖女密信与秘籍推给她保管，说她的信任才是最好的礼物。"},
+    {who:"zheng", vol:2, ch:98, kind:"help", aff:80, title:"守榻", text:"装脏“无极”不用麻沸散，她持沙漏守在床边说书分痛。"},
+    {who:"qing", vol:2, ch:98, kind:"letter", aff:65, title:"修书", text:"他写信向天女派请教帝女宗旧事，附一枝迎春花。"},
+    {who:"zheng", vol:2, ch:103, kind:"close", aff:80, title:"击掌", text:"他教她“击掌相庆”，说这是“我们两个之间的小秘密”。"},
+    {who:"zheng", vol:2, ch:104, kind:"close", aff:80, title:"拆法", text:"他为她重拆“小无极法”大衍篇，只须再装一次脏。"},
+    {who:"qing", vol:2, ch:104, kind:"help", aff:70, title:"问秘", text:"她辗转三月问得帝女宗秘辛，回信劝他别再琢磨。"},
+    {who:"zheng", vol:2, ch:106, kind:"close", aff:85, title:"托孤", text:"陶问书临终把女儿托付给他，他郑重应下。"},
+    {who:"zheng", vol:2, ch:106, kind:"loss", aff:85, title:"丧母", text:"湖心岛上母亲被“天地有灾”斩中，她扑过去翻药。"},
+    {who:"zheng", vol:2, ch:110, kind:"close", aff:85, title:"提头归", text:"清晨她抬头，见师弟提着白照临首级立在殿门。"},
+    {who:"zheng", vol:2, ch:114, kind:"close", aff:85, title:"谅解", text:"听完三重布置，她只说“你那些顾虑都是对的”。"},
+    {who:"zheng", vol:2, ch:115, kind:"break", aff:80, title:"守孝", text:"她决定送灵柩回常华守孝一年，说“我会给你写信”。"},
+    {who:"qing", vol:2, ch:116, kind:"letter", aff:70, title:"谢礼", text:"九月即回信谢两份生辰礼，末了反问他生辰是何时。"},
+    {who:"zheng", vol:2, ch:118, kind:"close", aff:80, title:"长信", text:"除夕前收到她的长信，信里细数歌楼、除夕、雪夜三处热闹。"}
   ];
 
   const WHOS = {
@@ -96,11 +99,6 @@ window.STORY_DATA = (function(){
     nuan:["秦暖笙", "#b05063"],
     qing:["白裙少女 → 苏青璃", "#5f9187"],
     zheng:["郑朱曦", "#b4513a"]
-  };
-
-  /* 面积层的“纸色”：同色相、大面积用的淡色。小面积仍用 WHOS 的墨色。 */
-  const WASH = {
-    qy:"#e6d1a4", mu:"#b7c7ce", nuan:"#e0b8bd", qing:"#b9d6ce", zheng:"#e3b7a8"
   };
 
   const CHAR = {
@@ -118,13 +116,15 @@ window.STORY_DATA = (function(){
            bio:"宵明宗巡防领头，人称郑女侠，宗主陶问书之女。第二卷与丁松言同行办案，母亲死后回常华守孝。"}
   };
 
-  const IDENT = {
-    hero:[[1,1,55,"穿越者 · 市集说书人"],[1,56,60,"陶问书之徒 · 吞下浑沌"],[2,1,118,"宵明宗亲传 · 法境圆满"]],
-    qy:[[1,1,50,"丁家幼女（妹妹）"],[1,51,60,"季寒衣 · 绝圣道妖女"],[2,1,118,"季寒衣 · 绝圣道宗主"]],
-    mu:[[1,1,49,"刘玉藻 · 掌家的母亲"],[1,50,60,"齐潇湘 · 宗主一脉"],[2,1,118,"齐潇湘 · 绝圣道旧人"]],
-    nuan:[[1,1,58,"秦暖笙 · 甄府妾室"],[1,59,60,"甄府倾覆后下落未明"],[2,1,80,"秦暖笙 · 下落不明"],[2,81,118,"秦暖笙 · 绝圣道内应"]],
-    qing:[[1,1,14,"白裙少女 · 来历不明"],[1,15,45,"小青 · 白蛇"],[1,46,60,"苏青璃 · 天女派"],[2,1,118,"苏青璃 · 天女派"]],
-    zheng:[[1,1,60,"郑朱曦 · 宵明宗巡防"],[2,1,105,"郑朱曦 · 宵明宗巡防"],[2,106,118,"郑朱曦 · 陶问书之女 · 守孝"]]
+
+  /* 称呼区间：长卷按「卷 + 章」取用，读者在哪一章认识她，就用哪一章的叫法。
+     揭底的那一章就换名（如青璃 1·46 露名），所以区间起点与事件同章。 */
+  const ALIAS = {
+    qy:[[1,1,50,"丁轻烟"],[1,51,60,"季寒衣"],[2,1,118,"季寒衣"]],
+    mu:[[1,1,49,"刘玉藻"],[1,50,60,"齐潇湘"],[2,1,118,"齐潇湘"]],
+    nuan:[[1,1,60,"秦暖笙"],[2,1,118,"秦暖笙"]],
+    qing:[[1,1,14,"白裙少女"],[1,15,45,"小青"],[1,46,60,"苏青璃"],[2,1,118,"苏青璃"]],
+    zheng:[[1,1,60,"郑朱曦"],[2,1,118,"郑朱曦"]]
   };
 
   const CAST = [
@@ -214,5 +214,5 @@ window.STORY_DATA = (function(){
     ]
   };
 
-  return {VOLS, EVENTS, WHOS, WASH, CHAR, IDENT, CAST, NET};
+  return {VOLS, EVENTS, WHOS, CHAR, ALIAS, CAST, NET};
 })();
